@@ -473,7 +473,7 @@
       "target_length": 1800,
       "tier": 2,
       "priority": 2,
-      "status": "ready",
+      "status": "drafted",
       "tags": [
         "Vehicle Registration"
       ],
@@ -486,7 +486,9 @@
       "outbound_links": [
         "https://www.dmv.ca.gov/portal/vehicle-registration/titles/title-transfers-and-changes/"
       ],
-      "notes": "Confirmed absent from both the registration and used-car posts. Often urgent estate-settling searches. Cover: REG 5 (affidavit for small estates without probate), REG 227, when probate is required, gifted-vehicle transfers (family transfer smog exemption, use-tax exemption), fees, and the 10-day/5-day notification rules. Practical forms-checklist angle that law-firm competitors do not serve."
+      "notes": "Confirmed absent from both the registration and used-car posts. Often urgent estate-settling searches. Cover: REG 5 (affidavit for small estates without probate), REG 227, when probate is required, gifted-vehicle transfers (family transfer smog exemption, use-tax exemption), fees, and the 10-day/5-day notification rules. Practical forms-checklist angle that law-firm competitors do not serve.",
+      "drafted_at": "2026-11-30",
+      "notes_update": "Already drafted in PR #35 (2026-10-26); queue status was stale."
     },
     {
       "slug": "renovacion-licencia-mayores-70-california",
@@ -500,7 +502,7 @@
       "target_length": 1600,
       "tier": 2,
       "priority": 2,
-      "status": "ready",
+      "status": "drafted",
       "tags": [
         "Senior Driver",
         "Spanish"
@@ -517,7 +519,9 @@
       "notes": "2025 senior-renewal rule changes generated a Spanish news wave (Cronista, Infobae, DMV's own Spanish release; do not link news competitors). Cover current 70+ rules: in-person renewal requirement and its recent changes, vision test, when a knowledge test is required, medical review triggers, the free senior ID at 62+, and the $46 renewal fee. WebSearch current 2026 state of the rules before drafting; this area changed recently, verify against dmv.ca.gov.",
       "lang": "es",
       "author": "DMV California",
-      "translations_target": "california-senior-driver-license-guide-2026"
+      "translations_target": "california-senior-driver-license-guide-2026",
+      "drafted_at": "2026-11-30",
+      "notes_update": "Already drafted in PR #36 (2026-10-26); queue status was stale."
     },
     {
       "slug": "california-dmv-written-test-retake-arabic",
@@ -531,7 +535,7 @@
       "target_length": 1400,
       "tier": 2,
       "priority": 2,
-      "status": "ready",
+      "status": "drafted",
       "tags": [
         "Written Test",
         "Arabic"
@@ -547,7 +551,8 @@
       ],
       "notes": "High-intent moment, searched right after failing. arabdmv.com and taasin.us both have dedicated pages (do not link them). Cover: 3 attempts included in the $46 application fee, wait period before retaking (most offices next business day, not same day), what happens after 3 failures (reapply, pay again), the 46/38 vs 36/30 question thresholds, Arabic-language test availability at DMV offices, and a study plan funneling to /dmv-arabic-test. Encouraging tone: failing once is common and recoverable.",
       "lang": "ar",
-      "author": "DMV California"
+      "author": "DMV California",
+      "drafted_at": "2026-11-30"
     },
     {
       "slug": "ab-60-license-guide-russian",
