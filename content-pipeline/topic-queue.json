@@ -566,7 +566,7 @@
       "target_length": 1700,
       "tier": 2,
       "priority": 2,
-      "status": "ready",
+      "status": "drafted",
       "tags": [
         "drivers license",
         "AB 60",
@@ -583,7 +583,8 @@
       "notes": "Active Russian-language ecosystem around no-SSN licenses (flagma.com, rudmv.com, forumdaily.com; do not link them). Audience: long-settled undocumented Russian speakers, a different group than the visa-holder flagship. Same vetted AB 60 cluster facts and confidentiality-first structure as the other AB 60 language versions ($46, §1808.4, Federal Limits Apply, 5 years, CDL-dispute clarification). Wire the full AB 60 translations cluster reciprocally (check which languages exist at draft time).",
       "lang": "ru",
       "author": "DMV California",
-      "translations_target": "ab-60-california-driver-license"
+      "translations_target": "ab-60-california-driver-license",
+      "drafted_at": "2026-12-07"
     },
     {
       "slug": "ab-60-license-guide-punjabi",
