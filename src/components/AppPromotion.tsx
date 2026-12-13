@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Smartphone } from 'lucide-react';
+import { appStoreUrl as buildAppStoreUrl, APP_QUESTIONS, APP_TESTS, APP_LANGUAGES } from '@/lib/appStore';
 
 interface AppPromotionProps {
   variant?: 'banner' | 'sidebar' | 'compact';
@@ -10,7 +11,7 @@ interface AppPromotionProps {
 }
 
 export default function AppPromotion({ variant = 'sidebar', className = '' }: AppPromotionProps) {
-  const appStoreUrl = 'https://apps.apple.com/app/dmv-practice-exams/id6754900213';
+  const appStoreUrl = buildAppStoreUrl(`promo_${variant}`);
 
   const trackClick = () => {
     if (typeof window.gtag === 'function') window.gtag('event', 'app_promo_click', { variant });
@@ -33,10 +34,10 @@ export default function AppPromotion({ variant = 'sidebar', className = '' }: Ap
             </div>
             <div className="flex-1">
               <h3 className="text-xl md:text-2xl font-bold mb-1">
-                Download Our iOS App!
+                DMV Practice Exams for iPhone
               </h3>
               <p className="text-white/90 text-sm md:text-base">
-                Practice anytime, anywhere with 1,164+ questions in 11 languages, flashcards, and offline access
+                {APP_QUESTIONS} questions in {APP_LANGUAGES} languages that work offline, plus a home screen widget that tracks your daily streak
               </p>
             </div>
           </div>
@@ -107,7 +108,7 @@ export default function AppPromotion({ variant = 'sidebar', className = '' }: Ap
         </div>
 
         <p className="text-gray-700 text-sm mb-4 leading-relaxed">
-          Take your DMV practice anywhere! Download our app for offline access, flashcards, and 1,164+ practice questions in 11 languages.
+          Practice on your iPhone with {APP_QUESTIONS} questions in {APP_LANGUAGES} languages. It works offline, and a home screen widget tracks your daily streak.
         </p>
 
         <div className="space-y-2 mb-5">
@@ -115,25 +116,25 @@ export default function AppPromotion({ variant = 'sidebar', className = '' }: Ap
             <svg className="w-4 h-4 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
             </svg>
-            <span>44+ Practice Tests</span>
+            <span>{APP_TESTS} practice tests</span>
           </div>
           <div className="flex items-center gap-2 text-sm text-gray-600">
             <svg className="w-4 h-4 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
             </svg>
-            <span>Interactive Flashcards</span>
+            <span>Flashcards and bookmarked questions</span>
           </div>
           <div className="flex items-center gap-2 text-sm text-gray-600">
             <svg className="w-4 h-4 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
             </svg>
-            <span>Offline Access</span>
+            <span>Works offline</span>
           </div>
           <div className="flex items-center gap-2 text-sm text-gray-600">
             <svg className="w-4 h-4 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
             </svg>
-            <span>11 Languages (EN, ES, TR, ZH, AR, HY, FA, PA, RU, TL, VI)</span>
+            <span>Home screen streak widget</span>
           </div>
         </div>
 

@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { FileText, Layers, Check, BarChart3, TriangleAlert, Download } from 'lucide-react';
+import { FileText, Layers, Check, BarChart3, Download, Flame, Bookmark } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CookieBanner from '@/components/CookieBanner';
 import type { Metadata } from 'next';
 import { SectionHeading } from '@/components/landing/ui';
+import { appStoreUrl, APP_QR_IMAGE, APP_QUESTIONS, APP_TESTS, APP_LANGUAGES, APP_MIN_IOS } from '@/lib/appStore';
 
 export const metadata: Metadata = {
   title: 'DMV Practice Exams - iOS Mobile App',
@@ -27,22 +28,23 @@ export const metadata: Metadata = {
   },
 };
 
-const APP_STORE_URL = 'https://apps.apple.com/app/dmv-practice-exams/id6754900213';
+const APP_STORE_URL = appStoreUrl('app_page');
 
-// Counts match the ones used in the app promos across the site.
+// Features and counts are checked against the version live on the App Store.
 const FEATURES = [
-  { Icon: FileText, title: 'Practice tests', text: 'More than 1,164 questions based on the official California DMV handbook, in 11 languages.' },
+  { Icon: FileText, title: 'Practice tests', text: `${APP_TESTS} tests and ${APP_QUESTIONS} questions based on the official California DMV handbook, in ${APP_LANGUAGES} languages.` },
   { Icon: Layers, title: 'Interactive flashcards', text: 'Study 72 essential DMV questions at your own pace, across 5 sets.' },
   { Icon: Check, title: 'Instant feedback', text: 'A detailed explanation for every answer, so you learn from your mistakes.' },
-  { Icon: BarChart3, title: 'Track progress', text: 'See your improvement over time and know when you are ready for the real test.' },
-  { Icon: TriangleAlert, title: 'Traffic signs test', text: 'A dedicated test to help you memorize California road signs and their meanings.' },
+  { Icon: Flame, title: 'Daily streak widget', text: 'A home screen widget shows your study streak and last score, so you remember to practice.' },
+  { Icon: Bookmark, title: 'Bookmarked questions', text: 'Save the questions you keep missing and come back to them later.' },
+  { Icon: BarChart3, title: 'Track progress', text: 'See your score history and know when you are ready for the real test.' },
   { Icon: Download, title: 'Offline access', text: 'Practice anywhere. Tests and flashcards are available offline once downloaded.' },
 ];
 
 const STATS = [
-  { value: '1,164+', label: 'Practice questions' },
-  { value: '11', label: 'Languages' },
-  { value: '72', label: 'Flashcards' },
+  { value: APP_QUESTIONS, label: 'Practice questions' },
+  { value: APP_TESTS, label: 'Practice tests' },
+  { value: APP_LANGUAGES, label: 'Languages' },
 ];
 
 function AppStoreBadge({ className = '' }: { className?: string }) {
@@ -83,9 +85,15 @@ export default function MobileAppPage() {
               <p className="text-lg md:text-xl text-dmv-100 max-w-xl leading-relaxed">
                 Practice for your California DMV written test on your iPhone, with practice tests, flashcards, and study guides.
               </p>
-              <AppStoreBadge />
+              <div className="flex items-center gap-5">
+                <AppStoreBadge />
+                <div className="hidden md:block text-center">
+                  <Image src={APP_QR_IMAGE} alt="QR code for the DMV Practice Exams app on the App Store" width={84} height={84} className="rounded-lg bg-white p-1" />
+                  <p className="text-xs text-dmv-200 mt-1">Scan with your iPhone</p>
+                </div>
+              </div>
               <p className="text-sm text-dmv-200">
-                Free to download. iOS 13.0 or later.{' '}
+                Free to download. iOS {APP_MIN_IOS} or later.{' '}
                 <Link href="/practice-test" className="text-white underline">
                   Or practice on the web
                 </Link>

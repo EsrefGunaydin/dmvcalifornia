@@ -3,8 +3,9 @@
 import { useEffect, useState, useCallback } from 'react';
 import Image from 'next/image';
 import { Smartphone } from 'lucide-react';
+import { appStoreUrl, APP_QUESTIONS, APP_LANGUAGES } from '@/lib/appStore';
 
-const APP_STORE_URL = 'https://apps.apple.com/app/dmv-california/id6754900213';
+const APP_STORE_URL = appStoreUrl('exit_popup');
 const STORAGE_KEY = 'exitIntentDismissed';
 const COOLDOWN_DAYS = 7;
 const ENTRY_KEY = 'siteEntryTime';
@@ -169,9 +170,9 @@ export default function ExitIntentPopup() {
           <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
             <Smartphone className="w-8 h-8 text-white" />
           </div>
-          <h2 className="text-2xl font-bold mb-2">Wait! Before You Go...</h2>
+          <h2 className="text-2xl font-bold mb-2">Before you go</h2>
           <p className="text-white/90">
-            Take your DMV practice anywhere with our free iOS app!
+            Take your DMV practice anywhere with our free iPhone app.
           </p>
         </div>
 
@@ -185,7 +186,7 @@ export default function ExitIntentPopup() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <span className="text-gray-700">1,164+ Practice Questions in 11 Languages</span>
+              <span className="text-gray-700">{APP_QUESTIONS} practice questions in {APP_LANGUAGES} languages</span>
             </div>
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
@@ -193,7 +194,7 @@ export default function ExitIntentPopup() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <span className="text-gray-700">Works Offline - No Internet Needed</span>
+              <span className="text-gray-700">Works offline, no internet needed</span>
             </div>
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
@@ -201,7 +202,7 @@ export default function ExitIntentPopup() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <span className="text-gray-700">Interactive Flashcards</span>
+              <span className="text-gray-700">Home screen widget for your daily streak</span>
             </div>
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
@@ -209,7 +210,7 @@ export default function ExitIntentPopup() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <span className="text-gray-700">Track Your Progress</span>
+              <span className="text-gray-700">Flashcards and bookmarked questions</span>
             </div>
           </div>
 
@@ -233,7 +234,10 @@ export default function ExitIntentPopup() {
               target="_blank"
               rel="noopener noreferrer"
               className="block"
-              onClick={handleClose}
+              onClick={() => {
+                if (typeof window.gtag === 'function') window.gtag('event', 'app_promo_click', { variant: 'exit_popup' });
+                handleClose();
+              }}
             >
               <Image
                 src="/images/app-store-badge.svg"

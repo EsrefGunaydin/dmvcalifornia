@@ -13,6 +13,8 @@ const GA_MEASUREMENT_ID = "G-5EWVD54H21";
 export const metadata: Metadata = {
   metadataBase: new URL('https://dmvcalifornia.us'),
   manifest: '/manifest.json',
+  // Apple's own install banner in iPhone Safari (shows Open if already installed).
+  itunes: { appId: '6754900213' },
   title: {
     default: "DMV California Blog | Your Simplified California DMV Guide",
     template: "%s | DMV California"

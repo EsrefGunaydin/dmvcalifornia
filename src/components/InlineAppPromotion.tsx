@@ -2,8 +2,9 @@
 
 import Image from 'next/image';
 import { Smartphone } from 'lucide-react';
+import { appStoreUrl, APP_QUESTIONS, APP_LANGUAGES } from '@/lib/appStore';
 
-const APP_STORE_URL = 'https://apps.apple.com/app/dmv-california/id6754900213';
+const APP_STORE_URL = appStoreUrl('blog_inline');
 
 export default function InlineAppPromotion() {
   const trackClick = () => {
@@ -24,7 +25,7 @@ export default function InlineAppPromotion() {
               Preparing for your DMV test?
             </h3>
             <p className="text-gray-600 text-sm mb-3">
-              Download our free iOS app — 1,164+ practice questions in 11 languages, flashcards, and offline study!
+              Our free iPhone app has {APP_QUESTIONS} practice questions in {APP_LANGUAGES} languages. It works offline, and a home screen widget tracks your daily streak.
             </p>
             <a
               href={APP_STORE_URL}

@@ -157,7 +157,7 @@ export default async function QuizPage({ params }: { params: Promise<{ slug: str
       />
       <Header />
 
-      <main className="min-h-screen bg-gray-50 py-5 md:py-6">
+      <main className="min-h-screen bg-gray-50 py-5 md:py-6" data-app-lang={quiz.language || 'en'}>
         <div className="container mx-auto px-4">
           {/* Compact header: the first question should be on screen without
               scrolling, so the long description sits below the quiz. */}
