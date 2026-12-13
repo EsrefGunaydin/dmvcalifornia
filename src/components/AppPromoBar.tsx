@@ -28,10 +28,10 @@ export default function AppPromoBar() {
   };
 
   return (
-    <div className="bg-dmv-950 text-white">
+    <div className="bg-primary text-white">
       <div className="container mx-auto px-4 py-1.5 flex items-center justify-center gap-3 text-xs sm:text-sm">
-        <Smartphone className="w-4 h-4 flex-shrink-0 text-dmv-200" aria-hidden="true" />
-        <p className="font-medium min-w-0 truncate">
+        <Smartphone className="w-4 h-4 flex-shrink-0 text-white" aria-hidden="true" />
+        <p className="font-semibold min-w-0 truncate">
           <span className="hidden sm:inline">DMV Practice Exams for iPhone: study offline, anywhere</span>
           <span className="sm:hidden">Study offline on your iPhone</span>
         </p>
@@ -40,7 +40,7 @@ export default function AppPromoBar() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={trackClick}
-          className="flex-shrink-0 inline-flex items-center min-h-[32px] bg-white text-dmv-950 font-bold px-3.5 rounded-full hover:bg-dmv-100 transition-colors"
+          className="flex-shrink-0 inline-flex items-center min-h-[32px] bg-white text-primary-700 font-bold px-3.5 rounded-full hover:bg-orange-50 transition-colors"
         >
           Get the app
         </a>
