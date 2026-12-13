@@ -60,6 +60,8 @@ const config: Config = {
           700: "#345488",
           800: "#2f4870",
           900: "#2b3f5e",
+          // Deep navy for the homepage stats band.
+          950: "#10264f",
         },
       },
     },

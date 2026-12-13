@@ -1,7 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+
+// Initials of the reviewers quoted in the homepage testimonials, shown as a
+// small avatar stack next to the count.
+const AVATARS = [
+  { initials: 'MG', color: 'bg-orange-100 text-orange-700' },
+  { initials: 'WL', color: 'bg-blue-100 text-blue-700' },
+  { initials: 'JT', color: 'bg-green-100 text-green-700' },
+];
 
 interface SiteStats {
   peoplePracticed: number;
@@ -34,14 +41,19 @@ export default function SiteActivityBadge() {
   if (!stats || stats.peoplePracticed < 50) return null;
 
   return (
-    <div className="inline-flex items-center gap-2 bg-green-50 border border-green-200 text-green-800 text-base font-medium px-4 py-2.5 rounded-full">
-      <span className="relative flex h-3 w-3 flex-shrink-0 items-center justify-center">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-        <span className="relative inline-flex h-3 w-3 rounded-full bg-green-500" />
+    <div className="inline-flex items-center gap-3 bg-white/85 backdrop-blur-sm border border-white text-gray-800 text-xs sm:text-base font-medium pl-2 pr-4 py-1.5 rounded-full shadow-sm whitespace-nowrap">
+      <span className="flex -space-x-2 flex-shrink-0" aria-hidden="true">
+        {AVATARS.map((a) => (
+          <span
+            key={a.initials}
+            className={`w-7 h-7 rounded-full ring-2 ring-white flex items-center justify-center text-[10px] font-bold ${a.color}`}
+          >
+            {a.initials}
+          </span>
+        ))}
       </span>
-      <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0" />
       <span className="leading-none">
-        {stats.peoplePracticed.toLocaleString()}+ people have practiced our tests
+        <span className="font-bold text-gray-900">{stats.peoplePracticed.toLocaleString()}+</span> people have practiced our tests
       </span>
     </div>
   );

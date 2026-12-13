@@ -29,7 +29,7 @@ import ADSENSE_CONFIG from '@/config/adsense';
 import {
   TriangleAlert, ClipboardList, BookOpen, Timer, Flame, DollarSign, Car, Calculator,
   MapPin, GraduationCap, UserCheck, Accessibility, Shield, Gauge, Truck, Anchor, Bike,
-  Navigation, ChevronRight, Globe, Layers,
+  Navigation, ChevronRight, Globe, Layers, ArrowRight, Sparkles, FileQuestion, Target, Languages,
 } from 'lucide-react';
 
 export default function Home() {
@@ -75,89 +75,88 @@ export default function Home() {
     <div className="min-h-screen bg-gradient-to-b from-white to-gray-50">
       <Header />
 
-      {/* Preload the hero background image so the browser starts the
-          download immediately rather than discovering it via the inline
-          style. Cuts LCP discovery time and is the single biggest LCP fix
-          for the homepage. */}
-      <link
-        rel="preload"
-        as="image"
-        href="/images/hero-image.webp"
-        fetchPriority="high"
-      />
-
-      {/* Hero Section - Full Width */}
-      <div
-        className="text-center relative w-full"
-        style={{
-          backgroundImage: 'url(/images/hero-image.webp)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-        }}
-      >
-        {/* Overlay for better text readability */}
-        <div className="absolute inset-0 bg-white/70"></div>
+      {/* Hero Section - Full Width. The photo is a next/image with `priority`
+          so it is preloaded and served at the right size per viewport (it is
+          the homepage LCP element). */}
+      <section className="relative w-full overflow-hidden text-center">
+        <Image
+          src="/images/hero-highway.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[center_40%]"
+        />
+        {/* Light wash so the dark text stays readable. Heavier on phones,
+            where the tall crop puts text over the asphalt instead of the sky. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-white/80 via-white/65 to-white/30 md:from-white/50 md:via-white/25 md:to-transparent"
+        />
 
         {/* Content */}
-        <div className="relative z-10 container mx-auto px-4 py-20">
-          <div className="flex flex-col md:flex-row items-center justify-center gap-12 max-w-5xl mx-auto">
-            {/* DMV Logo - Left side on desktop */}
+        <div className="relative z-10 container mx-auto px-4 py-12 md:py-16 lg:py-20">
+          <div className="flex flex-col md:flex-row items-center justify-center gap-8 lg:gap-12 max-w-6xl mx-auto">
+            {/* DMV seal - left side on desktop */}
             <div className="flex-shrink-0 hidden md:block">
               <Image
-                src="/images/dmv-logo.webp"
-                alt="DMV California Logo"
+                src="/images/hero-dmv-seal.webp"
+                alt="California DMV seal"
                 width={240}
                 height={240}
-                className="drop-shadow-2xl"
+                className="w-40 lg:w-56 xl:w-60 h-auto drop-shadow-[0_12px_24px_rgba(15,37,87,0.35)]"
                 priority
               />
             </div>
 
             {/* Main Content */}
-            <div className="flex-1">
-              <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
-                Pass Your California DMV Test
-                <span className="block text-primary mt-2">First Try</span>
+            <div className="flex-1 max-w-2xl">
+              <p className="inline-flex items-center gap-2 bg-white/85 backdrop-blur-sm border border-white text-gray-800 text-xs sm:text-sm font-semibold px-3 sm:px-4 py-1.5 rounded-full shadow-sm mb-5">
+                <Sparkles className="w-4 h-4 text-amber-500 flex-shrink-0" />
+                Free California DMV practice tests, no signup
+              </p>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-gray-900 leading-[1.08] mb-5">
+                Pass Your California DMV Test{' '}
+                <span className="text-primary whitespace-nowrap">First Try</span>
               </h1>
-              <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+              <p className="text-lg md:text-xl text-gray-800 mb-8 max-w-xl mx-auto">
                 Master your California driving knowledge with interactive quizzes, practice tests, and comprehensive study guides.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link
                   href="/practice-test"
-                  className="inline-block bg-primary hover:bg-primary-600 text-white font-bold py-4 px-8 rounded-lg text-lg transition-colors shadow-lg whitespace-nowrap"
+                  className="inline-flex items-center gap-2 bg-primary hover:bg-primary-600 border-2 border-primary-300 text-white font-bold py-4 px-8 rounded-xl text-lg transition-colors shadow-lg shadow-primary/30 whitespace-nowrap"
                 >
-                  Start Practice Test
+                  Start Practice Test <ArrowRight className="w-5 h-5 flex-shrink-0" />
                 </Link>
                 <DailyChallengeBanner variant="hero" />
               </div>
-              <div className="mt-4">
+              <div className="mt-6">
                 <SiteActivityBadge />
               </div>
             </div>
 
-            {/* Seal of Success - Right side on desktop */}
+            {/* Success seal - right side on desktop */}
             <div className="flex-shrink-0 hidden md:block">
               <Image
-                src="/images/success-green.webp"
-                alt="Seal of Success"
+                src="/images/hero-success-seal.webp"
+                alt="100% success seal"
                 width={240}
                 height={240}
-                className="drop-shadow-2xl"
+                className="w-40 lg:w-56 xl:w-60 h-auto drop-shadow-[0_12px_24px_rgba(15,37,87,0.35)]"
                 priority
               />
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Trust + Stats — full-width blue band */}
-      <section className="bg-gradient-to-br from-dmv-700 via-dmv-600 to-dmv-500 shadow-lg">
+      {/* Trust + Stats: full-width navy band */}
+      <section className="bg-gradient-to-r from-dmv-950 via-[#17346f] to-dmv-950 shadow-lg">
         <div className="container mx-auto px-6 py-8">
-          <div className="flex flex-col md:flex-row items-center gap-6">
+          <div className="flex flex-col lg:flex-row items-center lg:items-stretch gap-6 lg:gap-8">
             {/* Left: tagline */}
-            <div className="md:w-56 flex-shrink-0 text-center md:text-left">
+            <div className="lg:w-56 flex-shrink-0 text-center lg:text-left lg:self-center">
               <p className="text-dmv-200 text-xs font-semibold uppercase tracking-widest mb-2">California DMV</p>
               <h2 className="text-xl font-extrabold text-white leading-snug mb-2">
                 Trusted by 180,000+ California drivers
@@ -166,30 +165,35 @@ export default function Home() {
             </div>
 
             {/* Divider */}
-            <div className="hidden md:block w-px self-stretch bg-white/20 mx-2" />
+            <div className="hidden lg:block w-px bg-white/15" />
 
             {/* Stats */}
-            <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-y-6 gap-x-4 text-center">
-              <div>
-                <div className="text-4xl md:text-5xl font-extrabold text-white">{totalQuestions.toLocaleString()}+</div>
-                <div className="text-dmv-200 text-sm mt-1">Practice Questions</div>
-              </div>
-              <div>
-                <div className="text-4xl md:text-5xl font-extrabold text-white">{totalTests}+</div>
-                <div className="text-dmv-200 text-sm mt-1">
-                  <Link href="/practice-test" className="hover:text-white transition-colors">Practice Tests</Link>
+            <div className="flex-1 w-full grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+              {[
+                { Icon: FileQuestion, value: `${totalQuestions.toLocaleString()}+`, label: 'Practice Questions' },
+                { Icon: Target, value: `${totalTests}+`, label: 'Practice Tests', href: '/practice-test' },
+                { Icon: Languages, value: '13', label: 'Languages' },
+                { Icon: BookOpen, value: `${totalBlogPosts}+`, label: 'Blog Articles', href: '/blog' },
+              ].map(({ Icon: StatIcon, value, label, href }) => (
+                <div
+                  key={label}
+                  className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 rounded-2xl bg-white/[0.06] border border-white/10 px-4 py-5 sm:px-5 text-center sm:text-left"
+                >
+                  <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-dmv-500/25 flex items-center justify-center">
+                    <StatIcon className="w-6 h-6 text-dmv-200" />
+                  </div>
+                  <div>
+                    <div className="text-3xl sm:text-4xl font-extrabold text-white leading-none">{value}</div>
+                    <div className="text-dmv-200 text-sm mt-1.5">
+                      {href ? (
+                        <Link href={href} className="hover:text-white transition-colors">{label}</Link>
+                      ) : (
+                        label
+                      )}
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <div>
-                <div className="text-4xl md:text-5xl font-extrabold text-white">13</div>
-                <div className="text-dmv-200 text-sm mt-1">Languages</div>
-              </div>
-              <div>
-                <div className="text-4xl md:text-5xl font-extrabold text-white">{totalBlogPosts}+</div>
-                <div className="text-dmv-200 text-sm mt-1">
-                  <Link href="/blog" className="hover:text-white transition-colors">Blog Articles</Link>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
@@ -198,8 +202,12 @@ export default function Home() {
       <main id="main-content" className="container mx-auto px-4 py-8">
 
         {/* Testimonials */}
-        <div className="mb-12">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="mb-12 grid grid-cols-1 xl:grid-cols-4 gap-5 xl:gap-8 items-center">
+          <div className="text-center xl:text-left">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">What our students say</h2>
+            <p className="text-gray-600">Trusted by thousands of drivers across California</p>
+          </div>
+          <div className="xl:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
               {
                 rating: 5,
