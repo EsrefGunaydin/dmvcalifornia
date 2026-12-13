@@ -29,6 +29,7 @@ export default function Page() {
         h1="California DMV Drug & Alcohol Test"
         intro="Alcohol and drug questions are guaranteed on the California written test. Learn the limits and penalties, then practice the exact questions."
         quizSlug="practice-test-dui-laws-and-safety-requirements"
+        sampleCategories={['DUI Laws']}
         quizLabel="Start the Drug & Alcohol practice test"
         gradient="from-rose-600 via-red-600 to-orange-600"
         factsTitle="Key alcohol & drug facts to know"

@@ -7,7 +7,6 @@ import Footer from '@/components/Footer';
 import CookieBanner from '@/components/CookieBanner';
 import QuizViewTracker from '@/components/quiz/QuizViewTracker';
 import AppPromotion from '@/components/AppPromotion';
-import WordCubesPromo from '@/components/WordCubesPromo';
 import MultiplexAd from '@/components/MultiplexAd';
 import GamesCrossPromo from '@/components/games/GamesCrossPromo';
 import ReactionTest, { type ReactionState } from '@/components/games/ReactionTest';
@@ -92,7 +91,7 @@ export default function ReactionTestContent() {
             </div>
 
             <aside className="space-y-4">
-              <div className="sticky top-24 space-y-4">
+              <div className="sticky top-36 space-y-4">
                 <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
                   <ReactionScoreboard
                     quizId={quizId}
@@ -103,7 +102,6 @@ export default function ReactionTestContent() {
                   />
                 </div>
 
-                <WordCubesPromo placement="reaction_test" />
 
                 <AppPromotion variant="compact" />
 

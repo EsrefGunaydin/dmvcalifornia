@@ -29,6 +29,7 @@ export default function Page() {
         h1="California DMV Speed Limits Test"
         intro="From blind intersections to freeways, California has a speed limit for every situation. Learn them all, then practice the exact questions."
         quizSlug="practice-test-speed-limits-and-traffic-laws"
+        sampleCategories={['Speed Limits', 'Speed Laws']}
         quizLabel="Start the Speed Limits practice test"
         gradient="from-amber-500 via-orange-600 to-red-600"
         factsTitle="California speed limits (unless posted otherwise)"

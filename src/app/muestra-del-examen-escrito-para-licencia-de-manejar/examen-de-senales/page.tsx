@@ -127,7 +127,7 @@ export default async function SpanishSignTestPage() {
 
               {/* Sidebar */}
               <div className="lg:col-span-1">
-                <div className="sticky top-24 space-y-4">
+                <div className="sticky top-36 space-y-4">
                   <Leaderboard
                     entries={quizLeaderboard}
                     quizTitle={quiz.title}

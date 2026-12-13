@@ -9,7 +9,6 @@ import LanguagePills from '@/components/LanguagePills';
 import Leaderboard from '@/components/quiz/Leaderboard';
 import QuizViewTracker from '@/components/quiz/QuizViewTracker';
 import AppPromotion from '@/components/AppPromotion';
-import WordCubesPromo from '@/components/WordCubesPromo';
 import { getBaseViews } from '@/lib/quiz-base-views';
 import signData from '@/data/road-signs-test.json';
 import { ROAD_SIGN_LANG_CODES } from '@/data/road-signs-i18n';
@@ -153,9 +152,8 @@ export default async function RoadSignsTestPage() {
 
                 {/* Sidebar */}
                 <div className="lg:col-span-1">
-                  <div className="sticky top-24 space-y-4">
+                  <div className="sticky top-36 space-y-4">
                     <Leaderboard entries={leaderboard} quizTitle={QUIZ_TITLE} quizId={QUIZ_ID} limit={10} />
-                    <WordCubesPromo placement="road_signs" />
 
                     <AppPromotion variant="compact" />
                   </div>

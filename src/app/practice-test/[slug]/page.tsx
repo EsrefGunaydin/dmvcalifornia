@@ -1,7 +1,7 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CookieBanner from '@/components/CookieBanner';
-import { Lightbulb } from 'lucide-react';
+import { Lightbulb, ArrowLeft } from 'lucide-react';
 import QuizEngine from '@/components/quiz/QuizEngine';
 import QuizAllQuestions from '@/components/quiz/QuizAllQuestions';
 import Leaderboard from '@/components/quiz/Leaderboard';
@@ -9,7 +9,6 @@ import QuizViewTracker from '@/components/quiz/QuizViewTracker';
 import RelatedQuizzes from '@/components/quiz/RelatedQuizzes';
 import { getBaseViews } from '@/lib/quiz-base-views';
 import AppPromotion from '@/components/AppPromotion';
-import WordCubesPromo from '@/components/WordCubesPromo';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getAllFixedQuizzes } from '@/lib/allQuizzes';
@@ -158,61 +157,33 @@ export default async function QuizPage({ params }: { params: Promise<{ slug: str
       />
       <Header />
 
-      <main className="min-h-screen bg-gray-50 py-8">
+      <main className="min-h-screen bg-gray-50 py-5 md:py-6">
         <div className="container mx-auto px-4">
-          {/* Breadcrumb */}
-          <div className="mb-6">
+          {/* Compact header: the first question should be on screen without
+              scrolling, so the long description sits below the quiz. */}
+          <div className="max-w-6xl mx-auto mb-4 md:mb-5">
             <Link
               href="/practice-test"
-              className="text-primary hover:text-primary-600 font-medium text-sm flex items-center gap-2"
+              className="text-dmv-700 hover:text-dmv-950 font-semibold text-sm inline-flex items-center gap-1.5"
             >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-              Back to All Practice Tests
+              <ArrowLeft className="w-4 h-4" /> All practice tests
             </Link>
-          </div>
-
-          {/* Quiz Header */}
-          <div className="bg-white rounded-lg shadow-lg p-6 mb-8">
-            <div className="mb-4">
-              <span className="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
-                {quiz.category}
-              </span>
-            </div>
-            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-              {quiz.title}
-            </h1>
-            <p className="text-lg text-gray-600 mb-4">
-              {quiz.description}
-            </p>
-
-            <div className="mb-6">
-              <QuizViewTracker quizId={quizId} baseViews={getBaseViews(quizId)} variant="prominent" />
-            </div>
-
-            {/* Quiz Stats */}
-            <div className="flex flex-wrap gap-6 text-sm">
-              <div className="flex items-center gap-2 text-gray-600">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-                <span><strong>{quiz.questions.length}</strong> Questions</span>
+            <div className="mt-2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 min-w-0">
+                <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-gray-900">
+                  {quiz.title}
+                </h1>
+                <span className="bg-primary-100 text-primary-800 px-2.5 py-1 rounded-full text-xs font-bold">
+                  {quiz.category}
+                </span>
               </div>
-              <div className="flex items-center gap-2 text-gray-600">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <span><strong>{quiz.passingScore}%</strong> Required to Pass</span>
-              </div>
-              {quiz.timeLimit && (
-                <div className="flex items-center gap-2 text-gray-600">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  <span><strong>{quiz.timeLimit}</strong> Minutes Time Limit</span>
-                </div>
-              )}
+              <ul className="flex flex-wrap items-center gap-2 text-sm font-semibold text-gray-800">
+                <li className="bg-white border border-gray-300 rounded-full px-3.5 py-1.5">{quiz.questions.length} questions</li>
+                <li className="bg-white border border-gray-300 rounded-full px-3.5 py-1.5">{quiz.passingScore}% to pass</li>
+                {quiz.timeLimit && (
+                  <li className="bg-white border border-gray-300 rounded-full px-3.5 py-1.5">{quiz.timeLimit} minutes</li>
+                )}
+              </ul>
             </div>
           </div>
 
@@ -230,12 +201,19 @@ export default async function QuizPage({ params }: { params: Promise<{ slug: str
                       : undefined
                   }
                 />
+                <section className="mt-6 bg-white rounded-2xl border border-gray-200 p-6">
+                  <h2 className="text-lg font-bold text-gray-900">About this test</h2>
+                  <p className="mt-2 text-gray-600 leading-relaxed">{quiz.description}</p>
+                  <div className="mt-4">
+                    <QuizViewTracker quizId={quizId} baseViews={getBaseViews(quizId)} variant="prominent" />
+                  </div>
+                </section>
                 <QuizAllQuestions questions={quiz.questions} />
               </div>
 
               {/* Compact Sidebar */}
               <div className="lg:col-span-1">
-                <div className="sticky top-24 space-y-4">
+                <div className="sticky top-36 space-y-4">
                   <Leaderboard
                     entries={quizLeaderboard}
                     quizTitle={quiz.title}
@@ -244,12 +222,10 @@ export default async function QuizPage({ params }: { params: Promise<{ slug: str
                   />
 
                   {/* App Promotion */}
-                  <WordCubesPromo placement="practice_test" />
-
                   <AppPromotion variant="compact" />
 
                   {/* Compact Quick Tips Card */}
-                  <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                  <div className="bg-white border border-gray-200 rounded-2xl p-4">
                   <h3 className="text-base font-bold text-gray-900 mb-2 flex items-center gap-1">
                     <Lightbulb className="w-4 h-4 text-amber-500 flex-shrink-0" /> Quick Tips
                   </h3>

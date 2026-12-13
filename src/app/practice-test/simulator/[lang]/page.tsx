@@ -1,11 +1,10 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CookieBanner from '@/components/CookieBanner';
-import { Lightbulb } from 'lucide-react';
+import { Lightbulb, ArrowLeft } from 'lucide-react';
 import Leaderboard from '@/components/quiz/Leaderboard';
 import RelatedQuizzes from '@/components/quiz/RelatedQuizzes';
 import AppPromotion from '@/components/AppPromotion';
-import WordCubesPromo from '@/components/WordCubesPromo';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { fetchLeaderboard } from '@/lib/leaderboard';
@@ -93,56 +92,52 @@ export default async function SimulatorPage({ params }: { params: Promise<{ lang
     <>
       <Header />
 
-      <main className="min-h-screen bg-gray-50 py-8">
+      <main className="min-h-screen bg-gray-50 py-5 md:py-6">
         <div className="container mx-auto px-4">
-          <div className="mb-6">
+          <div className="max-w-6xl mx-auto mb-4 md:mb-5">
             <Link
               href="/practice-test"
-              className="text-primary hover:text-primary-600 font-medium text-sm flex items-center gap-2"
+              className="text-dmv-700 hover:text-dmv-950 font-semibold text-sm inline-flex items-center gap-1.5"
             >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-              Back to All Practice Tests
+              <ArrowLeft className="w-4 h-4" /> All practice tests
             </Link>
-          </div>
-
-          <div className="bg-white rounded-lg shadow-lg p-6 mb-8">
-            <div className="mb-4">
-              <span className="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-gray-900">
+                Practice Test Simulator ({LANGUAGE_NAMES[lang]})
+              </h1>
+              <span className="bg-primary-100 text-primary-800 px-2.5 py-1 rounded-full text-xs font-bold">
                 Simulator
               </span>
             </div>
-            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-              Practice Test Simulator ({LANGUAGE_NAMES[lang]})
-            </h1>
-            <p className="text-lg text-gray-600 mb-4">
-              A fresh, random question set every attempt, drawn from a pool of {poolSize} questions in{' '}
-              {LANGUAGE_NAMES[lang]}, instead of the same fixed test every time.
-            </p>
-            <QuizViewTracker quizId={quizId} baseViews={getBaseViews(quizId)} variant="prominent" />
           </div>
 
           <div className="max-w-6xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-6">
               <div>
                 <SimulatorContent lang={lang} nextQuiz={relatedQuizzes[0] ? { slug: relatedQuizzes[0].slug, title: relatedQuizzes[0].title } : undefined} />
+                <section className="mt-6 bg-white rounded-2xl border border-gray-200 p-6">
+                  <h2 className="text-lg font-bold text-gray-900">About the simulator</h2>
+                  <p className="mt-2 text-gray-600 leading-relaxed">
+                    A fresh, random question set every attempt, drawn from a pool of {poolSize} questions in{' '}
+                    {LANGUAGE_NAMES[lang]}, instead of the same fixed test every time.
+                  </p>
+                  <div className="mt-4">
+                    <QuizViewTracker quizId={quizId} baseViews={getBaseViews(quizId)} variant="prominent" />
+                  </div>
+                </section>
               </div>
 
               <div className="lg:col-span-1">
-                <div className="sticky top-24 space-y-4">
+                <div className="sticky top-36 space-y-4">
                   <Leaderboard
                     entries={leaderboardEntries}
                     quizTitle={`Simulator (${LANGUAGE_NAMES[lang]})`}
                     quizId={quizId}
                     limit={10}
                   />
-
-                  <WordCubesPromo placement="simulator" />
-
                   <AppPromotion variant="compact" />
 
-                  <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                  <div className="bg-white border border-gray-200 rounded-2xl p-4">
                     <h3 className="text-base font-bold text-gray-900 mb-2 flex items-center gap-1">
                       <Lightbulb className="w-4 h-4 text-amber-500 flex-shrink-0" /> Quick Tips
                     </h3>

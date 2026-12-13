@@ -17,29 +17,29 @@ export interface PracticeTestCtaConfig {
 /**
  * In-content call-to-action that funnels high-traffic informational blog
  * readers into our practice tests (engagement + return visits + ad RPM), and
- * spreads internal links to related DMV guides. DMV-blue themed to match the
- * keyword hubs. Render it from a blog post that defines `testCta`.
+ * spreads internal links to related DMV guides. Navy themed to match the
+ * other landing pages. Render it from a blog post that defines `testCta`.
  */
 export default function PracticeTestCTA({ config }: { config: PracticeTestCtaConfig }) {
   return (
-    <aside className="my-8 rounded-2xl border-2 border-dmv-200 bg-gradient-to-br from-dmv-50 to-white p-6 md:p-7 not-prose">
+    <aside className="my-8 rounded-2xl bg-dmv-950 text-white p-6 md:p-7 not-prose">
       <div className="flex items-start gap-4">
-        <div className="hidden sm:flex flex-shrink-0 items-center justify-center w-12 h-12 rounded-xl bg-dmv-600 text-white" aria-hidden="true">
+        <div className="hidden sm:flex flex-shrink-0 items-center justify-center w-12 h-12 rounded-xl bg-white/10 text-white" aria-hidden="true">
           <FileText className="w-6 h-6" />
         </div>
         <div className="flex-1">
-          <h2 className="text-xl font-bold text-dmv-800 mb-1.5">{config.heading}</h2>
-          <p className="text-gray-700 mb-4 leading-relaxed">{config.blurb}</p>
+          <h2 className="text-xl md:text-2xl font-extrabold text-white mb-1.5">{config.heading}</h2>
+          <p className="text-dmv-100 mb-4 leading-relaxed">{config.blurb}</p>
           <Link
             href={config.href}
-            className="inline-block bg-dmv-600 text-white font-bold px-6 py-3 rounded-lg shadow hover:bg-dmv-700 transition-colors"
+            className="inline-block bg-primary-600 hover:bg-primary-700 border-2 border-primary-300 text-white font-bold px-6 py-3 rounded-xl transition-colors"
           >
             {config.label}
           </Link>
 
           {config.relatedLinks && config.relatedLinks.length > 0 && (
-            <div className="mt-5 pt-4 border-t border-dmv-100">
-              <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">
+            <div className="mt-5 pt-4 border-t border-white/15">
+              <p className="text-xs font-semibold uppercase tracking-wide text-dmv-200 mb-2">
                 Related DMV guides
               </p>
               <div className="flex flex-wrap gap-2">
@@ -47,7 +47,7 @@ export default function PracticeTestCTA({ config }: { config: PracticeTestCtaCon
                   <Link
                     key={l.href}
                     href={l.href}
-                    className="bg-white text-dmv-700 border border-dmv-200 px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-dmv-600 hover:text-white transition-colors"
+                    className="inline-flex items-center min-h-[40px] border border-dmv-400 text-white px-3.5 rounded-full text-sm font-semibold hover:border-white transition-colors"
                   >
                     {l.label}
                   </Link>

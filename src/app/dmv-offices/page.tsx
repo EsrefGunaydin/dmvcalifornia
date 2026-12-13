@@ -4,6 +4,9 @@ import Footer from '../../components/Footer';
 import CookieBanner from '../../components/CookieBanner';
 import officesData from '../../data/dmv_offices.json';
 import { REGIONS, officesInRegion } from '../../data/dmv-regions';
+import { Phone } from 'lucide-react';
+import OfficeSearch from '@/components/landing/OfficeSearch';
+import { Crumbs, CtaBand, btnOnNavy } from '@/components/landing/ui';
 
 const SITE_URL = 'https://dmvcalifornia.us';
 const DMV_PHONE = '1-800-777-0133';
@@ -107,33 +110,36 @@ export default function DMVOfficesPage() {
       />
       <Header />
 
-      {/* Hero Section */}
-      <section className="bg-gradient-to-r from-primary to-primary-600 text-white py-12">
-        <div className="container mx-auto px-4">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
+      {/* Hero: office search and tap-to-call */}
+      <section className="bg-dmv-950 text-white">
+        <div className="container mx-auto px-4 pt-10 md:pt-12 pb-20">
+          <Crumbs items={[{ label: 'Home', href: '/' }, { label: 'DMV offices' }]} />
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] mt-4 mb-4 max-w-3xl">
             California DMV Phone Number, Hours &amp; Locations
           </h1>
-          <p className="text-xl text-white/90 max-w-2xl">
+          <p className="text-lg md:text-xl text-dmv-100 max-w-2xl mb-6">
             Call the California DMV at{' '}
-            <a href={`tel:${DMV_PHONE.replace(/-/g, '')}`} className="font-bold underline">
+            <a href={`tel:${DMV_PHONE.replace(/-/g, '')}`} className="font-bold text-white underline">
               {DMV_PHONE}
             </a>
             . Find DMV hours, how to make an appointment, online services, and every office location statewide.
           </p>
-          <div className="mt-6">
-            <span className="bg-white/20 px-4 py-2 rounded-full text-sm">
-              {offices.length} Locations Statewide
-            </span>
+          <OfficeSearch offices={offices.map((o) => ({ name: o.name, slug: o.slug, address: o.address }))} />
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a href={`tel:${DMV_PHONE.replace(/-/g, '')}`} className={btnOnNavy}>
+              <Phone className="w-5 h-5" aria-hidden="true" /> Call {DMV_PHONE}
+            </a>
+            <span className="text-dmv-200 font-medium">{offices.length} locations statewide</span>
           </div>
         </div>
       </section>
 
       {/* Contact & Quick Info — directly answers the high-volume
           "dmv phone number / hours / appointment" searches. */}
-      <section className="container mx-auto px-4 -mt-8 mb-8 relative z-10">
+      <section className="container mx-auto px-4 -mt-12 mb-10 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Phone */}
-          <div className="bg-white rounded-lg shadow p-5 border border-gray-100">
+          <div className="bg-white rounded-2xl shadow-lg p-5 border border-gray-200">
             <div className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-1">
               Phone Number
             </div>
@@ -149,7 +155,7 @@ export default function DMVOfficesPage() {
           </div>
 
           {/* Hours */}
-          <div className="bg-white rounded-lg shadow p-5 border border-gray-100">
+          <div className="bg-white rounded-2xl shadow-lg p-5 border border-gray-200">
             <div className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-1">
               Hours
             </div>
@@ -160,7 +166,7 @@ export default function DMVOfficesPage() {
           </div>
 
           {/* Appointment */}
-          <div className="bg-white rounded-lg shadow p-5 border border-gray-100">
+          <div className="bg-white rounded-2xl shadow-lg p-5 border border-gray-200">
             <div className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-1">
               Appointments
             </div>
@@ -178,7 +184,7 @@ export default function DMVOfficesPage() {
           </div>
 
           {/* Online services */}
-          <div className="bg-white rounded-lg shadow p-5 border border-gray-100">
+          <div className="bg-white rounded-2xl shadow-lg p-5 border border-gray-200">
             <div className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-1">
               Online Services
             </div>
@@ -200,18 +206,18 @@ export default function DMVOfficesPage() {
       {/* Browse by region — internal-links the regional hub pages and helps
           users find "[region] DMV offices" without scrolling the A–Z list. */}
       <section className="container mx-auto px-4 mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4">Browse DMV offices by region</h2>
+        <h2 className="text-2xl font-extrabold text-gray-900 mb-4">Browse DMV offices by region</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {REGIONS.map((r) => (
             <Link
               key={r.slug}
               href={`/dmv-offices/${r.slug}`}
-              className="block p-4 bg-white rounded-lg shadow border border-gray-200 hover:border-primary hover:shadow-lg transition-all group"
+              className="block p-4 bg-white rounded-2xl border border-gray-200 hover:border-gray-400 transition-colors group"
             >
-              <div className="font-bold text-gray-900 group-hover:text-primary transition-colors">
+              <div className="font-bold text-gray-900 group-hover:text-dmv-700 transition-colors">
                 {r.name}
               </div>
-              <div className="text-sm text-gray-500 mt-1">
+              <div className="text-sm font-semibold text-dmv-700 mt-1">
                 {officesInRegion(r.key).length} offices →
               </div>
             </Link>
@@ -219,15 +225,24 @@ export default function DMVOfficesPage() {
         </div>
       </section>
 
+      <div className="container mx-auto px-4 mb-10">
+        <CtaBand
+          title="Taking the written test at your visit?"
+          text="Practice first. Free tests in 13 languages, no signup."
+          href="/practice-test"
+          label="Take a practice test"
+        />
+      </div>
+
       {/* Quick Navigation */}
-      <section className="bg-white border-b py-4 sticky top-0 z-10 shadow-sm">
+      <section className="bg-white border-y border-gray-200 py-4">
         <div className="container mx-auto px-4">
           <div className="flex flex-wrap gap-2 justify-center">
             {letters.map(letter => (
               <a
                 key={letter}
                 href={`#letter-${letter}`}
-                className="px-3 py-1.5 rounded-full bg-gray-100 hover:bg-primary hover:text-white text-sm font-medium transition-colors"
+                className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl bg-white border border-gray-300 text-dmv-950 hover:bg-dmv-950 hover:text-white hover:border-dmv-950 font-bold transition-colors"
               >
                 {letter}
               </a>
@@ -240,7 +255,7 @@ export default function DMVOfficesPage() {
       <section className="container mx-auto px-4 py-12">
         {letters.map(letter => (
           <div key={letter} id={`letter-${letter}`} className="mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-6 border-b-2 border-primary pb-2">
+            <h2 className="text-3xl font-extrabold text-gray-900 mb-6 border-b-2 border-primary pb-2 scroll-mt-36">
               {letter}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -248,9 +263,9 @@ export default function DMVOfficesPage() {
                 <Link
                   key={office.id}
                   href={`/${office.slug}`}
-                  className="block p-4 bg-white rounded-lg shadow hover:shadow-lg transition-shadow border border-gray-200 hover:border-primary group"
+                  className="block p-4 bg-white rounded-2xl border border-gray-200 hover:border-gray-400 transition-colors group"
                 >
-                  <h3 className="text-lg font-bold text-gray-900 group-hover:text-primary transition-colors mb-2">
+                  <h3 className="text-lg font-bold text-gray-900 group-hover:text-dmv-700 transition-colors mb-2">
                     {office.name} DMV
                   </h3>
                   <div className="flex items-center text-sm text-gray-600 mb-1">
@@ -265,8 +280,8 @@ export default function DMVOfficesPage() {
                     </svg>
                     {office.hours}
                   </div>
-                  <div className="mt-3 text-primary font-semibold text-sm flex items-center">
-                    View Details
+                  <div className="mt-3 text-dmv-700 font-bold text-sm flex items-center">
+                    Office details
                     <svg className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
@@ -282,14 +297,14 @@ export default function DMVOfficesPage() {
           question searches and feeds the FAQPage structured data above. */}
       <section className="bg-white border-t">
         <div className="container mx-auto px-4 py-12 max-w-3xl">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">
-            California DMV: Frequently Asked Questions
+          <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-6">
+            California DMV: frequently asked questions
           </h2>
           <div className="space-y-3">
             {FAQ.map((item) => (
               <details
                 key={item.q}
-                className="group bg-gray-50 rounded-lg border border-gray-200 p-4"
+                className="group bg-gray-50 rounded-2xl border border-gray-200 p-4 md:p-5"
               >
                 <summary className="font-semibold text-gray-900 cursor-pointer list-none flex justify-between items-center">
                   {item.q}

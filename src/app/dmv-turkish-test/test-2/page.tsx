@@ -117,7 +117,7 @@ export default async function TurkishTest2Page() {
 
             {/* Leaderboard Sidebar */}
             <div className="lg:col-span-1">
-              <div className="sticky top-24">
+              <div className="sticky top-36">
                 <Leaderboard
                   entries={quizLeaderboard}
                   quizTitle={quiz.title}

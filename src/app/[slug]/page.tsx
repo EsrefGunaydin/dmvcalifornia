@@ -172,7 +172,7 @@ function resolvePostImage(post: { hero_image?: string | null; content: string })
 }
 
 // Generate Table of Contents from H2 headings
-function generateTableOfContents(htmlContent: string): { toc: string; processedHtml: string } {
+function generateTableOfContents(htmlContent: string): { toc: string; processedHtml: string; headings: { text: string; id: string }[] } {
   const h2Regex = /<h2[^>]*>(.*?)<\/h2>/gi;
   const headings: { text: string; id: string }[] = [];
   let match;
@@ -198,16 +198,16 @@ function generateTableOfContents(htmlContent: string): { toc: string; processedH
 
   // Generate TOC HTML
   if (headings.length === 0) {
-    return { toc: '', processedHtml };
+    return { toc: '', processedHtml, headings };
   }
 
   const tocHtml = `
-<div class="table-of-contents bg-white border-2 border-gray-200 rounded-lg p-6 mb-8 not-prose">
+<div class="table-of-contents bg-white border border-gray-200 rounded-2xl p-6 mb-8 not-prose xl:hidden">
   <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-    <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg class="w-5 h-5 text-dmv-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
     </svg>
-    Table Of Contents
+    On this page
   </h2>
   <ol class="space-y-2">
     ${headings.map((heading, index) => `
@@ -222,7 +222,7 @@ function generateTableOfContents(htmlContent: string): { toc: string; processedH
 </div>
   `;
 
-  return { toc: tocHtml, processedHtml };
+  return { toc: tocHtml, processedHtml, headings };
 }
 
 // Process HTML content to improve image attributes and embed YouTube videos
@@ -703,10 +703,12 @@ function renderBlogPost(postIn: BlogPost) {
   // Generate Table of Contents for long articles (>1000 words)
   const wordCount = post.content.replace(/<[^>]*>/g, '').split(/\s+/).length;
   let tocHtml = '';
+  let tocHeadings: { text: string; id: string }[] = [];
 
   if (wordCount > 1000) {
-    const { toc, processedHtml } = generateTableOfContents(processedContent);
+    const { toc, processedHtml, headings } = generateTableOfContents(processedContent);
     tocHtml = toc;
+    tocHeadings = headings;
     processedContent = processedHtml;
 
     // Insert TOC after first paragraph
@@ -813,7 +815,11 @@ function renderBlogPost(postIn: BlogPost) {
       />
 
       {/* Article */}
-      <article lang={post.lang || 'en'} className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 max-w-4xl">
+      {/* On wide screens the contents list sits beside the article and stays
+          in view. The article column keeps its 4xl width, so in-content ads
+          are unaffected; below xl the layout is unchanged. */}
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 max-w-4xl xl:max-w-[1196px] xl:grid xl:grid-cols-[minmax(0,1fr)_260px] xl:gap-10">
+      <article lang={post.lang || 'en'} className="min-w-0">
             {/* Breadcrumb */}
             <nav className="mb-8" aria-label="Breadcrumb">
               <ol className="flex items-center space-x-2 text-sm text-gray-600">
@@ -876,7 +882,7 @@ function renderBlogPost(postIn: BlogPost) {
             </header>
 
             {/* Post Content - Centered */}
-            <div className="bg-white rounded-lg shadow-sm p-4 md:p-8 mb-8">
+            <div className="bg-white rounded-2xl border border-gray-200 p-4 md:p-8 mb-8">
           {/* Blog post content with read more functionality */}
           <Suspense fallback={
             <div
@@ -1130,6 +1136,33 @@ function renderBlogPost(postIn: BlogPost) {
           )}
         </div>
       </article>
+
+      <aside className="hidden xl:block" aria-label="On this page">
+        <div className="sticky top-36 flex flex-col gap-4 max-h-[calc(100vh-10rem)]">
+          {tocHeadings.length > 0 && (
+            <nav className="bg-white border border-gray-200 rounded-2xl p-5 min-h-0 overflow-y-auto">
+              <h2 className="text-base font-bold text-gray-900 mb-2">On this page</h2>
+              <ol>
+                {tocHeadings.map((h) => (
+                  <li key={h.id}>
+                    <a
+                      href={`#${h.id}`}
+                      className="block py-1.5 pl-3 border-l-2 border-gray-200 text-sm leading-snug text-gray-700 hover:border-primary hover:text-gray-900 transition-colors"
+                      dangerouslySetInnerHTML={{ __html: h.text }}
+                    />
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+          <Link href="/practice-test" className="block flex-shrink-0 bg-white border-2 border-primary rounded-2xl p-5 hover:shadow-md transition-shadow">
+            <span className="block text-base font-bold text-gray-900">Free practice test</span>
+            <span className="block text-sm text-gray-600 mt-1">Real DMV questions in 13 languages. No signup.</span>
+            <span className="block text-sm font-bold text-primary-700 mt-2">Start practicing →</span>
+          </Link>
+        </div>
+      </aside>
+      </div>
 
       <Footer />
       <CookieBanner />

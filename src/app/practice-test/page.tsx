@@ -1,14 +1,17 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CookieBanner from '@/components/CookieBanner';
 import PracticeTestsContent from '@/components/PracticeTestsContent';
 import {
   TriangleAlert, ClipboardList, Wine, SquareParking, Gauge,
-  Flame, BookOpen, CreditCard, Layers, Navigation, Globe, Zap, RotateCcw, Shuffle,
-  UserCheck, MapPin, GraduationCap, Accessibility, Shield, Anchor, Bike,
+  Flame, BookOpen, CreditCard, Layers, Navigation, Globe, Zap, RotateCcw,   UserCheck, MapPin, GraduationCap, Accessibility, Shield, Anchor, Bike, ArrowRight,
 } from 'lucide-react';
 import DailyChallengeBanner from '@/components/DailyChallengeBanner';
+import SiteActivityBadge from '@/components/SiteActivityBadge';
+import ReviewMistakesStrip from '@/components/ReviewMistakesStrip';
+import { SectionHeading, IconCard, card, tag } from '@/components/landing/ui';
 import { getAllFixedQuizzes } from '@/lib/allQuizzes';
 import { languageAlternates } from '@/lib/language-alternates';
 
@@ -18,120 +21,193 @@ export const metadata = {
   description: 'Free California DMV practice tests in English, Spanish, Turkish and Chinese. Test your knowledge with real DMV questions and prepare for your permit test.',
 };
 
+const LANGUAGE_HUBS = [
+  { label: 'English', href: '/california-dmv-practice-test', lang: 'en' },
+  { label: 'Español', href: '/california-dmv-practice-test-espanol', lang: 'es' },
+  { label: '中文', href: '/california-dmv-practice-test-chinese', lang: 'zh' },
+  { label: 'Tiếng Việt', href: '/california-dmv-practice-test-vietnamese', lang: 'vi' },
+  { label: '한국어', href: '/california-dmv-practice-test-korean', lang: 'ko' },
+  { label: 'Tagalog', href: '/california-dmv-practice-test-tagalog', lang: 'tl' },
+  { label: 'Русский', href: '/california-dmv-practice-test-russian', lang: 'ru' },
+  { label: 'Հայերեն', href: '/california-dmv-practice-test-armenian', lang: 'hy' },
+  { label: 'فارسی', href: '/california-dmv-practice-test-farsi', lang: 'fa' },
+  { label: 'العربية', href: '/california-dmv-practice-test-arabic', lang: 'ar' },
+  { label: 'ਪੰਜਾਬੀ', href: '/california-dmv-practice-test-punjabi', lang: 'pa' },
+  { label: 'हिन्दी', href: '/california-dmv-practice-test-hindi', lang: 'hi' },
+  { label: 'Türkçe', href: '/california-dmv-practice-test-turkish', lang: 'tr' },
+];
+
+const GROUPS = [
+  {
+    title: 'Practice by topic',
+    sub: 'Short tests on single parts of the handbook.',
+    tone: 'blue' as const,
+    items: [
+      { href: '/california-dmv-road-signs-test', Icon: TriangleAlert, title: 'Road Signs Test', desc: 'Identify real California signs with instant answers.' },
+      { href: '/california-dmv-parking-test', Icon: SquareParking, title: 'Parking Test', desc: 'Curb colors and parking on hills, made simple.' },
+      { href: '/california-dmv-speed-limit-test', Icon: Gauge, title: 'Speed Limits Test', desc: 'Every California limit and the Basic Speed Law.' },
+      { href: '/california-dmv-drug-and-alcohol-test', Icon: Wine, title: 'Drug & Alcohol Test', desc: 'BAC limits, implied consent, and DUI penalties.' },
+    ],
+  },
+  {
+    title: 'Test modes',
+    sub: 'Different ways to drill the same question pool.',
+    tone: 'orange' as const,
+    items: [
+      { href: '/20-hardest-dmv-written-test-questions', Icon: Flame, title: '20 Hardest Questions', desc: 'Ranked easiest to hardest, with why people miss each one.' },
+      { href: '/california-dmv-marathon-test', Icon: Layers, title: 'Marathon Test', desc: 'Every question in one run until you master them all.' },
+      { href: '/california-dmv-blitz-test', Icon: Zap, title: 'Blitz Test', desc: '20 questions, 15 seconds each. Answer fast for bonus points.' },
+      { href: '/practice-test/wrong-answers', Icon: RotateCcw, title: 'Review Your Mistakes', desc: 'Retry every question you got wrong across all tests.' },
+    ],
+  },
+  {
+    title: 'Study aids',
+    sub: 'Read first, then test yourself.',
+    tone: 'green' as const,
+    items: [
+      { href: '/california-dmv-cheat-sheet', Icon: ClipboardList, title: 'DMV Cheat Sheet', desc: 'Every fact the written test asks, on one page.' },
+      { href: '/california-dmv-test-study-guide', Icon: BookOpen, title: 'Study Guide', desc: 'A 7-step plan from handbook to full marathon.' },
+      { href: '/california-dmv-fees', Icon: CreditCard, title: 'DMV Fees', desc: 'License, REAL ID, and registration costs for 2026.' },
+      { href: '/california-dmv-practice-test-for-seniors', Icon: UserCheck, title: 'Senior Drivers', desc: 'Renewal rules, vision tests, and re-examination for drivers 70+.' },
+    ],
+  },
+];
+
 export default function PracticeTestsPage() {
   // New York (and any future non-California state) quizzes live in the same
   // pool but don't belong under this California-branded index/category list.
   const quizzes = getAllFixedQuizzes().filter((q) => !q.category.startsWith('New York DMV'));
+  const featured = quizzes.find((q) => q.slug === 'california-dmv-practice-test-2026') ?? quizzes[0];
 
   return (
     <>
       <Header />
 
       <main className="min-h-screen bg-gray-50">
-        {/* Hero Section */}
-        <section className="bg-gradient-to-r from-primary to-primary-600 text-white py-12">
-          <div className="container mx-auto px-4">
-            <div className="max-w-3xl mx-auto text-center">
-              <h1 className="text-4xl md:text-5xl font-bold mb-4">
+        {/* Hero: same highway photo as the homepage, with a start action */}
+        <section className="relative w-full overflow-hidden text-center">
+          <Image
+            src="/images/hero-highway.webp"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[center_40%]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-white/85 via-white/70 to-white/40 md:from-white/75 md:via-white/55 md:to-white/25"
+          />
+          <div className="relative z-10 container mx-auto px-4 py-12 md:py-16">
+            <div className="max-w-3xl mx-auto flex flex-col items-center gap-5">
+              <p className="inline-flex items-center gap-2 bg-white/90 border border-white text-gray-800 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full shadow-sm">
+                Free, no signup, {LANGUAGE_HUBS.length} languages
+              </p>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-gray-900 leading-[1.08]">
                 California DMV Practice Tests
               </h1>
-              <p className="text-xl text-white/90">
+              <p className="text-lg md:text-xl text-gray-800 max-w-2xl">
                 Test your knowledge with real DMV questions. Practice as many times as you need to pass your permit test with confidence.
               </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <Link
+                  href={`/practice-test/${featured.slug}`}
+                  className="inline-flex items-center gap-2 bg-primary hover:bg-primary-600 border-2 border-primary-300 text-white font-bold py-4 px-8 rounded-xl text-lg transition-colors shadow-lg shadow-primary/30 whitespace-nowrap"
+                >
+                  Start a full practice test <ArrowRight className="w-5 h-5 flex-shrink-0" />
+                </Link>
+                <DailyChallengeBanner variant="hero" />
+              </div>
+              <ul className="flex flex-wrap justify-center gap-2 text-xs sm:text-sm font-semibold text-gray-800">
+                <li className="bg-white/90 rounded-full px-3.5 py-2">Adults: 36 questions, 30 to pass</li>
+                <li className="bg-white/90 rounded-full px-3.5 py-2">Under 18: 46 questions, 38 to pass</li>
+              </ul>
+              <SiteActivityBadge />
             </div>
           </div>
         </section>
 
-        {/* Daily challenge */}
-        <div className="container mx-auto px-4 pt-6 max-w-6xl">
-          <DailyChallengeBanner />
-        </div>
+        <div className="container mx-auto px-4">
+          <div className="max-w-6xl mx-auto flex flex-col gap-10 pt-10">
 
-        {/* Featured: 20 Hardest Questions */}
-        <div className="container mx-auto px-4 pt-4">
-          <Link
-            href="/20-hardest-dmv-written-test-questions"
-            className="block rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-6 md:p-7 shadow-lg hover:shadow-xl transition-shadow group max-w-6xl mx-auto"
-          >
-            <div className="flex items-center gap-5">
-              <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center">
-                <Flame className="w-6 h-6 text-white" />
-              </div>
-              <div className="flex-1">
-                <h2 className="text-xl md:text-2xl font-bold mb-1">
-                  The 20 Hardest Questions on the DMV Written Test
-                </h2>
-                <p className="text-white/90 text-sm md:text-base">
-                  Ranked easiest to hardest — tap an answer, see if you got it right, and learn why teens always miss it.
-                </p>
-              </div>
-              <span className="hidden sm:inline-block bg-white text-gray-900 font-semibold px-5 py-2.5 rounded-lg whitespace-nowrap group-hover:bg-gray-100 transition-colors">
-                Try it →
-              </span>
-            </div>
-          </Link>
-        </div>
-
-        {/* Study tools + topic tests */}
-        <div className="container mx-auto px-4 pt-4">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {[
-              { href: '/practice-test/simulator/en', Icon: Shuffle, title: 'Practice Test Simulator', desc: 'A fresh random question set every time, drawn from the full pool.', isNew: true },
-              { href: '/california-dmv-road-signs-test', Icon: TriangleAlert, title: 'Road Signs Test', desc: 'Identify real California signs with instant answers.' },
-              { href: '/california-dmv-cheat-sheet', Icon: ClipboardList, title: 'DMV Cheat Sheet', desc: 'Every fact the written test asks, on one page.' },
-              { href: '/california-dmv-drug-and-alcohol-test', Icon: Wine, title: 'Drug & Alcohol Test', desc: 'BAC limits, implied consent, and DUI penalties.' },
-              { href: '/california-dmv-parking-test', Icon: SquareParking, title: 'Parking Test', desc: 'Curb colors and parking on hills, made simple.' },
-              { href: '/california-dmv-speed-limit-test', Icon: Gauge, title: 'Speed Limits Test', desc: 'Every California limit and the Basic Speed Law.' },
-              { href: '/california-dmv-marathon-test', Icon: Flame, title: 'Marathon Test', desc: 'Every question in one run until you master them all.' },
-              { href: '/california-dmv-blitz-test', Icon: Zap, title: 'Blitz Test', desc: '20 questions, 15 seconds each. Answer fast for bonus points.' },
-              { href: '/california-dmv-test-study-guide', Icon: BookOpen, title: 'Study Guide', desc: 'A 7-step plan from handbook to full marathon.' },
-              { href: '/california-dmv-fees', Icon: CreditCard, title: 'DMV Fees', desc: 'License, REAL ID, and registration costs for 2026.' },
-              { href: '/practice-test/wrong-answers', Icon: RotateCcw, title: 'Review Your Mistakes', desc: 'Retry every question you got wrong across all tests.' },
-              { href: '/california-dmv-practice-test-for-seniors', Icon: UserCheck, title: 'Senior Drivers', desc: 'Renewal rules, vision tests, and re-examination for drivers 70+.' },
-            ].map(({ href, Icon: CardIcon, title, desc, isNew }) => (
-              <Link key={href} href={href} className="flex items-center gap-4 bg-white rounded-xl border-2 border-gray-200 p-5 hover:border-primary/40 hover:shadow-md transition-all group">
-                <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-gray-100 group-hover:bg-primary/10 transition-colors flex items-center justify-center">
-                  <CardIcon className="w-5 h-5 text-gray-500 group-hover:text-primary transition-colors" />
-                </div>
-                <span>
-                  <span className="flex items-center gap-2 font-bold text-gray-900 group-hover:text-primary transition-colors">
-                    {title}
-                    {isNew && (
-                      <span className="bg-orange-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none">NEW</span>
-                    )}
-                  </span>
-                  <span className="block text-sm text-gray-600">{desc}</span>
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        {/* Special Interest Driver Guides */}
-        <div className="container mx-auto px-4 pt-12">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">Special interest driver guides</h2>
-            <p className="text-gray-600 mb-6">Practice tests and DMV rules for specific situations and drivers.</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {[
-                { href: '/new-to-california-dmv-guide', Icon: MapPin, title: 'New to California', desc: '10-day license transfer and 20-day registration rules.' },
-                { href: '/california-teen-driver-test', Icon: GraduationCap, title: 'Teen Drivers', desc: 'Provisional license rules, from permit to full license.' },
-                { href: '/california-disabled-driver-guide', Icon: Accessibility, title: 'People With Disabilities', desc: 'DP placards, plates, and adaptive driving rules.' },
-                { href: '/california-veterans-military-dmv-guide', Icon: Shield, title: 'Veterans & Active Military', desc: 'Veteran designation, SCRA extensions, and DV plates.' },
-                { href: '/california-boater-card-test', Icon: Anchor, title: 'Boat & Vessel Owners', desc: 'California Boater Card, registration, and BUI law.' },
-                { href: '/california-bicyclist-pedestrian-guide', Icon: Bike, title: 'Bicyclists & Pedestrians', desc: 'E-bike classes, the Daylighting Law, and right-of-way.' },
-              ].map(({ href, Icon: CardIcon, title, desc }) => (
-                <Link key={href} href={href} className="flex items-center gap-4 bg-white rounded-xl border-2 border-gray-200 p-5 hover:border-primary/40 hover:shadow-md transition-all group">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-gray-100 group-hover:bg-primary/10 transition-colors flex items-center justify-center">
-                    <CardIcon className="w-5 h-5 text-gray-500 group-hover:text-primary transition-colors" />
-                  </div>
-                  <span>
-                    <span className="font-bold text-gray-900 group-hover:text-primary transition-colors">{title}</span>
-                    <span className="block text-sm text-gray-600">{desc}</span>
-                  </span>
+            {/* Start here: the three most direct ways in */}
+            <section>
+              <SectionHeading title="Start here" className="mb-4" />
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <Link href={`/practice-test/${featured.slug}`} className="flex flex-col gap-3 bg-white rounded-2xl border-2 border-primary p-6 hover:shadow-md transition-shadow">
+                  <span className={`${tag} bg-primary-100 text-primary-800 self-start`}>Exam format</span>
+                  <h3 className="text-xl font-extrabold text-gray-900">Full practice test</h3>
+                  <p className="text-gray-600 text-[15px] leading-relaxed">
+                    {featured.questions.length} questions covering road signs, right-of-way, parking, speed limits, and safe driving.
+                  </p>
+                  <span className="mt-auto font-bold text-primary-700 inline-flex items-center gap-1.5">Start the test <ArrowRight className="w-4 h-4" /></span>
                 </Link>
-              ))}
-            </div>
+                <Link href="/practice-test/simulator/en" className={`${card} flex flex-col gap-3 p-6`}>
+                  <span className={`${tag} bg-dmv-100 text-dmv-950 self-start`}>New</span>
+                  <h3 className="text-xl font-extrabold text-gray-900">Practice Test Simulator</h3>
+                  <p className="text-gray-600 text-[15px] leading-relaxed">A fresh random question set every time, drawn from the full pool.</p>
+                  <span className="mt-auto font-bold text-dmv-700 inline-flex items-center gap-1.5">Run the simulator <ArrowRight className="w-4 h-4" /></span>
+                </Link>
+                <Link href="/practice-test/daily-challenge" className={`${card} flex flex-col gap-3 p-6`}>
+                  <span className={`${tag} bg-green-100 text-green-900 self-start`}>Today</span>
+                  <h3 className="text-xl font-extrabold text-gray-900">Daily challenge</h3>
+                  <p className="text-gray-600 text-[15px] leading-relaxed">10 questions, updates at midnight. Same for everyone.</p>
+                  <span className="mt-auto font-bold text-dmv-700 inline-flex items-center gap-1.5">Play today&apos;s set <ArrowRight className="w-4 h-4" /></span>
+                </Link>
+              </div>
+            </section>
+
+            <ReviewMistakesStrip />
+
+            {/* Languages */}
+            <section>
+              <SectionHeading title="Practice in your language" className="mb-4" />
+              <ul className="flex flex-wrap gap-2.5">
+                {LANGUAGE_HUBS.map(({ label, href, lang }) => (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      lang={lang}
+                      className="inline-flex items-center min-h-[44px] px-4 rounded-full bg-white border border-gray-300 text-gray-900 font-semibold text-[15px] hover:border-dmv-600 hover:text-dmv-700 transition-colors"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            {GROUPS.map((group) => (
+              <section key={group.title}>
+                <SectionHeading title={group.title} sub={group.sub} className="mb-4" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {group.items.map(({ href, Icon: CardIcon, title, desc }) => (
+                    <IconCard key={href} href={href} tone={group.tone} icon={<CardIcon className="w-5 h-5" />} title={title} desc={desc} />
+                  ))}
+                </div>
+              </section>
+            ))}
+
+            {/* Special Interest Driver Guides */}
+            <section>
+              <SectionHeading
+                title="Special interest driver guides"
+                sub="Practice tests and DMV rules for specific situations and drivers."
+                className="mb-4"
+              />
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[
+                  { href: '/new-to-california-dmv-guide', Icon: MapPin, title: 'New to California', desc: '10-day license transfer and 20-day registration rules.' },
+                  { href: '/california-teen-driver-test', Icon: GraduationCap, title: 'Teen Drivers', desc: 'Provisional license rules, from permit to full license.' },
+                  { href: '/california-disabled-driver-guide', Icon: Accessibility, title: 'People With Disabilities', desc: 'DP placards, plates, and adaptive driving rules.' },
+                  { href: '/california-veterans-military-dmv-guide', Icon: Shield, title: 'Veterans & Active Military', desc: 'Veteran designation, SCRA extensions, and DV plates.' },
+                  { href: '/california-boater-card-test', Icon: Anchor, title: 'Boat & Vessel Owners', desc: 'California Boater Card, registration, and BUI law.' },
+                  { href: '/california-bicyclist-pedestrian-guide', Icon: Bike, title: 'Bicyclists & Pedestrians', desc: 'E-bike classes, the Daylighting Law, and right-of-way.' },
+                ].map(({ href, Icon: CardIcon, title, desc }) => (
+                  <IconCard key={href} href={href} icon={<CardIcon className="w-5 h-5" />} title={title} desc={desc} />
+                ))}
+              </div>
+            </section>
           </div>
         </div>
 

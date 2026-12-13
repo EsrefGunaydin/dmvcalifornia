@@ -7,8 +7,9 @@ import { videoMetadata, secondsToIso8601Duration } from '@/data/video-metadata';
 import HeroStampBadge from '@/components/seo/HeroStampBadge';
 import {
   GraduationCap, FileCheck, Users, ClipboardCheck, BadgeCheck, ShieldAlert,
-  Cake, BookOpen, Car, Calendar, Building2, type LucideIcon,
+  Cake, BookOpen, Car, Calendar, Building2, ArrowRight, type LucideIcon,
 } from 'lucide-react';
+import { Crumbs, btnPrimary, btnOnNavy } from '@/components/landing/ui';
 
 const SITE_URL = 'https://dmvcalifornia.us';
 
@@ -272,29 +273,28 @@ export default function KeywordHub({ config }: { config: Hub }) {
       <Header />
 
       <main className="min-h-screen bg-gray-50">
-        {/* Blue hero band */}
-        <section className="bg-gradient-to-br from-dmv-600 via-dmv-500 to-dmv-700 text-white">
-          <div className="relative container mx-auto px-4 py-10">
-            <nav className="text-sm text-white/80 mb-5">
-              <Link href="/" className="hover:underline">Home</Link>
-              <span className="mx-1.5">›</span>
-              <span className="text-white">{config.breadcrumbLabel}</span>
-            </nav>
+        {/* Navy hero, shared with the other landing pages */}
+        <section className="bg-dmv-950 text-white">
+          <div className="relative container mx-auto px-4 py-10 md:py-12">
+            <Crumbs items={[{ label: 'Home', href: '/' }, { label: config.breadcrumbLabel }]} />
 
-            {/* Vehicle tabs */}
-            <div className="flex flex-wrap gap-2 mb-6">
+            {/* Switcher between sibling hubs (languages, states, vehicles) */}
+            <nav aria-label="Related practice tests" className="flex flex-wrap gap-2 mt-5 mb-6">
               {config.vehicleTabs.map((t) => (
                 <Link
                   key={t.label}
                   href={t.href}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
-                    t.active ? 'bg-white text-dmv-700 shadow' : 'bg-white/15 text-white hover:bg-white/25'
+                  aria-current={t.active ? 'page' : undefined}
+                  className={`inline-flex items-center min-h-[44px] px-4 rounded-full text-sm font-semibold border transition-colors ${
+                    t.active
+                      ? 'bg-white border-white text-dmv-950'
+                      : 'border-dmv-400 text-white hover:border-white'
                   }`}
                 >
-                  <span aria-hidden="true">{t.icon}</span> {t.label}
+                  {t.label}
                 </Link>
               ))}
-            </div>
+            </nav>
 
             {config.heroBadge && (
               <div className="absolute top-1/2 right-0 -translate-y-1/2">
@@ -303,15 +303,15 @@ export default function KeywordHub({ config }: { config: Hub }) {
             )}
 
             <div className="max-w-3xl">
-              <h1 className="text-3xl md:text-4xl font-extrabold leading-tight mb-3">{config.h1}</h1>
-              <p className="text-lg text-white/90 mb-4">{config.heroSubtitle}</p>
-              <p className="text-sm text-white/80 font-medium">{config.trustLine}</p>
-              <Link
-                href={fullTests[0]?.href ?? '#tests'}
-                className="inline-block mt-6 bg-white text-dmv-700 font-bold px-6 py-3 rounded-lg shadow hover:bg-dmv-50 transition-colors"
-              >
-                Start a free practice test →
-              </Link>
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] mb-4">{config.h1}</h1>
+              <p className="text-lg md:text-xl text-dmv-100 leading-relaxed mb-6">{config.heroSubtitle}</p>
+              <div className="flex flex-wrap gap-3">
+                <Link href={fullTests[0]?.href ?? '#tests'} className={btnPrimary}>
+                  Start a free practice test <ArrowRight className="w-5 h-5 flex-shrink-0" />
+                </Link>
+                <a href="#tests" className={btnOnNavy}>See all tests</a>
+              </div>
+              <p className="text-sm text-dmv-200 font-medium mt-5">{config.trustLine}</p>
             </div>
           </div>
         </section>
@@ -321,8 +321,8 @@ export default function KeywordHub({ config }: { config: Hub }) {
           <div className="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-8">
             {/* Sidebar */}
             <aside className="space-y-6">
-              <div className="bg-white rounded-xl border-2 border-dmv-100 p-5">
-                <h2 className="text-lg font-bold text-dmv-800 mb-4">{config.sidebarTitle || 'California License Requirements'}</h2>
+              <div className="bg-white rounded-2xl border border-gray-200 p-5">
+                <h2 className="text-lg font-bold text-gray-900 mb-4">{config.sidebarTitle || 'California license requirements'}</h2>
                 {config.sidebarRequirements.map((block) => (
                   <div key={block.title} className="mb-4 last:mb-0">
                     <h3 className="font-semibold text-gray-900 mb-2">{block.title}</h3>
@@ -338,8 +338,8 @@ export default function KeywordHub({ config }: { config: Hub }) {
                 ))}
               </div>
 
-              <div className="bg-white rounded-xl border-2 border-dmv-100 p-5">
-                <h2 className="text-lg font-bold text-dmv-800 mb-3">Helpful Resources</h2>
+              <div className="bg-white rounded-2xl border border-gray-200 p-5">
+                <h2 className="text-lg font-bold text-gray-900 mb-3">Helpful resources</h2>
                 <ul className="space-y-2">
                   {config.helpfulResources.map((r) =>
                     r.external ? (
@@ -361,7 +361,7 @@ export default function KeywordHub({ config }: { config: Hub }) {
             </aside>
 
             {/* Main content */}
-            <div id="tests">
+            <div id="tests" className="scroll-mt-36">
               {config.sections.map((s) => (
                 <Section key={s.title} section={s} />
               ))}
@@ -391,10 +391,10 @@ export default function KeywordHub({ config }: { config: Hub }) {
 
               {/* FAQ */}
               <section className="mb-10">
-                <h2 className="text-2xl font-bold text-gray-900 mb-5">Frequently Asked Questions</h2>
+                <h2 className="text-2xl font-extrabold text-gray-900 mb-5">Frequently asked questions</h2>
                 <div className="space-y-3">
                   {config.faq.map((f) => (
-                    <details key={f.q} className="group bg-white rounded-lg border border-gray-200 p-4">
+                    <details key={f.q} className="group bg-white rounded-2xl border border-gray-200 p-4 md:p-5">
                       <summary className="font-semibold text-gray-900 cursor-pointer list-none flex justify-between items-center">
                         {f.q}
                         <span className="text-dmv-500 group-open:rotate-180 transition-transform ml-2">▾</span>
@@ -406,14 +406,14 @@ export default function KeywordHub({ config }: { config: Hub }) {
               </section>
 
               {/* Related */}
-              <section className="bg-dmv-50 rounded-xl border border-dmv-100 p-6">
-                <h2 className="text-lg font-bold text-dmv-800 mb-3">Keep exploring</h2>
+              <section className="bg-white rounded-2xl border border-gray-200 p-6">
+                <h2 className="text-lg font-bold text-gray-900 mb-3">Keep exploring</h2>
                 <div className="flex flex-wrap gap-2">
                   {config.related.map((r) => (
                     <Link
                       key={r.href}
                       href={r.href}
-                      className="bg-white text-dmv-700 border border-dmv-200 px-4 py-2 rounded-lg text-sm font-medium hover:bg-dmv-600 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[44px] bg-white text-gray-900 border border-gray-300 px-4 rounded-full text-sm font-semibold hover:border-dmv-600 hover:text-dmv-700 transition-colors"
                     >
                       {r.label}
                     </Link>

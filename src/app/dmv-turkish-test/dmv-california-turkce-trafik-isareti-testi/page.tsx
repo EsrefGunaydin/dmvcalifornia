@@ -82,7 +82,7 @@ export default async function TurkishSignTestPage() {
 
             {/* Sidebar - 1 column, sticky */}
             <div className="lg:col-span-1">
-              <div className="sticky top-24 space-y-6">
+              <div className="sticky top-36 space-y-6">
                 {/* Leaderboard */}
                 <Leaderboard
                   entries={quizLeaderboard}

@@ -6,6 +6,8 @@ import { useEffect, useState } from 'react';
 import { Gamepad2, Flame, Search } from 'lucide-react';
 import { useStreak } from '@/hooks/useStreak';
 
+import AppPromoBar from '@/components/AppPromoBar';
+
 const SearchModal = dynamic(() => import('@/components/search/SearchModal'), { ssr: false });
 
 const STUDY_TOOLS: { href: string; label: string; isNew?: boolean }[] = [
@@ -337,6 +339,7 @@ export default function Header() {
       </div>
 
       {searchOpen && <SearchModal onClose={() => setSearchOpen(false)} />}
+      <AppPromoBar />
     </header>
   );
 }

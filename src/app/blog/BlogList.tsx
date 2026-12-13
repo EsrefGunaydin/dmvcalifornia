@@ -3,8 +3,7 @@
 import { Fragment, useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import MultiplexAd from '@/components/MultiplexAd';
-
-type FilterSection = 'sort' | 'tags' | 'lang' | null;
+import { Search, ArrowRight } from 'lucide-react';
 
 type BlogPost = {
   id: number;
@@ -23,8 +22,8 @@ type BlogPost = {
 type SortOption = 'popular' | 'unpopular' | 'newest' | 'oldest';
 
 const SORT_LABELS: Record<SortOption, string> = {
-  popular: 'Most Viewed',
-  unpopular: 'Least Viewed',
+  popular: 'Most viewed',
+  unpopular: 'Least viewed',
   newest: 'Newest',
   oldest: 'Oldest',
 };
@@ -45,6 +44,16 @@ const LANGUAGE_META: Record<string, { flag: string; label: string }> = {
   ko: { flag: '🇰🇷', label: '한국어' },
   hi: { flag: '🇮🇳', label: 'हिन्दी' },
 };
+
+const TOP_TAGS = 8;
+
+function chipClass(active: boolean): string {
+  return `inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full border text-[15px] font-semibold transition-colors ${
+    active
+      ? 'bg-dmv-950 border-dmv-950 text-white'
+      : 'bg-white border-gray-300 text-gray-900 hover:border-dmv-600 hover:text-dmv-700'
+  }`;
+}
 
 function getPostLang(post: BlogPost): string {
   return post.lang || 'en';
@@ -67,7 +76,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
   const [selectedTag, setSelectedTag] = useState<string>('all');
   const [selectedLang, setSelectedLang] = useState<string>('all');
   const [sortBy, setSortBy] = useState<SortOption>('popular');
-  const [expandedSection, setExpandedSection] = useState<FilterSection>(null);
+  const [showAllTags, setShowAllTags] = useState(false);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [liveViews, setLiveViews] = useState<Record<string, number>>({});
 
@@ -92,6 +101,16 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
     });
     return Array.from(tags).sort();
   }, [posts]);
+
+  // Topics with how many posts carry them, most used first
+  const tagCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    posts.forEach(post => post.tags?.forEach(tag => counts.set(tag, (counts.get(tag) || 0) + 1)));
+    return Array.from(counts, ([tag, count]) => ({ tag, count })).sort((x, y) => y.count - x.count || x.tag.localeCompare(y.tag));
+  }, [posts]);
+  const visibleTags = showAllTags
+    ? tagCounts
+    : tagCounts.filter((t, i) => i < TOP_TAGS || t.tag === selectedTag);
 
   // Get all unique languages present in the post set
   const allLangs = useMemo(() => {
@@ -144,249 +163,124 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
 
   return (
     <>
-      {/* Compact Filters */}
-      <section className="bg-white border-b shadow-sm sticky top-0 z-10">
-        <div className="container mx-auto px-4 py-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-3">
-              {/* Results count */}
-              <div className="text-sm font-medium text-gray-900">
-                {filteredPosts.length} {filteredPosts.length === 1 ? 'article' : 'articles'}
+      {/* Search, topics, language and sort: always visible, no toggles */}
+      <section className="bg-white border-b border-gray-200">
+        <div className="container mx-auto px-4 py-5">
+          <div className="max-w-6xl mx-auto flex flex-col gap-4">
+            <div className="flex flex-col md:flex-row gap-3">
+              <div className="relative flex-1">
+                <label htmlFor="blog-search" className="sr-only">Search articles</label>
+                <Search className="w-5 h-5 text-gray-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+                <input
+                  id="blog-search"
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={`Search ${posts.length} articles`}
+                  className="w-full min-h-[50px] pl-12 pr-4 border-2 border-gray-400 rounded-xl text-gray-900 placeholder:text-gray-500 focus:outline-none focus:border-dmv-700"
+                />
               </div>
-
-              <div className="h-4 w-px bg-gray-300"></div>
-
-            {/* Sort Toggle */}
-            <button
-              onClick={() => setExpandedSection(expandedSection === 'sort' ? null : 'sort')}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200 text-sm font-medium text-gray-700 transition-colors"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12" />
-              </svg>
-              Sort: {SORT_LABELS[sortBy]}
-              <svg className={`w-4 h-4 transition-transform ${expandedSection === 'sort' ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-
-            {/* Tag Filter Toggle */}
-            <button
-              onClick={() => setExpandedSection(expandedSection === 'tags' ? null : 'tags')}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
-                selectedTag !== 'all'
-                  ? 'bg-primary text-white'
-                  : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
-              }`}
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
-              </svg>
-              {selectedTag === 'all' ? 'All Tags' : selectedTag}
-              <svg className={`w-4 h-4 transition-transform ${expandedSection === 'tags' ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-
-            {/* Language Filter Toggle */}
-            <button
-              onClick={() => setExpandedSection(expandedSection === 'lang' ? null : 'lang')}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
-                selectedLang !== 'all'
-                  ? 'bg-primary text-white'
-                  : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
-              }`}
-            >
-              {selectedLang === 'all' ? (
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
-                </svg>
-              ) : (
-                <span>{LANGUAGE_META[selectedLang]?.flag}</span>
-              )}
-              {selectedLang === 'all' ? 'All Languages' : LANGUAGE_META[selectedLang]?.label || selectedLang}
-              <svg className={`w-4 h-4 transition-transform ${expandedSection === 'lang' ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-
-            {/* Clear filters if any active */}
-            {(selectedTag !== 'all' || selectedLang !== 'all' || searchQuery) && (
-              <button
-                onClick={() => {
-                  setSelectedTag('all');
-                  setSelectedLang('all');
-                  setSearchQuery('');
-                }}
-                className="text-sm text-gray-500 hover:text-gray-700 underline"
-              >
-                Clear All
-              </button>
-            )}
+              <div className="flex gap-3">
+                <label className="sr-only" htmlFor="blog-lang">Language</label>
+                <select
+                  id="blog-lang"
+                  value={selectedLang}
+                  onChange={(e) => setSelectedLang(e.target.value)}
+                  className="flex-1 md:flex-none min-h-[50px] px-3 border-2 border-gray-300 rounded-xl bg-white text-gray-900 font-semibold"
+                >
+                  <option value="all">All languages</option>
+                  {allLangs.map((lang) => (
+                    <option key={lang} value={lang}>{LANGUAGE_META[lang]?.label || lang}</option>
+                  ))}
+                </select>
+                <label className="sr-only" htmlFor="blog-sort">Sort by</label>
+                <select
+                  id="blog-sort"
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as SortOption)}
+                  className="flex-1 md:flex-none min-h-[50px] px-3 border-2 border-gray-300 rounded-xl bg-white text-gray-900 font-semibold"
+                >
+                  {(Object.keys(SORT_LABELS) as SortOption[]).map((opt) => (
+                    <option key={opt} value={opt}>{SORT_LABELS[opt]}</option>
+                  ))}
+                </select>
+              </div>
             </div>
 
-            {/* Search Input */}
-            <div className="relative">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search articles..."
-                className="pl-10 pr-4 py-2 rounded-full border border-gray-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-100 text-base sm:text-sm w-64"
-              />
-              <svg
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Topics">
+              <button
+                type="button"
+                onClick={() => setSelectedTag('all')}
+                aria-pressed={selectedTag === 'all'}
+                className={chipClass(selectedTag === 'all')}
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                />
-              </svg>
-              {searchQuery && (
+                All <span className={selectedTag === 'all' ? 'text-dmv-200 font-medium' : 'text-gray-600 font-medium'}>{posts.length}</span>
+              </button>
+              {visibleTags.map(({ tag, count }) => (
                 <button
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  key={tag}
+                  type="button"
+                  onClick={() => setSelectedTag(tag)}
+                  aria-pressed={selectedTag === tag}
+                  className={chipClass(selectedTag === tag)}
                 >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg>
+                  {tag} <span className={selectedTag === tag ? 'text-dmv-200 font-medium' : 'text-gray-600 font-medium'}>{count}</span>
+                </button>
+              ))}
+              {tagCounts.length > TOP_TAGS && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllTags((v) => !v)}
+                  aria-expanded={showAllTags}
+                  className="inline-flex items-center min-h-[44px] px-3 text-sm font-bold text-dmv-700 hover:text-dmv-950"
+                >
+                  {showAllTags ? 'Fewer topics' : `All ${tagCounts.length} topics`}
+                </button>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-600">
+              <span>
+                Showing <strong className="text-gray-900">{filteredPosts.length}</strong> of {posts.length} articles, {SORT_LABELS[sortBy].toLowerCase()} first
+              </span>
+              {(selectedTag !== 'all' || selectedLang !== 'all' || searchQuery) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedTag('all');
+                    setSelectedLang('all');
+                    setSearchQuery('');
+                  }}
+                  className="font-bold text-dmv-700 hover:text-dmv-950 underline"
+                >
+                  Clear filters
                 </button>
               )}
             </div>
           </div>
-
-          {/* Expandable Sort Options */}
-          {expandedSection === 'sort' && (
-            <div className="mt-3 pt-3 border-t animate-in fade-in slide-in-from-top-2 duration-200">
-              <div className="flex flex-wrap gap-2">
-                {(['popular', 'unpopular', 'newest', 'oldest'] as SortOption[]).map(option => (
-                  <button
-                    key={option}
-                    onClick={() => {
-                      setSortBy(option);
-                      setExpandedSection(null);
-                    }}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                      sortBy === option
-                        ? 'bg-primary text-white'
-                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                    }`}
-                  >
-                    {SORT_LABELS[option]}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Expandable Tag Filter */}
-          {expandedSection === 'tags' && (
-            <div className="mt-3 pt-3 border-t animate-in fade-in slide-in-from-top-2 duration-200">
-              <div className="flex flex-wrap gap-2">
-                <button
-                  onClick={() => {
-                    setSelectedTag('all');
-                    setExpandedSection(null);
-                  }}
-                  className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
-                    selectedTag === 'all'
-                      ? 'bg-primary text-white'
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                  }`}
-                >
-                  All ({posts.length})
-                </button>
-                {allTags.map(tag => {
-                  const count = posts.filter(p => p.tags?.includes(tag)).length;
-                  return (
-                    <button
-                      key={tag}
-                      onClick={() => {
-                        setSelectedTag(tag);
-                        setExpandedSection(null);
-                      }}
-                      className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
-                        selectedTag === tag
-                          ? 'bg-primary text-white'
-                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                      }`}
-                    >
-                      {tag} ({count})
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* Expandable Language Filter */}
-          {expandedSection === 'lang' && (
-            <div className="mt-3 pt-3 border-t animate-in fade-in slide-in-from-top-2 duration-200">
-              <div className="flex flex-wrap gap-2">
-                <button
-                  onClick={() => {
-                    setSelectedLang('all');
-                    setExpandedSection(null);
-                  }}
-                  className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
-                    selectedLang === 'all'
-                      ? 'bg-primary text-white'
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                  }`}
-                >
-                  All ({posts.length})
-                </button>
-                {allLangs.map(lang => {
-                  const count = posts.filter(p => getPostLang(p) === lang).length;
-                  const meta = LANGUAGE_META[lang];
-                  return (
-                    <button
-                      key={lang}
-                      onClick={() => {
-                        setSelectedLang(lang);
-                        setExpandedSection(null);
-                      }}
-                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
-                        selectedLang === lang
-                          ? 'bg-primary text-white'
-                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                      }`}
-                    >
-                      <span>{meta?.flag}</span>
-                      {meta?.label || lang} ({count})
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
         </div>
       </section>
 
       {/* Blog Posts Grid */}
-      <section className="container mx-auto px-4 py-12">
+      <section className="container mx-auto px-4 py-10">
+        <div className="max-w-6xl mx-auto">
         {filteredPosts.length === 0 ? (
           <div className="text-center py-12">
             <p className="text-gray-600 text-lg">No articles found with the selected filters.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredPosts.map((post, index) => {
               const firstImage = resolveCardImage(post);
 
               return (
                 <Fragment key={post.id}>
                   <article
-                    className="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow overflow-hidden group"
+                    className="bg-white rounded-2xl border border-gray-200 hover:border-gray-400 transition-colors overflow-hidden group flex flex-col"
                   >
                   {/* Post Hero Image */}
                   {firstImage ? (
-                    <div className="h-48 overflow-hidden">
+                    <div className="h-44 overflow-hidden">
                       <img
                         src={firstImage}
                         alt={post.title}
@@ -394,9 +288,9 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
                       />
                     </div>
                   ) : (
-                    <div className="h-48 bg-gradient-to-br from-primary-100 to-primary-200 flex items-center justify-center">
+                    <div className="h-44 bg-dmv-100 flex items-center justify-center">
                       <svg
-                        className="w-16 h-16 text-primary-400"
+                        className="w-14 h-14 text-dmv-400"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -411,14 +305,14 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
                     </div>
                   )}
 
-                  <div className="p-6">
+                  <div className="p-5 flex flex-col flex-1">
                     {/* Tags */}
                     {post.tags && post.tags.length > 0 && (
                       <div className="flex flex-wrap gap-2 mb-3">
                         {post.tags.slice(0, 2).map(tag => (
                           <span
                             key={tag}
-                            className="text-xs px-2 py-1 bg-primary-50 text-primary-700 rounded-full font-medium"
+                            className="text-xs px-2.5 py-1 bg-dmv-100 text-dmv-950 rounded-full font-bold"
                           >
                             {tag}
                           </span>
@@ -427,7 +321,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
                     )}
 
                     {/* Date */}
-                    <time className="text-sm text-gray-500 block mb-2">
+                    <time className="text-sm text-gray-600 block mb-2">
                       {new Date(post.publishedAt).toLocaleDateString('en-US', {
                         year: 'numeric',
                         month: 'long',
@@ -436,23 +330,23 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
                     </time>
 
                     {/* Title */}
-                    <h2 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition-colors line-clamp-2">
+                    <h2 className="text-lg font-bold text-gray-900 mb-2 leading-snug group-hover:text-dmv-700 transition-colors line-clamp-3">
                       <Link href={`/${post.slug}`}>
                         {post.title}
                       </Link>
                     </h2>
 
                     {/* Excerpt */}
-                    <p className="text-gray-600 mb-4 line-clamp-3">
+                    <p className="text-gray-600 text-[15px] mb-4 line-clamp-3">
                       {post.excerpt}
                     </p>
 
                     {/* Author and Read More */}
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-gray-500">By {post.author}</span>
+                    <div className="flex items-center justify-between mt-auto">
+                      <span className="text-sm text-gray-600">By {post.author}</span>
                       <Link
                         href={`/${post.slug}`}
-                        className="inline-flex items-center text-primary font-semibold hover:text-primary-600 transition-colors"
+                        className="inline-flex items-center text-dmv-700 font-bold hover:text-dmv-950 transition-colors"
                       >
                         Read
                         <svg
@@ -473,6 +367,22 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
                   </div>
                 </article>
 
+                {/* Practice test band after the first row */}
+                {index === 2 && (
+                  <div className="lg:col-span-3 md:col-span-2 rounded-2xl bg-dmv-950 text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                      <p className="text-xl font-extrabold">Studying for the written test?</p>
+                      <p className="text-dmv-100 mt-1">Free practice tests in 13 languages. No signup.</p>
+                    </div>
+                    <Link
+                      href="/practice-test"
+                      className="flex-shrink-0 inline-flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 border-2 border-primary-300 text-white font-bold py-3 px-6 rounded-xl transition-colors"
+                    >
+                      Take a practice test <ArrowRight className="w-5 h-5" />
+                    </Link>
+                  </div>
+                )}
+
                 {/* Insert Multiplex Ad after 6th card */}
                 {index === 5 && (
                   <div className="lg:col-span-3 md:col-span-2">
@@ -484,6 +394,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
             })}
           </div>
         )}
+        </div>
       </section>
     </>
   );

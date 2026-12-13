@@ -6,7 +6,6 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CookieBanner from '@/components/CookieBanner';
 import AppPromotion from '@/components/AppPromotion';
-import WordCubesPromo from '@/components/WordCubesPromo';
 import MultiplexAd from '@/components/MultiplexAd';
 import GamesCrossPromo from '@/components/games/GamesCrossPromo';
 import QuizViewTracker from '@/components/quiz/QuizViewTracker';
@@ -79,7 +78,7 @@ export default function DMVordleContent() {
             </div>
 
             <aside className="space-y-4">
-              <div className="sticky top-24 space-y-4">
+              <div className="sticky top-36 space-y-4">
                 <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
                   <DMVordleScoreboard
                     quizId={quizId}
@@ -89,7 +88,6 @@ export default function DMVordleContent() {
                   />
                 </div>
 
-                <WordCubesPromo placement="dmvordle" />
 
                 <AppPromotion variant="compact" />
 

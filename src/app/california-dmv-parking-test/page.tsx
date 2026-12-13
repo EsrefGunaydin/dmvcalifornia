@@ -29,6 +29,7 @@ export default function Page() {
         h1="California DMV Parking Test"
         intro="Curb colors and parking-on-a-hill questions trip up a lot of test-takers. Learn the rules, then practice the exact questions."
         quizSlug="practice-test-parking-and-vehicle-control"
+        sampleCategories={['Parking']}
         quizLabel="Start the Parking practice test"
         gradient="from-sky-600 via-blue-600 to-indigo-600"
         factsTitle="Key parking rules to know"
