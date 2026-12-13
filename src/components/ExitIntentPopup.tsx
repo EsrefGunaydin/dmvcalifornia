@@ -7,6 +7,11 @@ import { Smartphone } from 'lucide-react';
 const APP_STORE_URL = 'https://apps.apple.com/app/dmv-california/id6754900213';
 const STORAGE_KEY = 'exitIntentDismissed';
 const COOLDOWN_DAYS = 7;
+const ENTRY_KEY = 'siteEntryTime';
+// Minimum time on the site before the popup is allowed to appear at all.
+const MIN_TIME_ON_SITE_MS = 15000;
+// How far below the top edge the cursor must have been to count as "in the page".
+const POINTER_IN_PAGE_Y = 50;
 
 export default function ExitIntentPopup() {
   const [isVisible, setIsVisible] = useState(false);
@@ -28,10 +33,44 @@ export default function ExitIntentPopup() {
       }
     }
 
+    // Nobody is "about to leave" seconds after arriving. Track when this visit
+    // started (sessionStorage, so a reload doesn't reset the clock) and keep
+    // both triggers disarmed until the visitor has been here a while.
+    let entryTime = Date.now();
+    try {
+      const stored = parseInt(sessionStorage.getItem(ENTRY_KEY) ?? '', 10);
+      if (Number.isFinite(stored)) {
+        entryTime = stored;
+      } else {
+        sessionStorage.setItem(ENTRY_KEY, entryTime.toString());
+      }
+    } catch {
+      // sessionStorage unavailable (private mode etc.): fall back to this page load
+    }
+    const hasBeenHereLongEnough = () => Date.now() - entryTime >= MIN_TIME_ON_SITE_MS;
+
+    // The cursor has to have been inside the page before leaving it counts.
+    // Without this, a cursor that starts up in the tab bar or address bar
+    // (the normal state right after opening the site) fires the popup the
+    // first time it grazes the top edge.
+    let pointerSeenInPage = false;
+    const handleMouseMove = (e: MouseEvent) => {
+      if (e.clientY > POINTER_IN_PAGE_Y) {
+        pointerSeenInPage = true;
+        document.removeEventListener('mousemove', handleMouseMove);
+      }
+    };
+
     // Exit intent detection for desktop
     const handleMouseLeave = (e: MouseEvent) => {
-      // Only trigger when mouse leaves through the top of the viewport
-      if (e.clientY <= 0 && !hasTriggered) {
+      // Only trigger when the mouse leaves the window through the top of the viewport
+      if (
+        e.clientY <= 0 &&
+        e.relatedTarget === null &&
+        pointerSeenInPage &&
+        hasBeenHereLongEnough() &&
+        !hasTriggered
+      ) {
         setHasTriggered(true);
         setIsVisible(true);
       }
@@ -57,6 +96,7 @@ export default function ExitIntentPopup() {
 
         if (
           !hasTriggered &&
+          hasBeenHereLongEnough() &&
           maxScrollY > SCROLL_DEPTH_THRESHOLD &&
           scrolledUpBy > SCROLL_UP_THRESHOLD
         ) {
@@ -69,12 +109,21 @@ export default function ExitIntentPopup() {
       });
     };
 
+    // The scroll gesture is a stand-in for exit intent on touch devices only.
+    // With a mouse wheel a single notch up already exceeds the threshold, so
+    // on desktop it fired on ordinary reading; desktop has mouseleave instead.
+    const isTouchDevice = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
     // Add event listeners
+    document.addEventListener('mousemove', handleMouseMove, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    if (isTouchDevice) {
+      window.addEventListener('scroll', handleScroll, { passive: true });
+    }
 
     // Cleanup
     return () => {
+      document.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseleave', handleMouseLeave);
       window.removeEventListener('scroll', handleScroll);
     };
