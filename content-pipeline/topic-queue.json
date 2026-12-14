@@ -598,7 +598,8 @@
       "target_length": 1700,
       "tier": 2,
       "priority": 2,
-      "status": "ready",
+      "status": "drafted",
+      "drafted_at": "2026-12-14",
       "tags": [
         "drivers license",
         "AB 60",
