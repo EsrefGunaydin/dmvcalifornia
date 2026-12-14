@@ -32,8 +32,8 @@ export default function ResultsAppAsk({ passed, incorrect, language }: ResultsAp
       ? 'Passed. Stay sharp until test day.'
       : `You missed ${incorrect}. Keep practicing on your iPhone.`;
     text = passed
-      ? 'A few questions a day in the free iPhone app keeps it fresh. It works offline, and a home screen widget tracks your daily streak.'
-      : `The free iPhone app has ${APP_QUESTIONS} questions that work offline, and a home screen widget that tracks your daily streak.`;
+      ? 'A few questions a day in the free iPhone app keeps it fresh. It works offline and tracks your daily study streak.'
+      : `The free iPhone app has ${APP_QUESTIONS} questions that work offline, and it tracks your daily study streak.`;
     if (appLanguage) text += ` Includes ${appLanguage} practice tests.`;
   }
 

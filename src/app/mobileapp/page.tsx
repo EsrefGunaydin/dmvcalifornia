@@ -35,7 +35,7 @@ const FEATURES = [
   { Icon: FileText, title: 'Practice tests', text: `${APP_TESTS} tests and ${APP_QUESTIONS} questions based on the official California DMV handbook, in ${APP_LANGUAGES} languages.` },
   { Icon: Layers, title: 'Interactive flashcards', text: 'Study 72 essential DMV questions at your own pace, across 5 sets.' },
   { Icon: Check, title: 'Instant feedback', text: 'A detailed explanation for every answer, so you learn from your mistakes.' },
-  { Icon: Flame, title: 'Daily streak widget', text: 'A home screen widget shows your study streak and last score, so you remember to practice.' },
+  { Icon: Flame, title: 'Daily study streak', text: 'The app counts the days you practice in a row, so it is easier to keep going.' },
   { Icon: Bookmark, title: 'Bookmarked questions', text: 'Save the questions you keep missing and come back to them later.' },
   { Icon: BarChart3, title: 'Track progress', text: 'See your score history and know when you are ready for the real test.' },
   { Icon: Download, title: 'Offline access', text: 'Practice anywhere. Tests and flashcards are available offline once downloaded.' },

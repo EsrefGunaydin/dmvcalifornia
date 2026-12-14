@@ -37,7 +37,7 @@ export default function AppPromotion({ variant = 'sidebar', className = '' }: Ap
                 DMV Practice Exams for iPhone
               </h3>
               <p className="text-white/90 text-sm md:text-base">
-                {APP_QUESTIONS} questions in {APP_LANGUAGES} languages that work offline, plus a home screen widget that tracks your daily streak
+                {APP_QUESTIONS} questions in {APP_LANGUAGES} languages that work offline, with a daily study streak to keep you practicing
               </p>
             </div>
           </div>
@@ -108,7 +108,7 @@ export default function AppPromotion({ variant = 'sidebar', className = '' }: Ap
         </div>
 
         <p className="text-gray-700 text-sm mb-4 leading-relaxed">
-          Practice on your iPhone with {APP_QUESTIONS} questions in {APP_LANGUAGES} languages. It works offline, and a home screen widget tracks your daily streak.
+          Practice on your iPhone with {APP_QUESTIONS} questions in {APP_LANGUAGES} languages. It works offline and tracks your daily study streak.
         </p>
 
         <div className="space-y-2 mb-5">
@@ -134,7 +134,7 @@ export default function AppPromotion({ variant = 'sidebar', className = '' }: Ap
             <svg className="w-4 h-4 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
             </svg>
-            <span>Home screen streak widget</span>
+            <span>Daily study streak</span>
           </div>
         </div>
 

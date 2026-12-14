@@ -25,7 +25,7 @@ export default function InlineAppPromotion() {
               Preparing for your DMV test?
             </h3>
             <p className="text-gray-600 text-sm mb-3">
-              Our free iPhone app has {APP_QUESTIONS} practice questions in {APP_LANGUAGES} languages. It works offline, and a home screen widget tracks your daily streak.
+              Our free iPhone app has {APP_QUESTIONS} practice questions in {APP_LANGUAGES} languages. It works offline and tracks your daily study streak.
             </p>
             <a
               href={APP_STORE_URL}
