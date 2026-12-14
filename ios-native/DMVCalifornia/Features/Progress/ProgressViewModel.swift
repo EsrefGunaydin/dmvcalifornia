@@ -9,6 +9,9 @@ final class ProgressViewModel: ObservableObject {
     @Published var bookmarks: [BookmarkedQuestion] = []
     @Published var recentActivity: [QuizAttempt] = []
     @Published var isLoading = false
+    /// False until the first load finishes, so the screen does not flash its
+    /// empty state before saved results arrive.
+    @Published private(set) var hasLoaded = false
 
     private let storageService: StorageServiceProtocol
 
@@ -32,5 +35,6 @@ final class ProgressViewModel: ObservableObject {
         )
 
         isLoading = false
+        hasLoaded = true
     }
 }

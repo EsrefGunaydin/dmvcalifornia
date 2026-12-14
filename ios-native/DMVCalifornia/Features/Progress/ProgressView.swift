@@ -14,6 +14,11 @@ struct ProgressScreenView: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(spacing: DMVTheme.Spacing.lg) {
+                    if !viewModel.hasLoaded {
+                        // Saved results load in a moment; show nothing rather
+                        // than a "no tests yet" card that would then vanish.
+                        EmptyView()
+                    } else {
                     streakCard
 
                     if hasResults {
@@ -40,6 +45,7 @@ struct ProgressScreenView: View {
                         }
 
                         emptyCard
+                    }
                     }
                 }
                 .padding(.horizontal)
