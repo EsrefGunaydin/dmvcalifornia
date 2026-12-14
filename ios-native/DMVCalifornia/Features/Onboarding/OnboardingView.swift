@@ -319,11 +319,11 @@ struct FlashcardOnboardingPage: View {
                 }
             }
 
-            // Language flags — all 11 supported languages
+            // Language flags: the 13 supported languages (Hindi and Punjabi share a flag)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 14) {
                     ForEach(
-                        ["🇺🇸", "🇪🇸", "🇹🇷", "🇨🇳", "🇸🇦", "🇦🇲", "🇮🇷", "🇮🇳", "🇷🇺", "🇵🇭", "🇻🇳"],
+                        ["🇺🇸", "🇪🇸", "🇹🇷", "🇨🇳", "🇸🇦", "🇦🇲", "🇮🇷", "🇮🇳", "🇷🇺", "🇰🇷", "🇵🇭", "🇻🇳"],
                         id: \.self
                     ) { flag in
                         Text(flag)
@@ -340,7 +340,7 @@ struct FlashcardOnboardingPage: View {
                     .fontWeight(.bold)
                     .foregroundColor(.dmvText)
 
-                Text("Practice in 11 languages including English, Spanish, Chinese, Arabic, Russian, Vietnamese and more.")
+                Text("Practice tests in 13 languages, including English, Spanish, Chinese, Arabic, Russian, Korean and Vietnamese.")
                     .font(DMVTheme.Typography.body)
                     .foregroundColor(.dmvTextSecondary)
                     .multilineTextAlignment(.center)

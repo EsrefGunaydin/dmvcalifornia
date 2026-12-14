@@ -29,38 +29,46 @@ struct QuizCard: View {
     let title: String
     let questionsCount: Int
     let category: String?
+    var slug: String = ""
     let onTap: () -> Void
 
     var body: some View {
         Button(action: onTap) {
             VStack(alignment: .leading, spacing: DMVTheme.Spacing.sm) {
+                QuizIconBadge(spec: QuizIcon.spec(title: title, category: category, slug: slug), size: 46)
+
                 // Title - full name with multiple lines
                 Text(title)
-                    .font(DMVTheme.Typography.headline)
-                    .foregroundColor(.dmvText)
+                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                    .foregroundColor(.dmvNavy)
                     .lineLimit(3)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
 
-                Spacer()
+                Spacer(minLength: 0)
 
                 // Questions count
-                HStack {
-                    Image(systemName: "doc.text")
-                        .font(.system(size: 12))
+                HStack(spacing: 4) {
                     Text("\(questionsCount) Questions")
                         .font(DMVTheme.Typography.caption)
+                        .foregroundColor(.dmvTextSecondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+
+                    Spacer(minLength: 0)
+
+                    CircleChevron(size: 28)
                 }
-                .foregroundColor(.dmvTextSecondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(DMVTheme.Spacing.md)
-            .frame(height: 110)
+            .frame(height: 172)
             .background(Color.dmvCard)
-            .cornerRadius(DMVTheme.CornerRadius.lg)
+            .cornerRadius(DMVTheme.CornerRadius.xl)
             .dmvShadow(DMVTheme.Shadow.md)
         }
-        .buttonStyle(PlainButtonStyle())
+        .buttonStyle(.press)
+        .accessibilityLabel("\(title), \(questionsCount) questions")
     }
 }
 

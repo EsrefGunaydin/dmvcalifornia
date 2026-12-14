@@ -63,130 +63,61 @@ struct QuizzesView: View {
     @EnvironmentObject private var coordinator: AppCoordinator
     @StateObject private var viewModel = QuizzesViewModel()
 
+    private let gridColumns = [
+        GridItem(.flexible(), spacing: DMVTheme.Spacing.md),
+        GridItem(.flexible(), spacing: DMVTheme.Spacing.md)
+    ]
+
+    /// How many cards sit above the featured-test banner.
+    private let cardsBeforePromo = 4
+
+    /// The full practice test ("DMV Practice Test 2026") that the banner
+    /// opens. It is an English quiz, so the banner only shows on the
+    /// unfiltered English lists, and not at all if the quiz is missing.
+    private var featuredQuiz: Quiz? {
+        guard viewModel.searchQuery.isEmpty,
+              viewModel.languageFilter == .all || viewModel.languageFilter == .english,
+              viewModel.filteredQuizzes.count > cardsBeforePromo else { return nil }
+        return viewModel.filteredQuizzes.first { $0.displayTitle.hasPrefix("DMV Practice Test") }
+    }
+
     var body: some View {
         VStack(spacing: 0) {
-            // Search and Filter header
-            VStack(spacing: DMVTheme.Spacing.sm) {
+            ScrollView {
+                VStack(spacing: DMVTheme.Spacing.lg) {
+                    filterSection
 
-                // Search bar
-                HStack {
-                    Image(systemName: "magnifyingglass")
-                        .foregroundColor(.dmvTextSecondary)
-                    TextField("Search quizzes...", text: $viewModel.searchQuery)
-                }
-                .padding()
-                .background(Color.dmvCard)
-                .cornerRadius(DMVTheme.CornerRadius.md)
-
-                // Primary: language name dropdown
-                Menu {
-                    ForEach(LanguageFilter.allCases, id: \.self) { filter in
-                        Button {
-                            viewModel.languageFilter = filter
-                        } label: {
-                            if viewModel.languageFilter == filter {
-                                Label(
-                                    "\(filter.flag)  \(filter.displayName)  (\(viewModel.getCount(for: filter)))",
-                                    systemImage: "checkmark"
-                                )
-                            } else {
-                                Text("\(filter.flag)  \(filter.displayName)  (\(viewModel.getCount(for: filter)))")
-                            }
-                        }
+                    // Quiz list
+                    if viewModel.isLoading {
+                        SkeletonGrid(columns: 2, rows: 4)
+                    } else if viewModel.filteredQuizzes.isEmpty {
+                        EmptyStateView(
+                            icon: "doc.text",
+                            title: "No Quizzes Found",
+                            message: "Try adjusting your search or filter."
+                        )
+                        .padding(.top, DMVTheme.Spacing.xl)
+                    } else if let featured = featuredQuiz {
+                        quizGrid(Array(viewModel.filteredQuizzes.prefix(cardsBeforePromo)), indexOffset: 0)
+                        featuredBanner(featured)
+                        quizGrid(Array(viewModel.filteredQuizzes.dropFirst(cardsBeforePromo)), indexOffset: cardsBeforePromo)
+                    } else {
+                        quizGrid(viewModel.filteredQuizzes, indexOffset: 0)
                     }
-                } label: {
-                    HStack(spacing: 8) {
-                        Text(viewModel.languageFilter.flag)
-                            .font(.system(size: 18))
-                        Text(viewModel.languageFilter.displayName)
-                            .font(.system(size: 15, weight: .semibold))
-                            .foregroundColor(.dmvText)
-                        Spacer()
-                        Text("\(viewModel.getCount(for: viewModel.languageFilter))")
-                            .font(.system(size: 13, weight: .semibold))
-                            .foregroundColor(.dmvOrange)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 3)
-                            .background(Color.dmvOrange.opacity(0.12))
-                            .cornerRadius(10)
-                        Image(systemName: "chevron.down")
-                            .font(.system(size: 13, weight: .semibold))
-                            .foregroundColor(.dmvTextSecondary)
-                    }
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 11)
-                    .background(Color.dmvCard)
-                    .cornerRadius(DMVTheme.CornerRadius.md)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: DMVTheme.CornerRadius.md)
-                            .stroke(Color.dmvBorder, lineWidth: 1.5)
-                    )
                 }
-
-                // Secondary: flag chips for quick switching
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 6) {
-                        ForEach(LanguageFilter.allCases, id: \.self) { filter in
-                            let isActive = viewModel.languageFilter == filter
-                            Button {
-                                viewModel.languageFilter = filter
-                            } label: {
-                                Text(filter.flag)
-                                    .font(.system(size: 18))
-                                    .frame(width: 38, height: 34)
-                                    .background(isActive ? Color.dmvOrange : Color.dmvCard)
-                                    .cornerRadius(8)
-                                    .overlay(
-                                        RoundedRectangle(cornerRadius: 8)
-                                            .stroke(isActive ? Color.clear : Color.dmvBorder, lineWidth: 1)
-                                    )
-                            }
-                            .buttonStyle(.press)
-                        }
-                    }
-                    .padding(.horizontal, 1)
-                }
+                .padding(.horizontal)
+                .padding(.top, DMVTheme.Spacing.sm)
+                .padding(.bottom)
             }
-            .padding()
-            .background(Color.dmvBackground)
-
-            // Quiz list
-            if viewModel.isLoading {
-                ScrollView {
-                    SkeletonGrid(columns: 2, rows: 4)
-                }
-            } else if viewModel.filteredQuizzes.isEmpty {
-                EmptyStateView(
-                    icon: "doc.text",
-                    title: "No Quizzes Found",
-                    message: "Try adjusting your search or filter."
-                )
-            } else {
-                ScrollView {
-                    LazyVGrid(columns: [
-                        GridItem(.flexible()),
-                        GridItem(.flexible())
-                    ], spacing: DMVTheme.Spacing.md) {
-                        ForEach(Array(viewModel.filteredQuizzes.enumerated()), id: \.element.id) { index, quiz in
-                            QuizCard(
-                                title: quiz.displayTitle,
-                                questionsCount: quiz.questionsCount,
-                                category: nil
-                            ) {
-                                coordinator.navigate(to: .quizDetail(quizId: quiz.id, quizTitle: quiz.displayTitle))
-                            }
-                            .cardEntrance(index: index)
-                        }
-                    }
-                    .padding()
-                }
+            .safeAreaInset(edge: .top, spacing: 0) {
+                header
             }
 
             // Banner ad
             AdaptiveBannerAdView()
                 .padding(.horizontal)
         }
-        .background(Color.dmvBackground)
+        .background(Color.dmvCanvas)
         .toolbar(.hidden, for: .navigationBar)
         .task {
             await viewModel.loadQuizzes()
@@ -194,6 +125,195 @@ struct QuizzesView: View {
         .refreshable {
             await viewModel.loadQuizzes()
         }
+    }
+
+    // MARK: - Header
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text("Tests")
+                .font(.system(size: 32, weight: .heavy, design: .rounded))
+                .foregroundColor(.white)
+                .accessibilityAddTraits(.isHeader)
+
+            Text("Prepare. Practice. Pass.")
+                .font(.system(size: 15, weight: .semibold, design: .rounded))
+                .foregroundColor(.white.opacity(0.94))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal)
+        .padding(.top, DMVTheme.Spacing.sm)
+        .padding(.bottom, 34)
+        .background(
+            ZStack {
+                // The website's highway photo, showing faintly through the orange
+                HighwayPhoto(alignment: .trailing)
+                LinearGradient.dmvSunset.opacity(0.84)
+            }
+            .clipShape(WaveBottom(depth: 18))
+            .ignoresSafeArea(edges: .top)
+        )
+    }
+
+    // MARK: - Search and filters
+
+    private var filterSection: some View {
+        VStack(spacing: DMVTheme.Spacing.sm) {
+
+            // Search bar
+            HStack {
+                Image(systemName: "magnifyingglass")
+                    .foregroundColor(.dmvTealDeep)
+                TextField("Search quizzes...", text: $viewModel.searchQuery)
+                if !viewModel.searchQuery.isEmpty {
+                    Button {
+                        viewModel.searchQuery = ""
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundColor(.dmvTextTertiary)
+                    }
+                    .accessibilityLabel("Clear search")
+                }
+            }
+            .padding()
+            .background(Color.dmvCard)
+            .cornerRadius(DMVTheme.CornerRadius.xl)
+            .dmvShadow(DMVTheme.Shadow.sm)
+
+            // Primary: language name dropdown
+            Menu {
+                ForEach(LanguageFilter.allCases, id: \.self) { filter in
+                    Button {
+                        viewModel.languageFilter = filter
+                    } label: {
+                        if viewModel.languageFilter == filter {
+                            Label(
+                                "\(filter.flag)  \(filter.displayName)  (\(viewModel.getCount(for: filter)))",
+                                systemImage: "checkmark"
+                            )
+                        } else {
+                            Text("\(filter.flag)  \(filter.displayName)  (\(viewModel.getCount(for: filter)))")
+                        }
+                    }
+                }
+            } label: {
+                HStack(spacing: 8) {
+                    Text(viewModel.languageFilter.flag)
+                        .font(.system(size: 18))
+                    Text(viewModel.languageFilter.displayName)
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundColor(.dmvNavy)
+                    Spacer()
+                    Text("\(viewModel.getCount(for: viewModel.languageFilter))")
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.dmvTealDeep)
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 3)
+                        .background(Capsule().fill(Color.dmvTealSoft))
+                    Image(systemName: "chevron.down")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundColor(.dmvTextSecondary)
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
+                .background(Color.dmvCard)
+                .cornerRadius(DMVTheme.CornerRadius.xl)
+                .overlay(
+                    RoundedRectangle(cornerRadius: DMVTheme.CornerRadius.xl)
+                        .stroke(Color.dmvBorder, lineWidth: 1)
+                )
+            }
+
+            // Secondary: flag chips for quick switching
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 6) {
+                    ForEach(LanguageFilter.allCases, id: \.self) { filter in
+                        let isActive = viewModel.languageFilter == filter
+                        Button {
+                            viewModel.languageFilter = filter
+                        } label: {
+                            Text(filter.flag)
+                                .font(.system(size: 18))
+                                .frame(width: 40, height: 36)
+                                .background(isActive ? Color.dmvTealSoft : Color.dmvCard)
+                                .cornerRadius(10)
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 10)
+                                        .stroke(isActive ? Color.dmvTealDeep : Color.dmvBorder, lineWidth: isActive ? 2 : 1)
+                                )
+                        }
+                        .buttonStyle(.press)
+                        .accessibilityLabel(filter.displayName)
+                        .accessibilityAddTraits(isActive ? .isSelected : [])
+                    }
+                }
+                .padding(.horizontal, 1)
+                .padding(.vertical, 1)
+            }
+        }
+    }
+
+    // MARK: - Grid
+
+    private func quizGrid(_ quizzes: [Quiz], indexOffset: Int) -> some View {
+        LazyVGrid(columns: gridColumns, spacing: DMVTheme.Spacing.md) {
+            ForEach(Array(quizzes.enumerated()), id: \.element.id) { index, quiz in
+                QuizCard(
+                    title: quiz.displayTitle,
+                    questionsCount: quiz.questionsCount,
+                    category: quiz.category,
+                    slug: quiz.slug
+                ) {
+                    coordinator.navigate(to: .quizDetail(quizId: quiz.id, quizTitle: quiz.displayTitle))
+                }
+                .cardEntrance(index: index + indexOffset)
+            }
+        }
+    }
+
+    // MARK: - Featured test banner
+
+    private func featuredBanner(_ quiz: Quiz) -> some View {
+        Button {
+            coordinator.navigate(to: .quizDetail(quizId: quiz.id, quizTitle: quiz.displayTitle))
+        } label: {
+            HStack(spacing: DMVTheme.Spacing.md) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(quiz.displayTitle)
+                        .font(.system(size: 18, weight: .heavy, design: .rounded))
+                        .foregroundColor(.white)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+
+                    Text("Not sure where to start? Take the full \(quiz.questionsCount)-question test.")
+                        .font(DMVTheme.Typography.caption)
+                        .foregroundColor(.white.opacity(0.9))
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                Spacer(minLength: 0)
+
+                Text("Start Now")
+                    .font(.system(size: 14, weight: .bold, design: .rounded))
+                    .foregroundColor(.white)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 9)
+                    .background(Capsule().fill(LinearGradient.dmvSunset))
+                    .fixedSize()
+            }
+            .padding(DMVTheme.Spacing.lg)
+            .frame(maxWidth: .infinity)
+            .background(
+                ZStack {
+                    HighwayPhoto(alignment: .trailing)
+                    Color.dmvNavy.opacity(0.86)
+                }
+            )
+            .cornerRadius(DMVTheme.CornerRadius.xl)
+            .dmvShadow(DMVTheme.Shadow.md)
+        }
+        .buttonStyle(.press)
     }
 }
 

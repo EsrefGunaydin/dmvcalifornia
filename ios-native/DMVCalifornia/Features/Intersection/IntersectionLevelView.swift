@@ -68,9 +68,7 @@ struct IntersectionLevelView: View {
         }
         .background(Color.dmvBackground)
         .navigationTitle(viewModel.isLoading ? "Loading…" : "Level \(viewModel.levelNumber)")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Color.dmvOrange, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .sunsetNavigationBar(title: viewModel.isLoading ? "Loading…" : "Level \(viewModel.levelNumber)")
         .task { await viewModel.load() }
     }
 

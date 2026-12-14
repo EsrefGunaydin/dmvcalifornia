@@ -31,7 +31,7 @@ struct AboutView: View {
                         FeatureItem(icon: "rectangle.on.rectangle.fill", title: "Flashcards", description: "Quick study cards for memorization")
                         FeatureItem(icon: "chart.line.uptrend.xyaxis", title: "Progress Tracking", description: "Track your improvement over time")
                         FeatureItem(icon: "bookmark.fill", title: "Bookmarks", description: "Save questions for later review")
-                        FeatureItem(icon: "globe", title: "Multi-language", description: "English, Spanish, and Turkish")
+                        FeatureItem(icon: "globe", title: "Multi-language", description: "Practice tests in 13 languages")
                     }
                 }
 

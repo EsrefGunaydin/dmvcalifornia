@@ -23,6 +23,13 @@ struct FlashcardSet: Identifiable, Codable, Hashable {
 
     /// Display title for cards - "DMV Flashcards 1", "DMV Flashcards 2", etc.
     var displayTitle: String {
+        // Translated sets keep their own title ("Tarjetas de Estudio DMV -
+        // Conjunto 1"); otherwise four sets in four languages would all be
+        // listed as "DMV Flashcards 1".
+        if let language = language, !language.isEmpty, language != "English" {
+            return title
+        }
+
         // Extract number from ID (e.g., "dmv-flashcards-1" -> "1")
         if let lastComponent = id.split(separator: "-").last,
            let number = Int(lastComponent) {

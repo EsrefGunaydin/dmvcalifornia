@@ -7,6 +7,8 @@ final class HomeViewModel: ObservableObject {
     @Published var totalFlashcards: Int = 0
     @Published var streak: StudyStreak = StudyStreak()
     @Published var recentAttempts: [QuizAttempt] = []
+    /// A quiz that was started and not finished (kept for 24 hours).
+    @Published var unfinishedQuiz: QuizProgress?
     @Published var isLoading = false
     @Published var error: Error?
 
@@ -19,6 +21,13 @@ final class HomeViewModel: ObservableObject {
     ) {
         self.quizDataService = quizDataService
         self.storageService = storageService
+    }
+
+    /// The parts of Home that change while the app is in use. Cheap, so it
+    /// runs every time Home appears.
+    func refreshProgress() async {
+        streak = await storageService.getStreak()
+        unfinishedQuiz = await storageService.getQuizProgress()
     }
 
     func loadData() async {

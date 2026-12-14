@@ -30,9 +30,7 @@ struct IntersectionLandingView: View {
         }
         .background(Color.dmvBackground)
         .navigationTitle("Intersection")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Color.dmvOrange, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .sunsetNavigationBar(title: "Intersection")
         .task { await viewModel.load() }
     }
 

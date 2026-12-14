@@ -53,7 +53,11 @@ protocol QuizDataServiceProtocol {
 
 // MARK: - Quiz Data Service Implementation
 
-final class QuizDataService: QuizDataServiceProtocol {
+/// An actor, so the caches below are only ever touched by one caller at a
+/// time. Home, the Tests list and an opening quiz all ask for quizzes at
+/// launch, and as a plain class they could parse the same file twice and
+/// write the caches from two threads at once.
+actor QuizDataService: QuizDataServiceProtocol {
     private let bundle: Bundle
     private let decoder = JSONDecoder()
 
@@ -83,6 +87,14 @@ final class QuizDataService: QuizDataServiceProtocol {
 
     // MARK: - Load and Separate Quizzes
 
+    /// Categories of the special-interest quizzes (teen and senior drivers,
+    /// veterans, boaters and so on). They are English quizzes, but they are
+    /// not the written knowledge test, so "random quiz" skips them.
+    static let specialInterestCategories: Set<String> = [
+        "New to California", "Teen Drivers", "Senior Drivers", "People With Disabilities",
+        "Veterans & Active Military", "Boat & Vessel Owners", "Bicyclists & Pedestrians"
+    ]
+
     private func loadAndSeparateQuizzes() async throws {
         guard !allQuizzesLoaded else { return }
 
@@ -100,6 +112,15 @@ final class QuizDataService: QuizDataServiceProtocol {
             }
         }
 
+        // The other English-language files: motorcycle (Class M), commercial
+        // (Class A/B) and the special-interest quizzes. Loaded here, once, so
+        // repeated getQuizzes() calls cannot append them again.
+        for filename in ["motorcycle-quizzes", "commercial-quizzes", "audience-quizzes"] {
+            if let response = try? await loadJSON(filename: filename, type: QuizzesResponse.self) {
+                english.append(contentsOf: response.quizzes)
+            }
+        }
+
         englishQuizzesCache = english
         spanishQuizzesCache = spanish
         allQuizzesLoaded = true
@@ -109,19 +130,7 @@ final class QuizDataService: QuizDataServiceProtocol {
 
     func getQuizzes() async throws -> [Quiz] {
         try await loadAndSeparateQuizzes()
-        var english = englishQuizzesCache ?? []
-
-        // Motorcycle (Class M) — English-language quizzes
-        if let response = try? await loadJSON(filename: "motorcycle-quizzes", type: QuizzesResponse.self) {
-            english.append(contentsOf: response.quizzes)
-        }
-        // Commercial (Class A/B) — English-language quizzes
-        if let response = try? await loadJSON(filename: "commercial-quizzes", type: QuizzesResponse.self) {
-            english.append(contentsOf: response.quizzes)
-        }
-
-        englishQuizzesCache = english
-        return english
+        return englishQuizzesCache ?? []
     }
 
     func getQuizById(_ id: String) async throws -> Quiz? {

@@ -5,6 +5,7 @@ struct QuizDetailView: View {
     let quizTitle: String
 
     @EnvironmentObject private var coordinator: AppCoordinator
+    @Environment(\.scenePhase) private var scenePhase
     @StateObject private var viewModel: QuizDetailViewModel
     @State private var isLeaderboardExpanded = false
     @State private var showTimeExpiredAlert = false
@@ -63,17 +64,18 @@ struct QuizDetailView: View {
                 }
             }
         }
-        .background(Color.dmvBackground)
+        .background(Color.dmvCanvas)
         .navigationTitle(quizTitle)
-        .navigationBarTitleDisplayMode(.inline)
+        .sunsetNavigationBar(title: quizTitle)
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button {
                     Task { await viewModel.toggleBookmark() }
                 } label: {
                     Image(systemName: viewModel.isCurrentQuestionBookmarked ? "bookmark.fill" : "bookmark")
-                        .foregroundColor(.dmvOrange)
+                        .foregroundColor(.white)
                 }
+                .accessibilityLabel(viewModel.isCurrentQuestionBookmarked ? "Remove bookmark" : "Bookmark this question")
             }
         }
         .task {
@@ -83,8 +85,13 @@ struct QuizDetailView: View {
             // Check for saved progress first
             if let progress = await StorageService.shared.getQuizProgress(),
                progress.quizId == quizId {
-                savedProgress = progress
-                showResumeAlert = true
+                if coordinator.consumeResumeRequest(for: quizId) {
+                    // Opened from "Continue" on Home: the user already chose.
+                    await viewModel.loadQuestions(restoring: progress)
+                } else {
+                    savedProgress = progress
+                    showResumeAlert = true
+                }
             } else {
                 await viewModel.loadQuestions()
             }
@@ -93,6 +100,15 @@ struct QuizDetailView: View {
             // Reset alert state when view appears (e.g., after retry)
             if !viewModel.isTimeExpired {
                 showTimeExpiredAlert = false
+            }
+            // Coming back from another tab or screen: start the clock again.
+            viewModel.resumeTimerIfNeeded()
+        }
+        .onChange(of: scenePhase) { phase in
+            // Leaving the app: save now, because iOS may end the app while it
+            // is in the background.
+            if phase != .active {
+                Task { await viewModel.saveProgress() }
             }
         }
         .onDisappear {
@@ -107,10 +123,7 @@ struct QuizDetailView: View {
         .alert("Continue Quiz?", isPresented: $showResumeAlert) {
             Button("Continue") {
                 Task {
-                    await viewModel.loadQuestions()
-                    if let progress = savedProgress {
-                        viewModel.restoreProgress(progress)
-                    }
+                    await viewModel.loadQuestions(restoring: savedProgress)
                 }
             }
             Button("Start Over", role: .destructive) {
@@ -143,32 +156,39 @@ struct QuizDetailView: View {
 
     // MARK: - Timer Card
 
+    /// Teal while there is plenty of time, amber under five minutes, red in
+    /// the last minute.
+    private var timerGradient: LinearGradient {
+        if viewModel.remainingSeconds <= 60 {
+            return LinearGradient(colors: [Color(hex: "EF4444"), Color(hex: "DC2626")], startPoint: .leading, endPoint: .trailing)
+        } else if viewModel.remainingSeconds <= 300 {
+            return LinearGradient(colors: [Color(hex: "F59E0B"), Color(hex: "D97706")], startPoint: .leading, endPoint: .trailing)
+        }
+        return LinearGradient.dmvLagoon
+    }
+
     private var timerCard: some View {
-        HStack {
-            Image(systemName: viewModel.remainingSeconds <= 60 ? "clock.badge.exclamationmark" : "clock")
-                .foregroundColor(Color(hex: viewModel.timerColor))
-                .font(.system(size: 20))
+        HStack(spacing: DMVTheme.Spacing.sm) {
+            Image(systemName: viewModel.remainingSeconds <= 60 ? "clock.badge.exclamationmark" : "clock.fill")
+                .foregroundColor(.white)
+                .font(.system(size: 18, weight: .semibold))
 
             Text(viewModel.formattedTime)
-                .font(.system(size: 24, weight: .bold, design: .monospaced))
-                .foregroundColor(Color(hex: viewModel.timerColor))
+                .font(.system(size: 22, weight: .bold, design: .monospaced))
+                .foregroundColor(.white)
 
             Spacer()
 
             Text("remaining")
-                .font(DMVTheme.Typography.caption)
-                .foregroundColor(.dmvTextSecondary)
+                .font(.system(size: 14, weight: .semibold, design: .rounded))
+                .foregroundColor(.white.opacity(0.95))
         }
         .frame(maxWidth: .infinity)
-        .padding()
-        .background(
-            RoundedRectangle(cornerRadius: DMVTheme.CornerRadius.md)
-                .fill(Color(hex: viewModel.timerColor).opacity(0.1))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: DMVTheme.CornerRadius.md)
-                .stroke(Color(hex: viewModel.timerColor), lineWidth: 2)
-        )
+        .padding(.horizontal, DMVTheme.Spacing.lg)
+        .padding(.vertical, DMVTheme.Spacing.md)
+        .background(timerGradient)
+        .cornerRadius(DMVTheme.CornerRadius.xl)
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: - Progress Header
@@ -177,8 +197,8 @@ struct QuizDetailView: View {
         VStack(spacing: DMVTheme.Spacing.sm) {
             HStack {
                 Text("Question \(viewModel.currentQuestionIndex + 1) of \(viewModel.totalQuestions)")
-                    .font(DMVTheme.Typography.subheadline)
-                    .foregroundColor(.dmvText)
+                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                    .foregroundColor(.dmvNavy)
 
                 Spacer()
 
@@ -190,9 +210,9 @@ struct QuizDetailView: View {
             // Animated Progress Bar
             AnimatedProgressBar(
                 progress: viewModel.progress,
-                height: 6,
-                backgroundColor: .dmvBorder,
-                foregroundColor: .dmvOrange
+                height: 8,
+                backgroundColor: Color(hex: "DDE3EC"),
+                foregroundColor: .dmvTealDeep
             )
         }
     }
@@ -207,13 +227,19 @@ struct QuizDetailView: View {
             }
 
             // Question Text Card
-            Text(question.question)
-                .font(DMVTheme.Typography.title3)
-                .foregroundColor(.dmvText)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding()
-                .background(Color.dmvCard)
-                .cornerRadius(DMVTheme.CornerRadius.lg)
+            HStack(alignment: .top, spacing: DMVTheme.Spacing.md) {
+                QuizIconBadge(spec: QuizIcon.spec(title: question.category ?? quizTitle), size: 42)
+
+                Text(question.question)
+                    .font(.system(size: 19, weight: .semibold, design: .rounded))
+                    .foregroundColor(.dmvNavy)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding()
+            .background(Color.dmvCard)
+            .cornerRadius(DMVTheme.CornerRadius.xl)
+            .dmvShadow(DMVTheme.Shadow.sm)
 
             // Answer Options (separate cards)
             ForEach(Array(question.options.enumerated()), id: \.offset) { index, option in
@@ -240,13 +266,18 @@ struct QuizDetailView: View {
                     viewModel.previousQuestion()
                 } label: {
                     Text("Previous")
-                        .font(DMVTheme.Typography.headline)
-                        .foregroundColor(.white)
+                        .font(.system(size: 17, weight: .bold, design: .rounded))
+                        .foregroundColor(.dmvNavy)
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(Color(hex: "9CA3AF"))
-                        .cornerRadius(DMVTheme.CornerRadius.md)
+                        .background(Color.dmvCard)
+                        .cornerRadius(DMVTheme.CornerRadius.xl)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: DMVTheme.CornerRadius.xl)
+                                .stroke(Color(hex: "C9D1DC"), lineWidth: 1.5)
+                        )
                 }
+                .buttonStyle(.press)
                 .opacity(viewModel.currentQuestionIndex > 0 ? 1 : 0.5)
                 .disabled(viewModel.currentQuestionIndex == 0)
 
@@ -255,43 +286,41 @@ struct QuizDetailView: View {
                     Button {
                         viewModel.checkAnswer()
                     } label: {
-                        Text(viewModel.canCheckAnswer ? "Check Answer" : "Select an answer")
-                            .font(DMVTheme.Typography.headline)
-                            .foregroundColor(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(viewModel.canCheckAnswer ? Color.dmvOrange : Color.gray)
-                            .cornerRadius(DMVTheme.CornerRadius.md)
+                        primaryButtonLabel(viewModel.canCheckAnswer ? "Check Answer" : "Select an answer")
+                            .opacity(viewModel.canCheckAnswer ? 1 : 0.55)
                     }
+                    .buttonStyle(.press)
                     .disabled(!viewModel.canCheckAnswer)
                 } else if viewModel.isLastQuestion {
                     Button {
                         let result = viewModel.finishQuiz()
                         coordinator.navigate(to: .quizResults(result: result, quizId: quizId, quizTitle: quizTitle))
                     } label: {
-                        Text("Finish")
-                            .font(DMVTheme.Typography.headline)
-                            .foregroundColor(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(Color.dmvOrange)
-                            .cornerRadius(DMVTheme.CornerRadius.md)
+                        primaryButtonLabel("Finish")
                     }
+                    .buttonStyle(.press)
                 } else {
                     Button {
                         viewModel.nextQuestion()
                     } label: {
-                        Text("Next")
-                            .font(DMVTheme.Typography.headline)
-                            .foregroundColor(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(Color.dmvOrange)
-                            .cornerRadius(DMVTheme.CornerRadius.md)
+                        primaryButtonLabel("Next")
                     }
+                    .buttonStyle(.press)
                 }
             }
         }
+    }
+
+    private func primaryButtonLabel(_ title: String) -> some View {
+        Text(title)
+            .font(.system(size: 17, weight: .bold, design: .rounded))
+            .foregroundColor(.white)
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .frame(maxWidth: .infinity)
+            .padding()
+            .background(LinearGradient.dmvLagoon)
+            .cornerRadius(DMVTheme.CornerRadius.xl)
     }
 
     // MARK: - Explanation View
@@ -554,22 +583,58 @@ struct AnswerOptionButton: View {
 
     var body: some View {
         Button(action: action) {
-            Text(option)
-                .font(DMVTheme.Typography.body)
-                .foregroundColor(textColor)
-                .multilineTextAlignment(.leading)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding()
-                .background(cardBackground)
-                .cornerRadius(DMVTheme.CornerRadius.md)
-                .overlay(
-                    RoundedRectangle(cornerRadius: DMVTheme.CornerRadius.md)
-                        .stroke(borderColor, lineWidth: 2)
-                )
+            HStack(alignment: .center, spacing: DMVTheme.Spacing.md) {
+                radio
+
+                Text(option)
+                    .font(DMVTheme.Typography.body)
+                    .foregroundColor(textColor)
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .padding()
+            .background(cardBackground)
+            .cornerRadius(DMVTheme.CornerRadius.xl)
+            .overlay(
+                RoundedRectangle(cornerRadius: DMVTheme.CornerRadius.xl)
+                    .stroke(borderColor, lineWidth: isHighlighted ? 2 : 1.5)
+            )
         }
         .buttonStyle(.press)
         .bounceOnSelection(isSelected)
         .disabled(showResult)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    /// Radio mark: empty ring, teal dot when picked, then a check or a cross
+    /// once the answer has been checked.
+    @ViewBuilder
+    private var radio: some View {
+        if showResult && isCorrect {
+            Image(systemName: "checkmark.circle.fill")
+                .font(.system(size: 24))
+                .foregroundColor(.dmvTealDeep)
+        } else if showResult && isSelected {
+            Image(systemName: "xmark.circle.fill")
+                .font(.system(size: 24))
+                .foregroundColor(.dmvError)
+        } else {
+            ZStack {
+                Circle()
+                    .stroke(isSelected ? Color.dmvTealDeep : Color(hex: "B8C2CF"), lineWidth: 2)
+                    .frame(width: 22, height: 22)
+                if isSelected {
+                    Circle()
+                        .fill(Color.dmvTealDeep)
+                        .frame(width: 12, height: 12)
+                }
+            }
+            .frame(width: 24, height: 24)
+        }
+    }
+
+    private var isHighlighted: Bool {
+        isSelected || (showResult && isCorrect)
     }
 
     private var textColor: Color {
@@ -583,7 +648,7 @@ struct AnswerOptionButton: View {
         } else if showResult && isSelected && !isCorrect {
             return Color(hex: "FEE2E2")  // Light pink/red for wrong
         } else if isSelected && !showResult {
-            return Color(hex: "FEE2E2")  // Light pink when selected (before check)
+            return .dmvTealSoft  // Light teal when picked (before check)
         } else if showResult && !isSelected && !isCorrect {
             return Color(hex: "F3F4F6")  // Gray background for non-relevant options after submission
         }
@@ -596,7 +661,7 @@ struct AnswerOptionButton: View {
         } else if showResult && isSelected && !isCorrect {
             return .dmvError  // Red border for wrong
         } else if isSelected {
-            return .dmvError  // Red border when selected (before check)
+            return .dmvTealDeep  // Teal border when picked (before check)
         } else if showResult && !isSelected && !isCorrect {
             return Color(hex: "D1D5DB")  // Gray border for non-relevant options after submission
         }

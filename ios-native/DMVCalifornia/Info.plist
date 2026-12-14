@@ -52,6 +52,11 @@
     <key>UIRequiresFullScreen</key>
     <true/>
 
+    <!-- The app's colors are light-only. Without this, Dark Mode puts dark
+         text on black rows and white text on white fields. -->
+    <key>UIUserInterfaceStyle</key>
+    <string>Light</string>
+
     <!-- Google Mobile Ads SDK Configuration -->
     <key>GADApplicationIdentifier</key>
     <string>ca-app-pub-5871431582903988~5710839567</string>

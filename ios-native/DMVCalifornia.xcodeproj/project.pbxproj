@@ -31,6 +31,7 @@
 		5D86BC147767A92FB941D470 /* InterstitialAdManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40D7BA7AE5E448A6C573FB9B /* InterstitialAdManager.swift */; };
 		602F4E091F31D76A431C646B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2E4FF370BA7D2D34ABC484CD /* Assets.xcassets */; };
 		60CE896CCDBE47B582A450C6 /* DMVCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43C2846DDAF901B127E36A4F /* DMVCard.swift */; };
+		7E5ED6E24DD7612E88F2BC73 /* BrandKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EF37D446A1CF41CD064A2EA /* BrandKit.swift */; };
 		68B4FA5E622A221420837348 /* FlashcardsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08993C494819541809669A09 /* FlashcardsListView.swift */; };
 		6DF3A6B4EC60A4BB27DE0B32 /* WidgetDataSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC91AD5FAF791E93B8EBF120 /* WidgetDataSync.swift */; };
 		6FA03BD12CA2DDEB6201FCCB /* QuizResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C9CC97EB6E88378DBD85B19 /* QuizResultsView.swift */; };
@@ -53,6 +54,7 @@
 		C6F464C70400E9912C512637 /* vietnamese-quizzes.json in Resources */ = {isa = PBXBuildFile; fileRef = 40F0552321405816C619C20C /* vietnamese-quizzes.json */; };
 		14E3CDF122ED9F1B91AFF617 /* motorcycle-quizzes.json in Resources */ = {isa = PBXBuildFile; fileRef = FCA60EC805C87AECCA83FBEC /* motorcycle-quizzes.json */; };
 		149F7FCC7C7A97F8CF29792A /* commercial-quizzes.json in Resources */ = {isa = PBXBuildFile; fileRef = 5621AFA97D6C440F739C8FDC /* commercial-quizzes.json */; };
+		D02BF38D0AF56A7071BF3FFD /* audience-quizzes.json in Resources */ = {isa = PBXBuildFile; fileRef = 68619900FE3E3E2D893086E4 /* audience-quizzes.json */; };
 		F12C41CF87F147C080A58EE7 /* chinese-quizzes.json in Resources */ = {isa = PBXBuildFile; fileRef = 06364288F70449F9B13C1F03 /* chinese-quizzes.json */; };
 		D35F4F2D4D8F44D1914D6A1B /* spanish-sign-test.json in Resources */ = {isa = PBXBuildFile; fileRef = 420AD6779578452BA355D31E /* spanish-sign-test.json */; };
 		17AC7B982F344278B0234B22 /* turkish-sign-test.json in Resources */ = {isa = PBXBuildFile; fileRef = D880D99826504E86ACF8BA3C /* turkish-sign-test.json */; };
@@ -112,6 +114,7 @@
 		41D3249EEBA98EC820BA4F8B /* StorageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageService.swift; sourceTree = "<group>"; };
 		433416F98A57658F1DADD5D3 /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
 		43C2846DDAF901B127E36A4F /* DMVCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DMVCard.swift; sourceTree = "<group>"; };
+		3EF37D446A1CF41CD064A2EA /* BrandKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandKit.swift; sourceTree = "<group>"; };
 		45420D6DC49DF76EA43A361F /* quizzes.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = quizzes.json; sourceTree = "<group>"; };
 		4AC46DFFD6349EBBB4A288EB /* Progress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Progress.swift; sourceTree = "<group>"; };
 		4BCBDB6ED72820302EF8B9B8 /* HapticManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticManager.swift; sourceTree = "<group>"; };
@@ -148,6 +151,7 @@
 		40F0552321405816C619C20C /* vietnamese-quizzes.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "vietnamese-quizzes.json"; sourceTree = "<group>"; };
 		FCA60EC805C87AECCA83FBEC /* motorcycle-quizzes.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "motorcycle-quizzes.json"; sourceTree = "<group>"; };
 		5621AFA97D6C440F739C8FDC /* commercial-quizzes.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "commercial-quizzes.json"; sourceTree = "<group>"; };
+		68619900FE3E3E2D893086E4 /* audience-quizzes.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "audience-quizzes.json"; sourceTree = "<group>"; };
 		06364288F70449F9B13C1F03 /* chinese-quizzes.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "chinese-quizzes.json"; sourceTree = "<group>"; };
 		420AD6779578452BA355D31E /* spanish-sign-test.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "spanish-sign-test.json"; sourceTree = "<group>"; };
 		D880D99826504E86ACF8BA3C /* turkish-sign-test.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "turkish-sign-test.json"; sourceTree = "<group>"; };
@@ -248,6 +252,7 @@
 				9B8C042ECC57A6DCC38D6645 /* Gamified */,
 				B1E084D09DBB7C88C2AC4802 /* DMVButton.swift */,
 				43C2846DDAF901B127E36A4F /* DMVCard.swift */,
+				3EF37D446A1CF41CD064A2EA /* BrandKit.swift */,
 				AAC0EE0939997CE33A91E173 /* LoadingView.swift */,
 				SKELETON02ABCD1234567890 /* SkeletonView.swift */,
 			);
@@ -272,6 +277,7 @@
 				40F0552321405816C619C20C /* vietnamese-quizzes.json */,
 				FCA60EC805C87AECCA83FBEC /* motorcycle-quizzes.json */,
 				5621AFA97D6C440F739C8FDC /* commercial-quizzes.json */,
+				68619900FE3E3E2D893086E4 /* audience-quizzes.json */,
 				06364288F70449F9B13C1F03 /* chinese-quizzes.json */,
 				420AD6779578452BA355D31E /* spanish-sign-test.json */,
 				D880D99826504E86ACF8BA3C /* turkish-sign-test.json */,
@@ -577,6 +583,7 @@
 				C6F464C70400E9912C512637 /* vietnamese-quizzes.json in Resources */,
 				14E3CDF122ED9F1B91AFF617 /* motorcycle-quizzes.json in Resources */,
 				149F7FCC7C7A97F8CF29792A /* commercial-quizzes.json in Resources */,
+				D02BF38D0AF56A7071BF3FFD /* audience-quizzes.json in Resources */,
 				F12C41CF87F147C080A58EE7 /* chinese-quizzes.json in Resources */,
 				D35F4F2D4D8F44D1914D6A1B /* spanish-sign-test.json in Resources */,
 				17AC7B982F344278B0234B22 /* turkish-sign-test.json in Resources */,
@@ -610,6 +617,7 @@
 				D11FD6EEC2907371E3AA6F71 /* DMVButton.swift in Sources */,
 				DDF10D2FD0C9D513073600CD /* DMVCaliforniaApp.swift in Sources */,
 				60CE896CCDBE47B582A450C6 /* DMVCard.swift in Sources */,
+				7E5ED6E24DD7612E88F2BC73 /* BrandKit.swift in Sources */,
 				1A87BE048BEEBF190E28A58A /* Flashcard.swift in Sources */,
 				0EA878F068733269B3DDB55A /* FlashcardDeckView.swift in Sources */,
 				68B4FA5E622A221420837348 /* FlashcardsListView.swift in Sources */,

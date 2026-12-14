@@ -153,7 +153,7 @@ struct IntersectionGameView: View {
 
             // Actions
             HStack(spacing: DMVTheme.Spacing.md) {
-                Button(action: { viewModel.retry() }) {
+                Button(action: { viewModel.replay() }) {
                     Text("Replay")
                         .font(DMVTheme.Typography.headline)
                         .foregroundColor(.dmvText)

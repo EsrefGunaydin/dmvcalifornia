@@ -16,6 +16,12 @@ struct ProgressScreenView: View {
 
                     // Empty State or Content
                     if viewModel.stats.totalQuizzes == 0 {
+                        // Questions can be bookmarked before a quiz is ever
+                        // finished, so the way in must exist here too.
+                        if !viewModel.bookmarks.isEmpty {
+                            bookmarksCard
+                        }
+
                         EmptyStateView(
                             icon: "chart.bar",
                             title: "No Progress Yet",
@@ -163,21 +169,23 @@ struct ProgressScreenView: View {
                         .font(DMVTheme.Typography.headline)
                         .foregroundColor(.dmvText)
 
-                    Text("\(viewModel.bookmarks.count) questions saved")
+                    Text("\(viewModel.bookmarks.count) question\(viewModel.bookmarks.count == 1 ? "" : "s") saved")
                         .font(DMVTheme.Typography.caption)
                         .foregroundColor(.dmvTextSecondary)
                 }
 
                 Spacer()
 
-                Button {
-                    coordinator.navigate(to: .bookmarks)
-                } label: {
-                    Image(systemName: "chevron.right")
-                        .foregroundColor(.dmvOrange)
-                }
+                Image(systemName: "chevron.right")
+                    .foregroundColor(.dmvOrange)
             }
+            .contentShape(Rectangle())
         }
+        .onTapGesture {
+            coordinator.navigate(to: .bookmarks)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
     }
 
     // MARK: - Recent Activity Card

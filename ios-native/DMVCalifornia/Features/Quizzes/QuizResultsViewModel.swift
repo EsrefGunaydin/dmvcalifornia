@@ -2,8 +2,14 @@ import Foundation
 
 @MainActor
 final class QuizResultsViewModel: ObservableObject {
-    @Published var name = ""
+    /// The leaderboard name is remembered, so it is typed once, not after
+    /// every quiz.
+    @Published var name = UserDefaults.standard.string(forKey: QuizResultsViewModel.savedNameKey) ?? ""
     @Published var email = ""
+    /// True when the score is waiting on the device for a connection.
+    @Published var isSavedForLater = false
+
+    private static let savedNameKey = "leaderboardDisplayName"
     @Published var isSubmitting = false
     @Published var hasSubmitted = false
     @Published var submitMessage: String?
@@ -43,12 +49,16 @@ final class QuizResultsViewModel: ObservableObject {
     }
 
     func submitScore(quizId: String, score: Int, percentage: Double) async {
-        guard !name.isEmpty else { return }
+        let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedName.isEmpty, !isSubmitting, !hasSubmitted else { return }
+        name = trimmedName
+        UserDefaults.standard.set(trimmedName, forKey: Self.savedNameKey)
 
         isSubmitting = true
         error = nil
         submitMessage = nil
         leaderboardRank = nil
+        isSavedForLater = false
 
         let submission = LeaderboardSubmission(
             quizId: quizId,
@@ -58,43 +68,60 @@ final class QuizResultsViewModel: ObservableObject {
             percentage: percentage
         )
 
-        // Use offline sync manager to handle submission
-        await offlineSyncManager.queueSubmission(submission)
-
-        if offlineSyncManager.isOnline {
+        switch await offlineSyncManager.queueSubmission(submission) {
+        case .sent:
             hasSubmitted = true
-            submitMessage = "Score submitted successfully!"
+            submitMessage = "Score submitted."
 
             // Check leaderboard ranking
-            await checkLeaderboardRanking(quizId: quizId, userName: name)
+            await checkLeaderboardRanking(quizId: quizId, percentage: percentage)
+            isSubmitting = false
 
-            // Show interstitial ad after successful submission
+            // Let the trophy play before the interstitial covers the screen.
+            if showTrophyCelebration {
+                try? await Task.sleep(nanoseconds: 3_500_000_000)
+            }
             interstitialAdManager.showAd()
-        } else {
-            hasSubmitted = true
-            submitMessage = "Score saved! Will be submitted when you're back online."
-        }
 
-        isSubmitting = false
+        case .savedForLater:
+            hasSubmitted = true
+            isSavedForLater = true
+            submitMessage = "Score saved on this device. It will be sent the next time you are online."
+            isSubmitting = false
+
+        case .rejected:
+            // Leave the form up so the user can change the name and try again.
+            submitMessage = "The leaderboard did not accept this score. Check the name and try again."
+            isSubmitting = false
+        }
     }
 
-    private func checkLeaderboardRanking(quizId: String, userName: String) async {
+    /// True for the leaderboard row that is this attempt: same name and the
+    /// same score. Another player with the same name and a different score is
+    /// not labelled as "You".
+    func isOwnEntry(_ entry: LeaderboardEntry, percentage: Double) -> Bool {
+        let ownName = name.lowercased().trimmingCharacters(in: .whitespaces)
+        let entryName = entry.name.lowercased().trimmingCharacters(in: .whitespaces)
+        return ownName == entryName && abs(entry.percentage - percentage) < 1
+    }
+
+    private func checkLeaderboardRanking(quizId: String, percentage: Double) async {
         do {
             let result = try await apiClient.getLeaderboard(quizId: quizId)
-            let normalizedUserName = userName.lowercased().trimmingCharacters(in: .whitespaces)
 
             // Store top 5 entries for display
             topLeaderboardEntries = Array(result.entries.prefix(5))
             totalLeaderboardEntries = result.entries.count
 
-            // Find user's rank in the leaderboard
-            for (index, entry) in result.entries.enumerated() {
+            // Rank this attempt by its score: one more than the number of
+            // players who scored higher. Matching by name alone would hand a
+            // namesake's rank (and trophy) to this user.
+            let ownName = name.lowercased().trimmingCharacters(in: .whitespaces)
+            let higher = result.entries.filter { entry in
                 let entryName = entry.name.lowercased().trimmingCharacters(in: .whitespaces)
-                if entryName == normalizedUserName {
-                    leaderboardRank = index + 1 // 1-based rank
-                    break
-                }
+                return entryName != ownName && entry.percentage > percentage
             }
+            leaderboardRank = higher.count + 1
 
             // Trigger trophy celebration if in top 10
             if isTopTen {

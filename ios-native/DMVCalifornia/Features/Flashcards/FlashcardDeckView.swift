@@ -57,7 +57,11 @@ struct FlashcardDeckView: View {
 
                     // Next Button
                     Button {
-                        viewModel.nextCard()
+                        if viewModel.isLastCard {
+                            coordinator.pop()
+                        } else {
+                            viewModel.nextCard()
+                        }
                     } label: {
                         Text(viewModel.isLastCard ? "Done" : "Next")
                             .font(DMVTheme.Typography.headline)

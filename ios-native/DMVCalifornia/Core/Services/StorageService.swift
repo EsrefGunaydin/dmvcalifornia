@@ -191,8 +191,17 @@ final class StorageService: StorageServiceProtocol {
 
     func getStreak() async -> StudyStreak {
         guard let data = defaults.data(forKey: Constants.Storage.streak),
-              let streak = try? decoder.decode(StudyStreak.self, from: data) else {
+              var streak = try? decoder.decode(StudyStreak.self, from: data) else {
             return StudyStreak()
+        }
+
+        // The stored number is only correct on the last study day and the day
+        // after. Later than that the streak is broken, so report 0 instead of
+        // showing an old streak until the next quiz.
+        let today = formatDate(Date())
+        let yesterday = formatDate(Calendar.current.date(byAdding: .day, value: -1, to: Date())!)
+        if streak.lastStudyDate != today && streak.lastStudyDate != yesterday {
+            streak.currentStreak = 0
         }
         return streak
     }

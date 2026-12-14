@@ -11,8 +11,14 @@ final class InterstitialAdManager: NSObject, ObservableObject {
 
     private var interstitialAd: GADInterstitialAd?
     private var questionCount = 0
+    /// Set when enough questions were answered; the ad shows on the next
+    /// move to another question.
+    private var isAdDue = false
+    private var failedLoadCount = 0
+    private var retryTask: Task<Void, Never>?
 
     static let shared = InterstitialAdManager()
+    private static let maxLoadRetries = 6
 
     override init() {
         super.init()
@@ -24,6 +30,8 @@ final class InterstitialAdManager: NSObject, ObservableObject {
     func loadAd() {
         guard !isLoading else { return }
 
+        retryTask?.cancel()
+        retryTask = nil
         isLoading = true
         isAdReady = false
 
@@ -39,14 +47,22 @@ final class InterstitialAdManager: NSObject, ObservableObject {
 
             if let error = error {
                 print("[InterstitialAd] Failed to load: \(error.localizedDescription)")
-                // Retry after delay
-                Task { @MainActor in
-                    try? await Task.sleep(nanoseconds: 3_000_000_000) // 3 seconds
-                    self.loadAd()
+                // Retry with a growing delay (3s, 6s, 12s ... up to 5 minutes),
+                // and give up after a few tries. A user who is offline or gets
+                // no ad fill must not trigger a request every 3 seconds. The
+                // next showAd() call starts loading again.
+                self.failedLoadCount += 1
+                guard self.failedLoadCount <= Self.maxLoadRetries else { return }
+                let delay = min(3.0 * pow(2.0, Double(self.failedLoadCount - 1)), 300.0)
+                self.retryTask = Task { @MainActor [weak self] in
+                    try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
+                    guard !Task.isCancelled else { return }
+                    self?.loadAd()
                 }
                 return
             }
 
+            self.failedLoadCount = 0
             self.interstitialAd = ad
             self.interstitialAd?.fullScreenContentDelegate = self
             self.isAdReady = true
@@ -59,6 +75,7 @@ final class InterstitialAdManager: NSObject, ObservableObject {
     func showAd() {
         guard let ad = interstitialAd, isAdReady else {
             print("[InterstitialAd] Ad not ready, loading new ad")
+            failedLoadCount = 0
             loadAd()
             return
         }
@@ -76,15 +93,24 @@ final class InterstitialAdManager: NSObject, ObservableObject {
     func trackQuestionAnswered() {
         questionCount += 1
 
-        // Show ad every N questions
+        // An ad is due every N answers. It is shown by showAdIfDue(), when the
+        // user moves on, not on top of the answer they just checked.
         if questionCount >= Constants.Quiz.interstitialAdInterval {
             questionCount = 0
-            showAd()
+            isAdDue = true
         }
+    }
+
+    /// Shows the interstitial if one is due. Call when moving to another question.
+    func showAdIfDue() {
+        guard isAdDue else { return }
+        isAdDue = false
+        showAd()
     }
 
     func resetQuestionCount() {
         questionCount = 0
+        isAdDue = false
     }
 
     // MARK: - Helpers

@@ -36,12 +36,15 @@ final class OfflineSyncManager: ObservableObject {
     private func startNetworkMonitoring() {
         networkMonitor.pathUpdateHandler = { [weak self] path in
             Task { @MainActor [weak self] in
-                let wasOffline = self?.isOnline == false
-                self?.isOnline = path.status == .satisfied
+                guard let self = self else { return }
+                self.isOnline = path.status == .satisfied
 
-                // If we just came online and have pending submissions, sync
-                if wasOffline && self?.isOnline == true {
-                    await self?.syncPendingSubmissions()
+                // Send whatever is waiting whenever there is a connection.
+                // The first update arrives right after launch, so scores
+                // saved in an earlier session go out then, not only when the
+                // connection drops and returns inside one session.
+                if self.isOnline {
+                    await self.syncPendingSubmissions()
                 }
             }
         }
@@ -50,8 +53,11 @@ final class OfflineSyncManager: ObservableObject {
 
     // MARK: - Queue Submission
 
-    /// Queues a leaderboard submission for later sync if offline
-    func queueSubmission(_ submission: LeaderboardSubmission) async {
+    /// Sends a leaderboard submission now, or keeps it for later when there is
+    /// no connection or the server could not take it. The result says which,
+    /// so the screen never reports a score as sent when it was not.
+    @discardableResult
+    func queueSubmission(_ submission: LeaderboardSubmission) async -> SubmissionOutcome {
         let pending = PendingLeaderboardSubmission(
             id: UUID().uuidString,
             submission: submission,
@@ -59,17 +65,20 @@ final class OfflineSyncManager: ObservableObject {
             retryCount: 0
         )
 
-        if isOnline {
-            // Try to submit immediately
-            let success = await submitToLeaderboard(pending)
-            if !success {
-                // If failed, add to pending queue
-                addToPendingQueue(pending)
-            }
-        } else {
-            // Offline - add to queue
+        guard isOnline else {
             addToPendingQueue(pending)
             print("[OfflineSyncManager] Queued submission for later (offline)")
+            return .savedForLater
+        }
+
+        switch await submitToLeaderboard(pending) {
+        case .sent:
+            return .sent
+        case .rejected:
+            return .rejected
+        case .noConnection, .serverBusy:
+            addToPendingQueue(pending)
+            return .savedForLater
         }
     }
 
@@ -90,12 +99,18 @@ final class OfflineSyncManager: ObservableObject {
         var successfulIds: [String] = []
         var failedSubmissions: [PendingLeaderboardSubmission] = []
 
-        for submission in pendingSubmissions {
-            let success = await submitToLeaderboard(submission)
-            if success {
+        let batch = pendingSubmissions
+
+        for submission in batch {
+            switch await submitToLeaderboard(submission) {
+            case .sent:
                 successfulIds.append(submission.id)
-            } else {
-                // Increment retry count
+            case .rejected:
+                print("[OfflineSyncManager] Dropping a submission the server rejected")
+            case .noConnection:
+                // Not the submission's fault: keep it without counting a try.
+                failedSubmissions.append(submission)
+            case .serverBusy:
                 var updatedSubmission = submission
                 updatedSubmission.retryCount += 1
 
@@ -108,22 +123,41 @@ final class OfflineSyncManager: ObservableObject {
             }
         }
 
-        // Update pending submissions
-        pendingSubmissions = failedSubmissions
+        // Keep anything that was queued while this batch was being sent.
+        let batchIds = Set(batch.map { $0.id })
+        let queuedMeanwhile = pendingSubmissions.filter { !batchIds.contains($0.id) }
+        pendingSubmissions = failedSubmissions + queuedMeanwhile
         savePendingSubmissions()
 
         isSyncing = false
         print("[OfflineSyncManager] Sync complete. \(successfulIds.count) succeeded, \(failedSubmissions.count) pending")
     }
 
-    private func submitToLeaderboard(_ pending: PendingLeaderboardSubmission) async -> Bool {
+    private enum SendResult {
+        case sent          // the server stored the score
+        case rejected      // the server refused it; retrying cannot help
+        case noConnection  // the request never reached the server
+        case serverBusy    // the server failed; worth another try later
+    }
+
+    private func submitToLeaderboard(_ pending: PendingLeaderboardSubmission) async -> SendResult {
         do {
             _ = try await apiClient.submitScore(pending.submission)
             print("[OfflineSyncManager] Successfully submitted score for quiz \(pending.submission.quizId)")
-            return true
+            return .sent
+        } catch APIError.decodingError {
+            // The server answered 2xx, so the score is stored; only the reply
+            // could not be read. Sending again would store it twice.
+            return .sent
+        } catch APIError.serverError(let statusCode, _) {
+            print("[OfflineSyncManager] Server answered \(statusCode)")
+            let retryable = statusCode >= 500 || statusCode == 408 || statusCode == 429
+            return retryable ? .serverBusy : .rejected
+        } catch is URLError {
+            return .noConnection
         } catch {
             print("[OfflineSyncManager] Failed to submit: \(error.localizedDescription)")
-            return false
+            return .serverBusy
         }
     }
 
@@ -149,6 +183,17 @@ final class OfflineSyncManager: ObservableObject {
         pendingSubmissions = []
         defaults.removeObject(forKey: pendingSubmissionsKey)
     }
+}
+
+// MARK: - Submission Outcome
+
+enum SubmissionOutcome {
+    /// The server has the score.
+    case sent
+    /// Kept on the device; it is sent the next time there is a connection.
+    case savedForLater
+    /// The server refused the score.
+    case rejected
 }
 
 // MARK: - Pending Submission Model

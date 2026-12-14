@@ -1,4 +1,5 @@
 import SwiftUI
+import StoreKit
 
 struct QuizResultsView: View {
     let result: QuizResult
@@ -8,6 +9,11 @@ struct QuizResultsView: View {
     @EnvironmentObject private var coordinator: AppCoordinator
     @StateObject private var viewModel = QuizResultsViewModel()
     @State private var showConfetti = false
+    @State private var showAllMistakes = false
+    @State private var showRateCard = ReviewPrompt.shouldShowRateCard
+
+    /// How many mistakes are listed before "Show all".
+    private let mistakesPreviewCount = 3
 
     var body: some View {
         ScrollView {
@@ -15,9 +21,12 @@ struct QuizResultsView: View {
                 // Result Card
                 resultCard
 
+
                 // Leaderboard Submission
                 if !viewModel.hasSubmitted {
                     leaderboardForm
+                } else if viewModel.isSavedForLater {
+                    savedForLaterCard
                 } else {
                     // Show leaderboard after submission
                     if !viewModel.topLeaderboardEntries.isEmpty {
@@ -27,6 +36,16 @@ struct QuizResultsView: View {
                     }
                 }
 
+                // A standing way to rate the app, for people who passed
+                if result.passed && showRateCard {
+                    rateCard
+                }
+
+                // What went wrong, with the right answers
+                if !result.wrongAnswers.isEmpty {
+                    mistakesSection
+                }
+
                 // Actions
                 actionsSection
             }
@@ -34,6 +53,7 @@ struct QuizResultsView: View {
         }
         .background(Color.dmvBackground)
         .navigationTitle("Results")
+        .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
         .confetti(isShowing: $showConfetti, intensity: .high)
         .trophyCelebration(isShowing: $viewModel.showTrophyCelebration, rank: viewModel.leaderboardRank ?? 1)
@@ -45,6 +65,129 @@ struct QuizResultsView: View {
                 }
             }
         }
+        .task {
+            // Ask for an App Store rating at the best moment there is: right
+            // after a passed quiz, once the confetti has played. iOS decides
+            // whether the sheet really appears (at most three times a year,
+            // and not again once the user has rated).
+            guard result.passed, ReviewPrompt.shouldAsk else { return }
+            try? await Task.sleep(nanoseconds: 2_500_000_000)
+            guard !Task.isCancelled else { return }
+            ReviewPrompt.ask()
+        }
+    }
+
+    // MARK: - Rate Card
+
+    private var rateCard: some View {
+        DMVCard {
+            VStack(alignment: .leading, spacing: DMVTheme.Spacing.md) {
+                HStack(spacing: DMVTheme.Spacing.sm) {
+                    HStack(spacing: 2) {
+                        ForEach(0..<5, id: \.self) { _ in
+                            Image(systemName: "star.fill")
+                                .font(.system(size: 16))
+                                .foregroundColor(Color(hex: "F5B301"))
+                        }
+                    }
+                    .accessibilityHidden(true)
+
+                    Text("Enjoying the app?")
+                        .font(DMVTheme.Typography.headline)
+                        .foregroundColor(.dmvText)
+                }
+
+                Text("A quick rating helps other California drivers find it.")
+                    .font(DMVTheme.Typography.subheadline)
+                    .foregroundColor(.dmvTextSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                DMVButton("Rate on the App Store", style: .outline, icon: "star") {
+                    ReviewPrompt.openWriteReview()
+                    showRateCard = false
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding()
+        }
+    }
+
+    // MARK: - Mistakes Section
+
+    private var shownMistakes: [WrongAnswer] {
+        showAllMistakes ? result.wrongAnswers : Array(result.wrongAnswers.prefix(mistakesPreviewCount))
+    }
+
+    private var mistakesSection: some View {
+        DMVCard {
+            VStack(alignment: .leading, spacing: DMVTheme.Spacing.md) {
+                HStack {
+                    Image(systemName: "arrow.uturn.backward.circle.fill")
+                        .font(.system(size: 20))
+                        .foregroundColor(.dmvOrange)
+
+                    Text("Review your mistakes")
+                        .font(DMVTheme.Typography.headline)
+                        .foregroundColor(.dmvText)
+
+                    Spacer()
+
+                    Text("\(result.wrongAnswers.count)")
+                        .font(DMVTheme.Typography.caption)
+                        .foregroundColor(.dmvTextSecondary)
+                }
+
+                ForEach(Array(shownMistakes.enumerated()), id: \.offset) { _, mistake in
+                    Divider()
+                    mistakeRow(mistake)
+                }
+
+                if result.wrongAnswers.count > mistakesPreviewCount {
+                    Button {
+                        withAnimation { showAllMistakes.toggle() }
+                    } label: {
+                        Text(showAllMistakes ? "Show fewer" : "Show all \(result.wrongAnswers.count)")
+                            .font(.system(size: 15, weight: .bold, design: .rounded))
+                            .foregroundColor(.dmvOrange)
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, 4)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding()
+        }
+    }
+
+    private func mistakeRow(_ mistake: WrongAnswer) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(mistake.question)
+                .font(.system(size: 16, weight: .semibold, design: .rounded))
+                .foregroundColor(.dmvText)
+                .fixedSize(horizontal: false, vertical: true)
+
+            if let selected = mistake.selectedText {
+                Label(selected, systemImage: "xmark.circle.fill")
+                    .font(DMVTheme.Typography.subheadline)
+                    .foregroundColor(.dmvError)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            if let correct = mistake.correctText {
+                Label(correct, systemImage: "checkmark.circle.fill")
+                    .font(DMVTheme.Typography.subheadline)
+                    .foregroundColor(.dmvSuccess)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            if let explanation = mistake.explanation, !explanation.isEmpty {
+                Text(explanation)
+                    .font(DMVTheme.Typography.caption)
+                    .foregroundColor(.dmvTextSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     // MARK: - Rank Card
@@ -111,8 +254,9 @@ struct QuizResultsView: View {
                     leaderboardRow(rank: index + 1, entry: entry, isCurrentUser: isCurrentUser(entry))
                 }
 
-                // User's position if not in top 5
-                if let rank = viewModel.leaderboardRank, rank > 5 {
+                // User's position if this attempt is not one of the rows above
+                if let rank = viewModel.leaderboardRank,
+                   !viewModel.topLeaderboardEntries.contains(where: { isCurrentUser($0) }) {
                     HStack {
                         Text("...")
                             .font(DMVTheme.Typography.body)
@@ -217,9 +361,27 @@ struct QuizResultsView: View {
     }
 
     private func isCurrentUser(_ entry: LeaderboardEntry) -> Bool {
-        let userName = viewModel.name.lowercased().trimmingCharacters(in: .whitespaces)
-        let entryName = entry.name.lowercased().trimmingCharacters(in: .whitespaces)
-        return userName == entryName
+        viewModel.isOwnEntry(entry, percentage: result.percentage)
+    }
+
+    // MARK: - Saved For Later Card
+
+    /// Shown when the score could not be sent (no connection, or the server
+    /// was down). It is sent automatically later.
+    private var savedForLaterCard: some View {
+        DMVCard {
+            HStack(alignment: .top, spacing: DMVTheme.Spacing.md) {
+                Image(systemName: "icloud.and.arrow.up")
+                    .font(.system(size: 24))
+                    .foregroundColor(.dmvOrange)
+
+                Text(viewModel.submitMessage ?? "Score saved on this device.")
+                    .font(DMVTheme.Typography.subheadline)
+                    .foregroundColor(.dmvText)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .padding()
+        }
     }
 
     // MARK: - Result Card
@@ -259,7 +421,7 @@ struct QuizResultsView: View {
                     .font(DMVTheme.Typography.title2)
                     .foregroundColor(.dmvText)
 
-                Text(result.passed ? "You passed the quiz!" : "You need 83% to pass")
+                Text(result.passed ? "You passed the quiz!" : "You need \(result.passingScore)% to pass")
                     .font(DMVTheme.Typography.subheadline)
                     .foregroundColor(.dmvTextSecondary)
 
@@ -354,7 +516,14 @@ struct QuizResultsView: View {
                         )
                     }
                 }
-                .disabled(viewModel.name.isEmpty)
+                .disabled(viewModel.name.trimmingCharacters(in: .whitespaces).isEmpty)
+
+                // Only set here when the server refused the score.
+                if let message = viewModel.submitMessage {
+                    Text(message)
+                        .font(DMVTheme.Typography.caption)
+                        .foregroundColor(.dmvError)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
@@ -367,7 +536,7 @@ struct QuizResultsView: View {
         VStack(spacing: DMVTheme.Spacing.md) {
             DMVButton("Try Again", style: .secondary, icon: "arrow.counterclockwise") {
                 // Notify to reset the quiz
-                NotificationCenter.default.post(name: .quizShouldReset, object: nil)
+                NotificationCenter.default.post(name: .quizShouldReset, object: quizId)
                 coordinator.pop()
             }
 
@@ -375,6 +544,47 @@ struct QuizResultsView: View {
                 coordinator.popToRoot()
             }
         }
+    }
+}
+
+// MARK: - Review Prompt
+
+/// Decides when to ask for an App Store rating: right after a passed quiz,
+/// starting with the first one, and then at most once every 60 days.
+enum ReviewPrompt {
+    private static let lastAskedKey = "reviewPromptLastAskedAt"
+    private static let openedStoreKey = "reviewPromptOpenedStore"
+    private static let minimumGap: TimeInterval = 60 * 24 * 60 * 60
+    private static let writeReviewURL = "https://apps.apple.com/app/id6754900213?action=write-review"
+
+    static var shouldAsk: Bool {
+        guard let last = UserDefaults.standard.object(forKey: lastAskedKey) as? Date else { return true }
+        return Date().timeIntervalSince(last) >= minimumGap
+    }
+
+    /// Asks in the window that is on screen. Nothing is recorded if there is
+    /// no active window, so the next passed quiz tries again.
+    @MainActor
+    static func ask() {
+        let scene = UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive }
+        guard let scene = scene else { return }
+        UserDefaults.standard.set(Date(), forKey: lastAskedKey)
+        AppStore.requestReview(in: scene)
+    }
+
+    /// The "Rate on the App Store" card stays until the user has used it once.
+    static var shouldShowRateCard: Bool {
+        !UserDefaults.standard.bool(forKey: openedStoreKey)
+    }
+
+    /// Opens the App Store's own "write a review" page for this app.
+    @MainActor
+    static func openWriteReview() {
+        guard let url = URL(string: writeReviewURL) else { return }
+        UserDefaults.standard.set(true, forKey: openedStoreKey)
+        UIApplication.shared.open(url, options: [:], completionHandler: nil)
     }
 }
 

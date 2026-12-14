@@ -8,7 +8,7 @@ struct ContentView: View {
     var body: some View {
         TabView(selection: $coordinator.selectedTab) {
             // Home Tab
-            NavigationStack(path: $coordinator.navigationPath) {
+            NavigationStack(path: coordinator.pathBinding(for: .home)) {
                 HomeView()
                     .navigationDestination(for: AppRoute.self) { route in
                         destinationView(for: route)
@@ -20,7 +20,7 @@ struct ContentView: View {
             .tag(Tab.home)
 
             // Quizzes Tab
-            NavigationStack(path: $coordinator.navigationPath) {
+            NavigationStack(path: coordinator.pathBinding(for: .quizzes)) {
                 QuizzesView()
                     .navigationDestination(for: AppRoute.self) { route in
                         destinationView(for: route)
@@ -32,7 +32,7 @@ struct ContentView: View {
             .tag(Tab.quizzes)
 
             // Flashcards Tab
-            NavigationStack(path: $coordinator.navigationPath) {
+            NavigationStack(path: coordinator.pathBinding(for: .flashcards)) {
                 FlashcardsListView()
                     .navigationDestination(for: AppRoute.self) { route in
                         destinationView(for: route)
@@ -44,7 +44,7 @@ struct ContentView: View {
             .tag(Tab.flashcards)
 
             // Progress Tab
-            NavigationStack(path: $coordinator.navigationPath) {
+            NavigationStack(path: coordinator.pathBinding(for: .progress)) {
                 ProgressScreenView()
                     .navigationDestination(for: AppRoute.self) { route in
                         destinationView(for: route)

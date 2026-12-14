@@ -46,8 +46,25 @@ enum AppRoute: Hashable {
 @MainActor
 final class AppCoordinator: ObservableObject {
     @Published var selectedTab: Tab = .home
-    @Published var navigationPath = NavigationPath()
     @Published var shouldStartRandomQuiz = false
+
+    /// One navigation stack per tab. A screen pushed on one tab stays on that
+    /// tab, so switching tabs mid-quiz shows the other tab's own screen and the
+    /// quiz is still there when the user comes back.
+    @Published private var paths: [Tab: NavigationPath] = [:]
+
+    /// The stack of the tab that is showing.
+    var navigationPath: NavigationPath {
+        get { paths[selectedTab] ?? NavigationPath() }
+        set { paths[selectedTab] = newValue }
+    }
+
+    func pathBinding(for tab: Tab) -> Binding<NavigationPath> {
+        Binding(
+            get: { self.paths[tab] ?? NavigationPath() },
+            set: { self.paths[tab] = $0 }
+        )
+    }
 
     private let quizDataService: QuizDataServiceProtocol
 
@@ -67,7 +84,10 @@ final class AppCoordinator: ObservableObject {
 
     func startRandomQuiz() async {
         do {
-            let quizzes = try await quizDataService.getQuizzes()
+            // Knowledge-test quizzes only: skip the special-interest ones.
+            let quizzes = try await quizDataService.getQuizzes().filter {
+                !QuizDataService.specialInterestCategories.contains($0.category ?? "")
+            }
             guard let randomQuiz = quizzes.randomElement() else { return }
 
             switchTab(to: .quizzes)
@@ -80,10 +100,29 @@ final class AppCoordinator: ObservableObject {
         }
     }
 
+    // MARK: - Continue an unfinished quiz
+
+    /// Set by "Continue" on Home. The quiz screen reads it once and restores
+    /// the saved answers without showing its own "Continue Quiz?" question.
+    private var resumeQuizId: String?
+
+    func continueQuiz(_ progress: QuizProgress) {
+        resumeQuizId = progress.quizId
+        navigate(to: .quizDetail(quizId: progress.quizId, quizTitle: progress.quizTitle))
+    }
+
+    func consumeResumeRequest(for quizId: String) -> Bool {
+        guard resumeQuizId == quizId else { return false }
+        resumeQuizId = nil
+        return true
+    }
+
     // MARK: - Navigation Methods
 
     func navigate(to route: AppRoute) {
-        navigationPath.append(route)
+        var path = navigationPath
+        path.append(route)
+        navigationPath = path
     }
 
     func popToRoot() {
@@ -91,19 +130,18 @@ final class AppCoordinator: ObservableObject {
     }
 
     func pop() {
-        if !navigationPath.isEmpty {
-            navigationPath.removeLast()
+        var path = navigationPath
+        if !path.isEmpty {
+            path.removeLast()
+            navigationPath = path
         }
     }
 
+    /// Moves to a tab from code (a button on another screen) and shows that
+    /// tab's first screen. Taps on the tab bar itself keep each tab's stack.
     func switchTab(to tab: Tab) {
-        // Pop to root before switching tabs
-        if selectedTab == tab {
-            popToRoot()
-        } else {
-            selectedTab = tab
-            navigationPath = NavigationPath()
-        }
+        selectedTab = tab
+        paths[tab] = NavigationPath()
     }
 
     // MARK: - Deep Link Handling

@@ -39,6 +39,22 @@ struct WrongAnswer: Codable, Hashable {
     let selectedAnswer: Int
     let correctAnswer: Int
     let category: String?
+    /// Filled in for the results screen ("Review your mistakes"). Left out of
+    /// the saved history, which only needs the ids and the category.
+    var selectedText: String? = nil
+    var correctText: String? = nil
+    var explanation: String? = nil
+
+    /// The copy that is stored in the quiz history.
+    var forHistory: WrongAnswer {
+        WrongAnswer(
+            questionId: questionId,
+            question: question,
+            selectedAnswer: selectedAnswer,
+            correctAnswer: correctAnswer,
+            category: category
+        )
+    }
 }
 
 // MARK: - Quiz Result (for passing between views)
@@ -48,15 +64,18 @@ struct QuizResult: Hashable {
     let totalQuestions: Int
     let percentage: Double
     let passed: Bool
+    /// The percent this quiz needs to pass (each quiz declares its own).
+    let passingScore: Int
     let wrongAnswers: [WrongAnswer]
     let elapsedSeconds: Int?
     let timeLimitSeconds: Int?
 
-    init(score: Int, totalQuestions: Int, percentage: Double, passingScore: Int = 83, wrongAnswers: [WrongAnswer] = [], elapsedSeconds: Int? = nil, timeLimitSeconds: Int? = nil) {
+    init(score: Int, totalQuestions: Int, percentage: Double, passingScore: Int = Constants.Quiz.passingScore, wrongAnswers: [WrongAnswer] = [], elapsedSeconds: Int? = nil, timeLimitSeconds: Int? = nil) {
         self.score = score
         self.totalQuestions = totalQuestions
         self.percentage = percentage
-        self.passed = percentage >= Double(passingScore)
+        self.passingScore = passingScore
+        self.passed = percentage.rounded() >= Double(passingScore)
         self.wrongAnswers = wrongAnswers
         self.elapsedSeconds = elapsedSeconds
         self.timeLimitSeconds = timeLimitSeconds

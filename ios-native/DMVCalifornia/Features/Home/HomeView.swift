@@ -7,18 +7,15 @@ struct HomeView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                // Header with badge
+                // Hero with badge
                 headerSection
 
-                // Gradient bar
-                LinearGradient(
-                    colors: [.dmvOrange, .dmvTeal],
-                    startPoint: .leading,
-                    endPoint: .trailing
-                )
-                .frame(height: 4)
-
                 VStack(spacing: DMVTheme.Spacing.xl) {
+                    // Unfinished quiz
+                    if let progress = viewModel.unfinishedQuiz {
+                        continueCard(progress)
+                    }
+
                     // Quick Actions
                     quickActionsSection
 
@@ -37,20 +34,62 @@ struct HomeView: View {
                 .padding()
             }
         }
-        .background(Color.dmvBackground)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                Text("DMV California")
-                    .font(DMVTheme.Typography.headline)
-                    .foregroundColor(.white)
-            }
-        }
-        .toolbarBackground(Color.dmvOrange, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .background(Color.dmvCanvas)
+        .sunsetNavigationBar(title: "DMV California")
         .task {
             await viewModel.loadData()
         }
+        .onAppear {
+            Task { await viewModel.refreshProgress() }
+        }
+    }
+
+    // MARK: - Continue Card
+
+    private func continueCard(_ progress: QuizProgress) -> some View {
+        Button {
+            coordinator.continueQuiz(progress)
+        } label: {
+            HStack(spacing: DMVTheme.Spacing.md) {
+                ZStack {
+                    Circle()
+                        .fill(Color.dmvTealSoft)
+                        .frame(width: 48, height: 48)
+                    Image(systemName: "play.fill")
+                        .font(.system(size: 18, weight: .bold))
+                        .foregroundColor(.dmvTealDeep)
+                }
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Continue where you left off")
+                        .font(.system(size: 13, weight: .semibold, design: .rounded))
+                        .foregroundColor(.dmvTealDeep)
+                    Text(progress.quizTitle)
+                        .font(.system(size: 17, weight: .bold, design: .rounded))
+                        .foregroundColor(.dmvNavy)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.leading)
+                    Text("\(progress.answeredCount) of \(progress.totalQuestions) answered")
+                        .font(DMVTheme.Typography.caption)
+                        .foregroundColor(.dmvTextSecondary)
+                }
+
+                Spacer(minLength: DMVTheme.Spacing.sm)
+
+                CircleChevron()
+            }
+            .padding()
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.dmvCard)
+            .cornerRadius(DMVTheme.CornerRadius.xl)
+            .overlay(
+                RoundedRectangle(cornerRadius: DMVTheme.CornerRadius.xl)
+                    .stroke(Color.dmvTealDeep.opacity(0.35), lineWidth: 1.5)
+            )
+            .dmvShadow(DMVTheme.Shadow.sm)
+        }
+        .buttonStyle(.press)
+        .accessibilityLabel("Continue \(progress.quizTitle), \(progress.answeredCount) of \(progress.totalQuestions) answered")
     }
 
     // MARK: - Header Section
@@ -59,31 +98,61 @@ struct HomeView: View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: DMVTheme.Spacing.xs) {
                 Text("DMV California")
-                    .font(DMVTheme.Typography.title)
-                    .foregroundColor(.dmvOrange)
+                    .font(.system(size: 30, weight: .heavy, design: .rounded))
+                    .foregroundColor(Color(hex: "E5330F"))
+                    .minimumScaleFactor(0.8)
+                    .lineLimit(1)
 
                 Text("Your DMV Success Partner")
-                    .font(DMVTheme.Typography.subheadline)
-                    .foregroundColor(.dmvTextSecondary)
+                    .font(.system(size: 16, weight: .semibold, design: .rounded))
+                    .foregroundColor(.dmvNavy)
+
+                // Study streak, once there is one to keep
+                if viewModel.streak.currentStreak > 0 {
+                    HStack(spacing: 5) {
+                        Image(systemName: "flame.fill")
+                            .font(.system(size: 12, weight: .bold))
+                        Text("\(viewModel.streak.currentStreak)-day streak")
+                            .font(.system(size: 13, weight: .bold, design: .rounded))
+                    }
+                    .foregroundColor(.white)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 5)
+                    .background(Capsule().fill(LinearGradient.dmvSunset))
+                    .padding(.top, 4)
+                    .accessibilityElement(children: .combine)
+                }
             }
 
-            Spacer()
+            Spacer(minLength: DMVTheme.Spacing.sm)
 
-            // Success Guaranteed Badge
-            SuccessGuaranteedBadge()
+            // Same seal as the website's homepage
+            SuccessSeal(size: 108)
         }
-        .padding()
-        .background(Color.dmvCard)
+        .padding(.horizontal)
+        .padding(.top, DMVTheme.Spacing.lg)
+        .padding(.bottom, 64)
+        .frame(maxWidth: .infinity)
+        .background(
+            ZStack {
+                // Same photo as the website's homepage, with the same light
+                // wash over it so the text stays readable.
+                HighwayPhoto(alignment: .bottom)
+                LinearGradient(
+                    colors: [Color.white.opacity(0.88), Color.white.opacity(0.62), Color.white.opacity(0.10)],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            }
+        )
+        .clipped()
     }
 
     // MARK: - Quick Actions Section
 
     private var quickActionsSection: some View {
         VStack(alignment: .leading, spacing: DMVTheme.Spacing.md) {
-            Text("Quick Start")
-                .font(DMVTheme.Typography.title3)
-                .fontWeight(.bold)
-                .foregroundColor(.dmvText)
+            BrandSectionTitle(title: "Quick Start")
 
             HStack(spacing: DMVTheme.Spacing.md) {
                 // Practice Tests - Filled style
@@ -128,40 +197,32 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: DMVTheme.Spacing.sm) {
                         Text("Intersection")
-                            .font(DMVTheme.Typography.headline)
+                            .font(.system(size: 19, weight: .bold, design: .rounded))
                             .foregroundColor(.white)
                         Text("NEW")
                             .font(.system(size: 10, weight: .bold))
-                            .foregroundColor(.dmvOrange)
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(Color.white)
-                            .cornerRadius(DMVTheme.CornerRadius.sm)
+                            .foregroundColor(.dmvTealDeep)
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 3)
+                            .background(Capsule().fill(Color.white))
                     }
-                    Text("Right-of-way puzzles — who goes first?")
+                    Text("Right-of-way puzzles: who goes first?")
                         .font(DMVTheme.Typography.caption)
-                        .foregroundColor(.white.opacity(0.9))
+                        .foregroundColor(.white.opacity(0.95))
+                        .multilineTextAlignment(.leading)
                 }
 
-                Spacer()
+                Spacer(minLength: 0)
 
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundColor(.white.opacity(0.8))
+                CircleChevron(fill: .white, tint: .dmvTealDeep, size: 34)
             }
             .padding()
             .frame(maxWidth: .infinity)
-            .background(
-                LinearGradient(
-                    colors: [.dmvOrange, .dmvTeal],
-                    startPoint: .leading,
-                    endPoint: .trailing
-                )
-            )
-            .cornerRadius(DMVTheme.CornerRadius.lg)
-            .dmvShadow(DMVTheme.Shadow.sm)
+            .background(LinearGradient.dmvLagoon)
+            .cornerRadius(DMVTheme.CornerRadius.xl)
+            .shadow(color: Color.dmvTealDeep.opacity(0.28), radius: 10, x: 0, y: 5)
         }
-        .buttonStyle(PlainButtonStyle())
+        .buttonStyle(.press)
     }
 
     // MARK: - Features Section
@@ -169,27 +230,39 @@ struct HomeView: View {
     private var featuresSection: some View {
         VStack(spacing: DMVTheme.Spacing.md) {
             FeatureRow(
+                icon: "checkmark",
                 title: "Official DMV Questions",
                 description: "Practice with questions from the official California DMV handbook"
-            )
+            ) {
+                coordinator.switchTab(to: .quizzes)
+            }
             .cardEntrance(index: 0)
 
             FeatureRow(
+                icon: "bolt.fill",
                 title: "Instant Feedback",
                 description: "Get detailed explanations for every answer"
-            )
+            ) {
+                coordinator.switchTab(to: .quizzes)
+            }
             .cardEntrance(index: 1)
 
             FeatureRow(
+                icon: "chart.bar.fill",
                 title: "Track Your Progress",
                 description: "Compete with others on the leaderboard"
-            )
+            ) {
+                coordinator.switchTab(to: .progress)
+            }
             .cardEntrance(index: 2)
 
             FeatureRow(
+                icon: "checkmark.shield.fill",
                 title: "Pass Guarantee",
                 description: "Practice until you're ready to ace the real test"
-            )
+            ) {
+                coordinator.switchTab(to: .quizzes)
+            }
             .cardEntrance(index: 3)
         }
     }
@@ -310,94 +383,6 @@ struct HomeView: View {
     }
 }
 
-// MARK: - Success Guaranteed Badge
-
-struct SuccessGuaranteedBadge: View {
-    var body: some View {
-        ZStack {
-            // Badge background
-            Circle()
-                .fill(
-                    LinearGradient(
-                        colors: [Color(hex: "F59E0B"), Color(hex: "D97706")],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                )
-                .frame(width: 90, height: 90)
-
-            // Inner circle
-            Circle()
-                .fill(
-                    LinearGradient(
-                        colors: [Color(hex: "FCD34D"), Color(hex: "F59E0B")],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                )
-                .frame(width: 75, height: 75)
-
-            // Badge content
-            VStack(spacing: 2) {
-                // Stars at top
-                HStack(spacing: 2) {
-                    ForEach(0..<3, id: \.self) { _ in
-                        Image(systemName: "star.fill")
-                            .font(.system(size: 8))
-                            .foregroundColor(Color(hex: "92400E"))
-                    }
-                }
-
-                Text("SUCCESS")
-                    .font(.system(size: 11, weight: .bold))
-                    .foregroundColor(Color(hex: "92400E"))
-
-                Text("GUARANTEED")
-                    .font(.system(size: 8, weight: .bold))
-                    .foregroundColor(Color(hex: "92400E"))
-
-                // Stars at bottom
-                HStack(spacing: 2) {
-                    ForEach(0..<4, id: \.self) { _ in
-                        Image(systemName: "star.fill")
-                            .font(.system(size: 6))
-                            .foregroundColor(Color(hex: "92400E"))
-                    }
-                }
-            }
-        }
-        // Ribbon effect
-        .overlay(
-            VStack {
-                Spacer()
-                HStack(spacing: 30) {
-                    RibbonTail()
-                        .fill(Color(hex: "B45309"))
-                        .frame(width: 15, height: 20)
-                    RibbonTail()
-                        .fill(Color(hex: "B45309"))
-                        .frame(width: 15, height: 20)
-                        .scaleEffect(x: -1)
-                }
-                .offset(y: 10)
-            }
-        )
-    }
-}
-
-struct RibbonTail: Shape {
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        path.move(to: CGPoint(x: 0, y: 0))
-        path.addLine(to: CGPoint(x: rect.width, y: 0))
-        path.addLine(to: CGPoint(x: rect.width, y: rect.height))
-        path.addLine(to: CGPoint(x: rect.width / 2, y: rect.height * 0.6))
-        path.addLine(to: CGPoint(x: 0, y: rect.height))
-        path.closeSubpath()
-        return path
-    }
-}
-
 // MARK: - Quick Action Card
 
 enum CardStyle {
@@ -412,78 +397,122 @@ struct HomeQuickActionCard: View {
     let style: CardStyle
     let action: () -> Void
 
+    private var isFilled: Bool { style == .filled }
+
     var body: some View {
         Button(action: action) {
-            VStack(spacing: DMVTheme.Spacing.md) {
-                Image(systemName: icon)
-                    .font(.system(size: 32))
-                    .foregroundColor(style == .filled ? .white : .dmvOrange)
+            VStack(alignment: .leading, spacing: DMVTheme.Spacing.md) {
+                HStack(alignment: .top) {
+                    Image(systemName: icon)
+                        .font(.system(size: 22, weight: .semibold))
+                        .foregroundColor(isFilled ? .white : .dmvTealDeep)
+                        .frame(width: 46, height: 46)
+                        .background(
+                            RoundedRectangle(cornerRadius: 14)
+                                .fill(isFilled ? Color.white.opacity(0.22) : Color.dmvTealSoft)
+                        )
 
-                Text(title)
-                    .font(DMVTheme.Typography.headline)
-                    .foregroundColor(style == .filled ? .white : .dmvOrange)
+                    Spacer(minLength: 0)
 
-                Text(subtitle)
-                    .font(DMVTheme.Typography.caption)
-                    .foregroundColor(style == .filled ? .white.opacity(0.9) : .dmvOrange.opacity(0.8))
+                    CircleChevron(
+                        fill: isFilled ? .white : .dmvTealDeep,
+                        tint: isFilled ? Color(hex: "F4511E") : .white,
+                        size: 30
+                    )
+                }
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title)
+                        .font(.system(size: 18, weight: .bold, design: .rounded))
+                        .foregroundColor(isFilled ? .white : .dmvNavy)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+
+                    Text(subtitle)
+                        .font(DMVTheme.Typography.caption)
+                        .foregroundColor(isFilled ? .white.opacity(0.92) : .dmvTealDeep)
+                }
             }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, DMVTheme.Spacing.xl)
-            .padding(.horizontal, DMVTheme.Spacing.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(DMVTheme.Spacing.lg)
             .background(
                 Group {
-                    if style == .filled {
-                        Color.dmvOrange
+                    if isFilled {
+                        LinearGradient.dmvSunsetCard
                     } else {
                         Color.dmvCard
                     }
                 }
             )
-            .cornerRadius(DMVTheme.CornerRadius.lg)
+            .cornerRadius(DMVTheme.CornerRadius.xl)
             .overlay(
-                RoundedRectangle(cornerRadius: DMVTheme.CornerRadius.lg)
-                    .stroke(Color.dmvOrange, lineWidth: style == .outline ? 2 : 0)
+                RoundedRectangle(cornerRadius: DMVTheme.CornerRadius.xl)
+                    .stroke(Color.dmvTealDeep.opacity(0.55), lineWidth: isFilled ? 0 : 1.5)
             )
-            .dmvShadow(DMVTheme.Shadow.sm)
+            .shadow(
+                color: (isFilled ? Color(hex: "F4511E") : Color.dmvTealDeep).opacity(isFilled ? 0.30 : 0.12),
+                radius: 10, x: 0, y: 5
+            )
         }
-        .buttonStyle(PlainButtonStyle())
+        .buttonStyle(.press)
     }
 }
 
 // MARK: - Feature Row
 
 struct FeatureRow: View {
+    var icon: String = "checkmark"
     let title: String
     let description: String
+    var action: (() -> Void)? = nil
 
     var body: some View {
-        HStack(alignment: .top, spacing: DMVTheme.Spacing.md) {
-            // Teal checkmark circle
+        if let action {
+            Button(action: action) { content(showsChevron: true) }
+                .buttonStyle(.press)
+        } else {
+            content(showsChevron: false)
+        }
+    }
+
+    private func content(showsChevron: Bool) -> some View {
+        HStack(alignment: .center, spacing: DMVTheme.Spacing.md) {
+            // Teal icon circle
             ZStack {
                 Circle()
-                    .fill(Color.dmvTeal)
-                    .frame(width: 44, height: 44)
+                    .fill(LinearGradient.dmvLagoon)
+                    .frame(width: 46, height: 46)
 
-                Image(systemName: "checkmark")
-                    .font(.system(size: 20, weight: .bold))
+                Image(systemName: icon)
+                    .font(.system(size: 19, weight: .bold))
                     .foregroundColor(.white)
             }
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)
-                    .font(DMVTheme.Typography.headline)
-                    .foregroundColor(.dmvText)
+                    .font(.system(size: 17, weight: .bold, design: .rounded))
+                    .foregroundColor(.dmvNavy)
+                    .multilineTextAlignment(.leading)
 
                 Text(description)
                     .font(DMVTheme.Typography.subheadline)
                     .foregroundColor(.dmvTextSecondary)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
-            Spacer()
+            Spacer(minLength: 0)
+
+            if showsChevron {
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundColor(.dmvTealDeep)
+                    .accessibilityHidden(true)
+            }
         }
         .padding()
         .background(Color.dmvCard)
-        .cornerRadius(DMVTheme.CornerRadius.lg)
+        .cornerRadius(DMVTheme.CornerRadius.xl)
         .dmvShadow(DMVTheme.Shadow.sm)
     }
 }

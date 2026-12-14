@@ -80,6 +80,13 @@ final class IntersectionGameViewModel: ObservableObject {
         resetState()
     }
 
+    /// Replays a solved level from scratch, so a clean run can earn the
+    /// stars that the first run missed.
+    func replay() {
+        attempts = 0
+        retry()
+    }
+
     // MARK: - Animation
 
     private func animateThrough(_ agentId: String) {

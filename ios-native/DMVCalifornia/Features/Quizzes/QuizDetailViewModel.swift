@@ -58,6 +58,8 @@ final class QuizDetailViewModel: ObservableObject {
     @Published var isTimeExpired = false
     @Published var isTimerPaused = false
     @Published var isShowingAd = false
+    /// True from Finish (or time running out) until the quiz is reset.
+    @Published private(set) var isFinished = false
     private var timerTask: Task<Void, Never>?
     private var quizStartTime: Date?
     private var totalTimeLimitSeconds: Int?
@@ -120,9 +122,14 @@ final class QuizDetailViewModel: ObservableObject {
             forName: .quizShouldReset,
             object: nil,
             queue: nil
-        ) { [weak self] _ in
+        ) { [weak self] note in
+            // The notification names the quiz to reset, so another quiz left
+            // open on a different tab keeps its answers.
+            let targetQuizId = note.object as? String
             Task { @MainActor in
-                self?.resetQuiz()
+                guard let self = self else { return }
+                if let targetQuizId = targetQuizId, targetQuizId != self.quizId { return }
+                self.resetQuiz()
             }
         }
         adNotificationObservers.append(resetObserver)
@@ -222,27 +229,40 @@ final class QuizDetailViewModel: ObservableObject {
 
     // MARK: - Actions
 
-    func loadQuestions() async {
+    /// Loads the quiz. Pass the saved snapshot to continue an unfinished
+    /// attempt: it is applied before the first question is shown, so the user
+    /// never sees (or answers) a fresh question 1 that is about to be replaced.
+    func loadQuestions(restoring saved: QuizProgress? = nil) async {
         isLoading = true
         error = nil
 
         do {
-            // Load quiz to get metadata
+            var loadedQuestions: [Question]
+            var loadedTimeLimit: Double?
+            var loadedPassingScore: Int?
+            var loadedIsRTL = false
+
             if let quiz = try await quizDataService.getQuizById(quizId) {
-                timeLimit = quiz.timeLimit
-                passingScore = quiz.passingScore
-                isRTL = quiz.isRTL
-                questions = quiz.questions ?? []
+                loadedTimeLimit = quiz.timeLimit
+                loadedPassingScore = quiz.passingScore
+                loadedIsRTL = quiz.isRTL
+                loadedQuestions = quiz.questions ?? []
             } else {
-                questions = try await quizDataService.getQuizQuestions(quizId: quizId)
+                loadedQuestions = try await quizDataService.getQuizQuestions(quizId: quizId)
             }
 
+            let bookmarks = await storageService.getBookmarks()
+
+            // Everything below runs without a suspension point, so the screen
+            // goes from "loading" straight to the final state.
+            timeLimit = loadedTimeLimit
+            passingScore = loadedPassingScore
+            isRTL = loadedIsRTL
+            questions = loadedQuestions
             userAnswers = Array(repeating: nil, count: questions.count)
             answeredCorrectly = Array(repeating: nil, count: questions.count)
-
-            // Load bookmarked questions
-            let bookmarks = await storageService.getBookmarks()
             bookmarkedQuestions = Set(bookmarks.filter { $0.quizId == quizId }.map { $0.questionId })
+            isFinished = false
 
             // Record quiz start time and start timer only if not already running
             if quizStartTime == nil {
@@ -254,13 +274,18 @@ final class QuizDetailViewModel: ObservableObject {
                 }
             }
 
-            // Load leaderboard
-            await loadLeaderboard()
+            if let saved = saved {
+                restoreProgress(saved)
+            }
         } catch {
             self.error = error
         }
 
         isLoading = false
+
+        // The leaderboard is optional and needs the network: never make the
+        // quiz wait for it.
+        Task { await loadLeaderboard() }
     }
 
     // MARK: - Timer Methods
@@ -278,20 +303,36 @@ final class QuizDetailViewModel: ObservableObject {
     private func runTimer() {
         timerTask?.cancel()
         timerTask = Task { [weak self] in
-            while let self = self, self.remainingSeconds > 0, !Task.isCancelled {
+            while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: 1_000_000_000) // 1 second
-                await MainActor.run {
-                    // Only decrement if not paused
-                    if !self.isTimerPaused && self.remainingSeconds > 0 {
-                        self.remainingSeconds -= 1
-                    }
-                    if self.remainingSeconds == 0 {
-                        self.isTimeExpired = true
-                        self.isTimerRunning = false
-                    }
+                // A cancelled sleep returns at once: do not count that as a second.
+                guard !Task.isCancelled, let self = self else { return }
+
+                if !self.isTimerPaused && self.remainingSeconds > 0 {
+                    self.remainingSeconds -= 1
+                }
+                if self.remainingSeconds == 0 {
+                    self.isTimeExpired = true
+                    self.isTimerRunning = false
+                    self.timerTask = nil
+                    return
                 }
             }
         }
+    }
+
+    /// Restarts the countdown when the quiz screen comes back (another tab,
+    /// a pushed screen). The clock stops while the quiz is not on screen.
+    func resumeTimerIfNeeded() {
+        guard hasTimeLimit,
+              !questions.isEmpty,
+              !isFinished,
+              !isTimeExpired,
+              timerTask == nil,
+              remainingSeconds > 0 else { return }
+        isTimerRunning = true
+        isTimerPaused = false
+        runTimer()
     }
 
     func pauseTimer() {
@@ -328,9 +369,11 @@ final class QuizDetailViewModel: ObservableObject {
     // MARK: - Save Progress (for resume)
 
     func saveProgress() async {
-        // Only save if quiz has started and not all questions answered
+        // Only save a quiz that has been started and not yet submitted.
+        // Leaving the results screen must not bring a finished quiz back as
+        // "unfinished".
         guard !questions.isEmpty,
-              !allQuestionsAnswered,
+              !isFinished,
               userAnswers.contains(where: { $0 != nil }) else {
             return
         }
@@ -350,10 +393,19 @@ final class QuizDetailViewModel: ObservableObject {
     }
 
     func restoreProgress(_ progress: QuizProgress) {
+        // A snapshot from before an app update can describe a different
+        // question list. Using it would index past the end of the arrays.
+        guard progress.userAnswers.count == questions.count,
+              progress.answeredCorrectly.count == questions.count,
+              progress.currentQuestionIndex >= 0,
+              progress.currentQuestionIndex < questions.count else {
+            Task { await clearSavedProgress() }
+            return
+        }
+
         currentQuestionIndex = progress.currentQuestionIndex
         userAnswers = progress.userAnswers
         answeredCorrectly = progress.answeredCorrectly
-        bookmarkedQuestions = Set(progress.bookmarkedQuestions)
         quizStartTime = progress.startTime
 
         // Restore timer if applicable
@@ -384,6 +436,7 @@ final class QuizDetailViewModel: ObservableObject {
         userAnswers = Array(repeating: nil, count: questions.count)
         answeredCorrectly = Array(repeating: nil, count: questions.count)
         isTimeExpired = false
+        isFinished = false
         nativeAdRefreshKey = 0
 
         // Reset quiz start time
@@ -432,14 +485,20 @@ final class QuizDetailViewModel: ObservableObject {
             answeredCorrectly[currentQuestionIndex] = selected == question.correctAnswer
         }
 
-        // Track for interstitial ad
+        // Count the answer toward the next interstitial. The ad itself waits
+        // for "Next", so the result and explanation can be read first.
         interstitialAdManager.trackQuestionAnswered()
+
+        // Save after every answer: if the app is closed or killed, the quiz
+        // can be continued from here.
+        Task { await saveProgress() }
     }
 
     func nextQuestion() {
         guard !isLastQuestion else { return }
         currentQuestionIndex += 1
         loadQuestionState()
+        interstitialAdManager.showAdIfDue()
 
         // Refresh native ad
         nativeAdRefreshKey += 1
@@ -484,15 +543,20 @@ final class QuizDetailViewModel: ObservableObject {
     func finishQuiz() -> QuizResult {
         // Stop timer
         stopTimer()
+        isFinished = true
 
         // Clear saved progress since quiz is completed
         Task {
             await clearSavedProgress()
         }
 
-        // Calculate elapsed time
+        // Time spent on the quiz. With a time limit this is the part of the
+        // clock that was used, so a quiz continued the next morning does not
+        // report the hours in between.
         var elapsedSeconds: Int? = nil
-        if let startTime = quizStartTime {
+        if hasTimeLimit, let total = totalTimeLimitSeconds {
+            elapsedSeconds = max(0, total - remainingSeconds)
+        } else if let startTime = quizStartTime {
             elapsedSeconds = Int(Date().timeIntervalSince(startTime))
         }
 
@@ -510,12 +574,19 @@ final class QuizDetailViewModel: ObservableObject {
                     question: question.question,
                     selectedAnswer: selected,
                     correctAnswer: question.correctAnswer,
-                    category: question.category
+                    category: question.category,
+                    selectedText: question.options.indices.contains(selected) ? question.options[selected] : nil,
+                    correctText: question.options.indices.contains(question.correctAnswer) ? question.options[question.correctAnswer] : nil,
+                    explanation: question.explanation
                 ))
             }
         }
 
-        let percentage = Double(correctCount) / Double(questions.count) * 100
+        // Whole percent, rounded, the same way the website scores a quiz
+        // (38 of 46 is 83%, which is the real DMV pass mark).
+        let percentage = questions.isEmpty
+            ? 0
+            : (Double(correctCount) / Double(questions.count) * 100).rounded()
 
         // Save result
         let attempt = QuizAttempt(
@@ -524,7 +595,7 @@ final class QuizDetailViewModel: ObservableObject {
             score: correctCount,
             totalQuestions: questions.count,
             percentage: percentage,
-            wrongAnswers: wrongAnswers
+            wrongAnswers: wrongAnswers.map { $0.forHistory }
         )
 
         Task {
@@ -535,6 +606,7 @@ final class QuizDetailViewModel: ObservableObject {
             score: correctCount,
             totalQuestions: questions.count,
             percentage: percentage,
+            passingScore: passingScore ?? Constants.Quiz.passingScore,
             wrongAnswers: wrongAnswers,
             elapsedSeconds: elapsedSeconds,
             timeLimitSeconds: totalTimeLimitSeconds
