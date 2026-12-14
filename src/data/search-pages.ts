@@ -198,8 +198,8 @@ export const GUIDE_PAGES: SearchPageEntry[] = [
     href: '/intersection',
   },
   {
-    title: 'DMV Practice Exams iOS Mobile App',
-    description: 'Download the DMV Practice Exams iOS app. Master your California DMV written test with practice tests, flashcards, and study guides.',
+    title: 'DMV Practice Tests: CA Exam iOS App',
+    description: 'Download DMV Practice Tests: CA Exam for iPhone. Master your California DMV written test with practice tests, flashcards, and study guides.',
     href: '/mobileapp',
   },
   {

@@ -34,7 +34,7 @@ export default function AppPromotion({ variant = 'sidebar', className = '' }: Ap
             </div>
             <div className="flex-1">
               <h3 className="text-xl md:text-2xl font-bold mb-1">
-                DMV Practice Exams for iPhone
+                DMV Practice Tests for iPhone
               </h3>
               <p className="text-white/90 text-sm md:text-base">
                 {APP_QUESTIONS} questions in {APP_LANGUAGES} languages that work offline, with a daily study streak to keep you practicing

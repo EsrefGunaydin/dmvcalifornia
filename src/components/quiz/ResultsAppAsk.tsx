@@ -54,7 +54,7 @@ export default function ResultsAppAsk({ passed, incorrect, language }: ResultsAp
       </div>
       <div className="flex-shrink-0 flex items-center gap-4">
         <div className="hidden md:block text-center">
-          <Image src={APP_QR_IMAGE} alt="QR code for the DMV Practice Exams app" width={76} height={76} className="rounded-lg bg-white p-1" />
+          <Image src={APP_QR_IMAGE} alt="QR code for the DMV Practice Tests: CA Exam app" width={76} height={76} className="rounded-lg bg-white p-1" />
           <p className="text-xs text-dmv-200 mt-1">{isSpanish ? 'Escanea' : 'Scan to download'}</p>
         </div>
         <a href={url} target="_blank" rel="noopener noreferrer" onClick={trackClick} className="block hover:opacity-80 transition-opacity">

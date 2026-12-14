@@ -21,11 +21,12 @@ export function appStoreUrl(placement: string): string {
 /** Target of public/images/dmv-qrcode.png (the same listing, no tracking). */
 export const APP_QR_IMAGE = '/images/dmv-qrcode.png';
 
-// Counted from the data bundled in the version live on the App Store
-// (2.1, July 2026): 58 tests and 1,504 questions. Recount when the app ships
-// new content; the app's data does not sync with the website's.
-export const APP_QUESTIONS = '1,500+';
-export const APP_TESTS = '58';
+// Counted from the data bundled in version 2.2 (December 2026), listed on the
+// App Store as "DMV Practice Tests: CA Exam": 83 tests and 1,982 questions.
+// Recount when the app ships new content; the app's data does not sync with
+// the website's.
+export const APP_QUESTIONS = '1,900+';
+export const APP_TESTS = '83';
 export const APP_LANGUAGES = '13';
 export const APP_MIN_IOS = '16.0';
 

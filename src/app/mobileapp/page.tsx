@@ -9,8 +9,8 @@ import { SectionHeading } from '@/components/landing/ui';
 import { appStoreUrl, APP_QR_IMAGE, APP_QUESTIONS, APP_TESTS, APP_LANGUAGES, APP_MIN_IOS } from '@/lib/appStore';
 
 export const metadata: Metadata = {
-  title: 'DMV Practice Exams - iOS Mobile App',
-  description: 'Download the DMV Practice Exams iOS app. Study for your California DMV written test with practice tests, flashcards, and study guides, online or offline.',
+  title: 'DMV Practice Tests: CA Exam - iOS App',
+  description: 'Download DMV Practice Tests: CA Exam for iPhone. Study for your California DMV written test with practice tests, flashcards, and study guides, online or offline.',
   keywords: [
     'DMV California mobile app',
     'California DMV app',
@@ -21,8 +21,8 @@ export const metadata: Metadata = {
     'driving test app'
   ],
   openGraph: {
-    title: 'DMV Practice Exams - iOS Mobile App',
-    description: 'Download the DMV Practice Exams iOS app. Study for your California DMV written test with practice tests, flashcards, and study guides.',
+    title: 'DMV Practice Tests: CA Exam - iOS App',
+    description: 'Download DMV Practice Tests: CA Exam for iPhone. Study for your California DMV written test with practice tests, flashcards, and study guides.',
     type: 'website',
     url: 'https://dmvcalifornia.us/mobileapp',
   },
@@ -80,7 +80,7 @@ export default function MobileAppPage() {
                 Now available on iOS
               </span>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]">
-                DMV Practice Exams
+                DMV Practice Tests: CA Exam
               </h1>
               <p className="text-lg md:text-xl text-dmv-100 max-w-xl leading-relaxed">
                 Practice for your California DMV written test on your iPhone, with practice tests, flashcards, and study guides.
@@ -88,7 +88,7 @@ export default function MobileAppPage() {
               <div className="flex items-center gap-5">
                 <AppStoreBadge />
                 <div className="hidden md:block text-center">
-                  <Image src={APP_QR_IMAGE} alt="QR code for the DMV Practice Exams app on the App Store" width={84} height={84} className="rounded-lg bg-white p-1" />
+                  <Image src={APP_QR_IMAGE} alt="QR code for DMV Practice Tests: CA Exam on the App Store" width={84} height={84} className="rounded-lg bg-white p-1" />
                   <p className="text-xs text-dmv-200 mt-1">Scan with your iPhone</p>
                 </div>
               </div>
@@ -103,7 +103,7 @@ export default function MobileAppPage() {
             <div className="flex-shrink-0 w-56 md:w-72">
               <Image
                 src="/images/screenshot1.jpg"
-                alt="DMV Practice Exams app screenshot"
+                alt="DMV Practice Tests: CA Exam app screenshot"
                 width={320}
                 height={640}
                 className="rounded-[2.5rem] shadow-2xl w-full h-auto"

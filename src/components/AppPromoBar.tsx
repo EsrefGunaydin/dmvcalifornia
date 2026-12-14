@@ -16,7 +16,7 @@ interface Pitch {
 }
 
 const ENGLISH: Pitch = {
-  long: 'DMV Practice Exams for iPhone: study offline, anywhere',
+  long: 'DMV Practice Tests for iPhone: study offline, anywhere',
   short: 'Study offline on your iPhone',
   button: 'Get the app',
 };
@@ -150,7 +150,7 @@ export default function AppPromoBar() {
     if (typeof navigator.share === 'function') {
       try {
         await navigator.share({
-          title: 'DMV Practice Exams for iPhone',
+          title: 'DMV Practice Tests for iPhone',
           text: 'Free California DMV practice tests for iPhone',
           url,
         });
@@ -201,7 +201,7 @@ export default function AppPromoBar() {
               className="hidden lg:group-hover:block lg:group-focus-within:block absolute left-1/2 -translate-x-1/2 top-full pt-2 z-50"
             >
               <span className="block w-44 bg-white text-gray-900 rounded-2xl shadow-xl border border-gray-200 p-3 text-center">
-                <Image src={APP_QR_IMAGE} alt="QR code for the DMV Practice Exams app on the App Store" width={152} height={152} className="rounded-lg mx-auto" />
+                <Image src={APP_QR_IMAGE} alt="QR code for DMV Practice Tests: CA Exam on the App Store" width={152} height={152} className="rounded-lg mx-auto" />
                 <span className="block text-xs font-semibold mt-2">Scan with your iPhone camera</span>
               </span>
             </span>
