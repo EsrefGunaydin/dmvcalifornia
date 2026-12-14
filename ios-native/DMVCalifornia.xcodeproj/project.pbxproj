@@ -31,6 +31,7 @@
 		5D86BC147767A92FB941D470 /* InterstitialAdManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40D7BA7AE5E448A6C573FB9B /* InterstitialAdManager.swift */; };
 		602F4E091F31D76A431C646B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2E4FF370BA7D2D34ABC484CD /* Assets.xcassets */; };
 		60CE896CCDBE47B582A450C6 /* DMVCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43C2846DDAF901B127E36A4F /* DMVCard.swift */; };
+		B10600000000000000000001 /* BlogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10600000000000000000002 /* BlogView.swift */; };
 		7E5ED6E24DD7612E88F2BC73 /* BrandKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EF37D446A1CF41CD064A2EA /* BrandKit.swift */; };
 		68B4FA5E622A221420837348 /* FlashcardsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08993C494819541809669A09 /* FlashcardsListView.swift */; };
 		6DF3A6B4EC60A4BB27DE0B32 /* WidgetDataSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC91AD5FAF791E93B8EBF120 /* WidgetDataSync.swift */; };
@@ -114,6 +115,7 @@
 		41D3249EEBA98EC820BA4F8B /* StorageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageService.swift; sourceTree = "<group>"; };
 		433416F98A57658F1DADD5D3 /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
 		43C2846DDAF901B127E36A4F /* DMVCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DMVCard.swift; sourceTree = "<group>"; };
+		B10600000000000000000002 /* BlogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlogView.swift; sourceTree = "<group>"; };
 		3EF37D446A1CF41CD064A2EA /* BrandKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandKit.swift; sourceTree = "<group>"; };
 		45420D6DC49DF76EA43A361F /* quizzes.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = quizzes.json; sourceTree = "<group>"; };
 		4AC46DFFD6349EBBB4A288EB /* Progress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Progress.swift; sourceTree = "<group>"; };
@@ -197,6 +199,7 @@
 		04823B674C4A32EADEB3BF43 /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				B10600000000000000000003 /* Blog */,
 				2B6AF5422647F4D4A38B95AF /* Bookmarks */,
 				18F546E6AC2F8D0B5F8E08CA /* Flashcards */,
 				36CDFA3679862FB9F9BE86B6 /* Home */,
@@ -386,6 +389,14 @@
 				81C2CABADC3A69CD50CEAE49 /* APIClient.swift */,
 			);
 			path = Network;
+			sourceTree = "<group>";
+		};
+		B10600000000000000000003 /* Blog */ = {
+			isa = PBXGroup;
+			children = (
+				B10600000000000000000002 /* BlogView.swift */,
+			);
+			path = Blog;
 			sourceTree = "<group>";
 		};
 		7DC7F08A5E7C2F88C07BB091 /* Settings */ = {
@@ -617,6 +628,7 @@
 				D11FD6EEC2907371E3AA6F71 /* DMVButton.swift in Sources */,
 				DDF10D2FD0C9D513073600CD /* DMVCaliforniaApp.swift in Sources */,
 				60CE896CCDBE47B582A450C6 /* DMVCard.swift in Sources */,
+				B10600000000000000000001 /* BlogView.swift in Sources */,
 				7E5ED6E24DD7612E88F2BC73 /* BrandKit.swift in Sources */,
 				1A87BE048BEEBF190E28A58A /* Flashcard.swift in Sources */,
 				0EA878F068733269B3DDB55A /* FlashcardDeckView.swift in Sources */,

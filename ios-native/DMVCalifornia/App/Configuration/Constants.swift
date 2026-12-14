@@ -47,6 +47,9 @@ enum Constants {
         static var nativeAdUnitID: String {
             useTestAds ? Test.native : Production.native
         }
+
+        /// Shortest time a native ad stays up before it may be replaced.
+        static let nativeAdRefreshInterval: TimeInterval = 30
     }
 
     enum Quiz {

@@ -39,6 +39,7 @@ enum AppRoute: Hashable {
     case about
     case intersectionLanding
     case intersectionLevel(levelId: String)
+    case blog
 }
 
 // MARK: - App Coordinator

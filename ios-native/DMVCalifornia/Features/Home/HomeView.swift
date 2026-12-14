@@ -22,6 +22,9 @@ struct HomeView: View {
                     // Intersection game
                     intersectionSection
 
+                    // Blog (the website's articles, shown inside the app)
+                    blogSection
+
                     // Features
                     featuresSection
 
@@ -42,6 +45,50 @@ struct HomeView: View {
         .onAppear {
             Task { await viewModel.refreshProgress() }
         }
+    }
+
+    // MARK: - Blog Section
+
+    private var blogSection: some View {
+        Button {
+            coordinator.navigate(to: .blog)
+        } label: {
+            HStack(spacing: DMVTheme.Spacing.md) {
+                ZStack {
+                    Circle()
+                        .fill(Color.dmvNavy)
+                        .frame(width: 56, height: 56)
+                    Image(systemName: "newspaper.fill")
+                        .font(.system(size: 22, weight: .bold))
+                        .foregroundColor(.white)
+                }
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("DMV Blog")
+                        .font(.system(size: 19, weight: .bold, design: .rounded))
+                        .foregroundColor(.dmvNavy)
+                    Text("Guides on REAL ID, appointments and license renewals")
+                        .font(DMVTheme.Typography.caption)
+                        .foregroundColor(.dmvTextSecondary)
+                        .multilineTextAlignment(.leading)
+                }
+
+                Spacer(minLength: 0)
+
+                CircleChevron(fill: .dmvNavy, tint: .white, size: 34)
+            }
+            .padding()
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.dmvCard)
+            .cornerRadius(DMVTheme.CornerRadius.xl)
+            .overlay(
+                RoundedRectangle(cornerRadius: DMVTheme.CornerRadius.xl)
+                    .stroke(Color.dmvNavy.opacity(0.18), lineWidth: 1.5)
+            )
+            .dmvShadow(DMVTheme.Shadow.sm)
+        }
+        .buttonStyle(.press)
+        .accessibilityLabel("DMV Blog. Guides on REAL ID, appointments and license renewals")
     }
 
     // MARK: - Continue Card

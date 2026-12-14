@@ -595,7 +595,8 @@ final class QuizDetailViewModel: ObservableObject {
             score: correctCount,
             totalQuestions: questions.count,
             percentage: percentage,
-            wrongAnswers: wrongAnswers.map { $0.forHistory }
+            wrongAnswers: wrongAnswers.map { $0.forHistory },
+            passingScore: passingScore ?? Constants.Quiz.passingScore
         )
 
         Task {

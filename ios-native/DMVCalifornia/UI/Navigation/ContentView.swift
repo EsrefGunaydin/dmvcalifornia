@@ -90,6 +90,8 @@ struct ContentView: View {
             IntersectionLandingView()
         case .intersectionLevel(let levelId):
             IntersectionLevelView(levelId: levelId)
+        case .blog:
+            BlogView()
         }
     }
 }

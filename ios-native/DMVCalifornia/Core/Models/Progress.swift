@@ -11,6 +11,15 @@ struct QuizAttempt: Identifiable, Codable {
     let percentage: Double
     let completedAt: Date
     let wrongAnswers: [WrongAnswer]
+    /// The pass mark of the quiz that was taken. Missing on results saved by
+    /// older versions of the app, which fall back to the standard mark.
+    let passingScore: Int?
+
+    /// Same rule as the results screen, so a test shown there as passed is
+    /// never listed as failed in the history.
+    var passed: Bool {
+        percentage.rounded() >= Double(passingScore ?? Constants.Quiz.passingScore)
+    }
 
     init(
         id: String = UUID().uuidString,
@@ -20,7 +29,8 @@ struct QuizAttempt: Identifiable, Codable {
         totalQuestions: Int,
         percentage: Double,
         completedAt: Date = Date(),
-        wrongAnswers: [WrongAnswer] = []
+        wrongAnswers: [WrongAnswer] = [],
+        passingScore: Int? = nil
     ) {
         self.id = id
         self.quizId = quizId
@@ -30,6 +40,7 @@ struct QuizAttempt: Identifiable, Codable {
         self.percentage = percentage
         self.completedAt = completedAt
         self.wrongAnswers = wrongAnswers
+        self.passingScore = passingScore
     }
 }
 
