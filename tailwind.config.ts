@@ -5,6 +5,8 @@ const config: Config = {
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    // Per-language hero gradients (e.g. src/data/flashcards-i18n.ts) live here.
+    "./src/data/**/*.{js,ts}",
   ],
   // The dmv-* classes below are defined in globals.css and referenced from
   // HTML strings inside src/data/blog_posts.json. Tailwind's content scanner

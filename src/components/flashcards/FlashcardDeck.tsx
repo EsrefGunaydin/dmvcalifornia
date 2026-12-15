@@ -208,16 +208,17 @@ export default function FlashcardDeck({ cards, title, deckId, dir = 'ltr', label
         </div>
       </div>
 
-      {/* Card */}
+      {/* Card: both faces share one grid cell, so the card grows to fit the
+          longer side instead of cutting text off at a fixed height. */}
       <div className="[perspective:1000px] mb-6">
         <div
-          className={`relative w-full h-64 sm:h-80 transition-transform duration-500 [transform-style:preserve-3d] cursor-pointer ${
+          className={`relative grid w-full min-h-64 sm:min-h-80 transition-transform duration-500 [transform-style:preserve-3d] cursor-pointer ${
             isFlipped ? '[transform:rotateY(180deg)]' : ''
           }`}
           onClick={handleFlip}
         >
           {/* Front */}
-          <div className="absolute inset-0 bg-white rounded-xl shadow-xl p-8 [backface-visibility:hidden] flex flex-col justify-between">
+          <div className="[grid-area:1/1] bg-white rounded-xl shadow-xl p-6 sm:p-8 [backface-visibility:hidden] flex flex-col justify-between gap-6">
             <div>
               <span className="inline-block bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium mb-4">
                 {t.question}
@@ -235,7 +236,7 @@ export default function FlashcardDeck({ cards, title, deckId, dir = 'ltr', label
           </div>
 
           {/* Back */}
-          <div className="absolute inset-0 bg-gradient-to-br from-primary to-primary-700 rounded-xl shadow-xl p-8 [backface-visibility:hidden] [transform:rotateY(180deg)] flex flex-col justify-between">
+          <div className="[grid-area:1/1] bg-gradient-to-br from-primary to-primary-700 rounded-xl shadow-xl p-6 sm:p-8 [backface-visibility:hidden] [transform:rotateY(180deg)] flex flex-col justify-between gap-6">
             <div>
               <span className="inline-block bg-white/20 text-white px-3 py-1 rounded-full text-sm font-medium mb-4">
                 {t.answer}
