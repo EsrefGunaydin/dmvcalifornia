@@ -46,7 +46,7 @@ const baseQuestions = base.questions as { id: number; image: string; correctAnsw
 export const ROAD_SIGN_LANGUAGES: Record<RoadSignLang, RoadSignLangConfig> = {
   es: {
     code: 'es', nativeName: 'Español', englishName: 'Spanish', flag: '🇪🇸', dir: 'ltr',
-    metaTitle: 'Examen de Señales de Tránsito del DMV de California 2026 (Gratis)',
+    metaTitle: 'Examen de señales de tránsito del DMV de California 2026',
     metaDescription: 'Examen gratuito de señales de tránsito del DMV de California en español, con imágenes reales. Identifica cada señal y obtén la respuesta y una explicación al instante.',
     h1: 'Examen de Señales de Tránsito del DMV de California',
     intro: 'Mira cada señal de tránsito real de California, elige lo que significa y obtén la respuesta con una breve explicación al instante.',

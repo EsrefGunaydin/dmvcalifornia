@@ -3,6 +3,7 @@
     {
       "id": "tagalog-simulator-test",
       "title": "DMV Tagalog Simulator Test / DMV Tagalog Pagsasanay na Pagsusulit",
+      "metaTitle": "DMV Tagalog simulator test (Pagsasanay na Pagsusulit)",
       "description": "California DMV pagsasanay na pagsusulit sa Tagalog. California DMV Tagalog driving test with real practice questions.",
       "category": "Tagalog Tests / Mga Pagsusulit sa Tagalog",
       "slug": "tagalog-simulator-test",
@@ -275,6 +276,7 @@
     {
       "id": "tagalog-practice-test-1",
       "title": "DMV Tagalog Practice Test 1 / DMV Tagalog Pagsasanay na Pagsusulit 1",
+      "metaTitle": "DMV Tagalog practice test 1 (Pagsasanay na Pagsusulit)",
       "description": "California DMV pagsasanay na pagsusulit sa Tagalog. California DMV Tagalog driving test with real practice questions.",
       "category": "Tagalog Tests / Mga Pagsusulit sa Tagalog",
       "slug": "tagalog-practice-test-1",

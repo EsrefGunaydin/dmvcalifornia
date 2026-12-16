@@ -2,6 +2,7 @@
   "quiz": {
     "id": "turkish-sign-test",
     "title": "DMV Türkçe Trafik İşareti Testi / DMV Turkish Traffic Sign Test",
+    "metaTitle": "DMV Türkçe trafik işareti testi (Turkish signs test)",
     "description": "DMV California Türkçe Trafik İşareti Testi - 24 soruluk trafik işaretleri testi. California DMV Turkish Traffic Sign Test with 24 sign identification questions.",
     "category": "Turkish Tests / Türkçe Testler",
     "slug": "dmv-california-turkce-trafik-isareti-testi",

@@ -7,7 +7,7 @@ import { Zap, Target, RefreshCw, PenLine, Shuffle, Clock } from 'lucide-react';
 import { FLASHCARD_LANG_CODES, FLASHCARD_LANGUAGES, totalCards } from '@/data/flashcards-i18n';
 
 export const metadata: Metadata = {
-  title: 'DMV California Practice Flashcards | Study for Your Driving Test',
+  title: 'California DMV practice flashcards for the written test',
   description: 'Master California DMV test questions with interactive flashcards. Study at your own pace with 72 essential questions covering traffic laws, signs, and safety.',
   keywords: ['DMV flashcards', 'California driving test', 'DMV practice', 'study flashcards', 'DMV questions', 'driving test prep'],
   openGraph: {

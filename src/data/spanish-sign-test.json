@@ -2,6 +2,7 @@
   "quiz": {
     "id": "spanish-sign-test",
     "title": "Examen de Señales de Tráfico en Español / Spanish Traffic Signs Test",
+    "metaTitle": "Examen de señales de tráfico del DMV en español",
     "description": "Prueba de reconocimiento de señales de tráfico en español. 32 preguntas con imágenes de señales reales de tráfico de California.",
     "category": "Spanish Tests / Pruebas en Español",
     "slug": "examen-senales-trafico-espanol",

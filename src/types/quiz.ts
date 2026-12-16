@@ -33,6 +33,8 @@ export type QuizLanguage =
 export type Quiz = {
   id: string;
   title: string;
+  /** Shorter title for search results, when `title` is too long for Google. */
+  metaTitle?: string;
   description: string;
   category: string;
   slug: string;

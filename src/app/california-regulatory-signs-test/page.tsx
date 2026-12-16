@@ -8,7 +8,7 @@ import CookieBanner from '@/components/CookieBanner';
 const SITE = 'https://dmvcalifornia.us';
 
 export const metadata: Metadata = {
-  title: 'California Regulatory Signs Test 2026 — Free Practice with Images',
+  title: 'California regulatory signs test 2026 (free, with images)',
   description:
     'Free California regulatory road signs practice test. Learn what stop, yield, speed limit, no-turn, and other regulatory signs mean — with real images and instant answers.',
   keywords: [
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${SITE}/california-regulatory-signs-test` },
   openGraph: {
-    title: 'California Regulatory Signs Test 2026 — Free Practice with Images',
+    title: 'California regulatory signs test 2026 (free, with images)',
     description: 'Practice California regulatory road signs — stop, yield, speed limit, no-turn, and more. Real images, instant answers.',
     type: 'website',
   },

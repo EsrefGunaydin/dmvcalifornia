@@ -11,7 +11,7 @@ import hardestData from '@/data/hardest-20-questions.json';
 const questions = hardestData.questions as HardestQuestion[];
 
 export const metadata: Metadata = {
-  title: 'The 20 Hardest Questions on the DMV Written Test | Answers Teens Always Miss',
+  title: 'The 20 hardest DMV written test questions, answered',
   description:
     'The 20 hardest California DMV written test questions, ranked. Tap an answer, see if you got it right, and read why teens always miss it. Free interactive permit-test practice.',
   keywords: [

@@ -162,9 +162,9 @@ export const HUBS: Record<string, KeywordHub> = {
   'california-dmv-practice-test': {
     slug: 'california-dmv-practice-test',
     youtubeId: 'AAYjx6l9X5g',
-    metaTitle: 'Free California DMV Practice Test 2026 — Class C Knowledge Test',
+    metaTitle: 'Free California DMV practice test 2026 (Class C)',
     metaDescription:
-      'Free California DMV practice test (Class C knowledge test), updated for 2026. Real exam-style questions with instant answers — full tests, permit test, topic tests, road signs, and a marathon. No signup.',
+      'Free California DMV practice tests for the 2026 Class C knowledge test: full tests, the permit test, topic tests, road signs and a marathon. No signup.',
     keywords: [
       'california dmv practice test',
       'free california dmv practice test',
@@ -263,7 +263,7 @@ export const HUBS: Record<string, KeywordHub> = {
   'california-permit-test': {
     slug: 'california-permit-test',
     youtubeId: 'AAYjx6l9X5g',
-    metaTitle: 'California DMV Permit Test 2026 — Free Practice (Real Knowledge Test Questions)',
+    metaTitle: 'California permit test 2026: free DMV practice test',
     metaDescription:
       'Free California DMV permit practice test for 2026. Real knowledge test questions for your learner\'s permit — 46 questions, instant answers, no signup required.',
     keywords: [
@@ -372,7 +372,7 @@ export const HUBS: Record<string, KeywordHub> = {
   'california-dmv-practice-test-for-seniors': {
     slug: 'california-dmv-practice-test-for-seniors',
     youtubeId: 'AAYjx6l9X5g',
-    metaTitle: 'California DMV Practice Test for Seniors 2026 — Free Knowledge Test',
+    metaTitle: 'California DMV practice test for seniors 2026 (free)',
     metaDescription:
       'Free California DMV practice test for seniors — same real questions as the knowledge test required for senior license renewal. No signup, instant results.',
     keywords: [
@@ -464,7 +464,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'california-dmv-practice-test-chinese': {
     slug: 'california-dmv-practice-test-chinese',
-    metaTitle: 'California DMV Practice Test in Chinese 2026 — 免費中文駕照考試',
+    metaTitle: 'California DMV Practice Test in Chinese 2026: 免費中文駕照考試',
     metaDescription: 'Free California DMV practice test in Chinese. Real exam-style questions in 中文 — no signup, instant answers. Updated for 2026.',
     keywords: ['california dmv practice test chinese', 'dmv test chinese california', 'california dmv chinese', '加州驾照考试', 'dmv 中文 california 2026'],
     breadcrumbLabel: 'Chinese / 中文',
@@ -515,7 +515,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'california-dmv-practice-test-arabic': {
     slug: 'california-dmv-practice-test-arabic',
-    metaTitle: 'California DMV Practice Test in Arabic 2026 — اختبار DMV بالعربية',
+    metaTitle: 'California DMV test in Arabic 2026: اختبار DMV بالعربية',
     metaDescription: 'Free California DMV practice test in Arabic / اختبار DMV مجاني بالعربية. Real exam questions, instant answers, no signup. Updated 2026.',
     keywords: ['california dmv practice test arabic', 'dmv test arabic california', 'california dmv arabic', 'اختبار dmv بالعربية', 'dmv عربي california 2026'],
     breadcrumbLabel: 'Arabic / عربي',
@@ -566,7 +566,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'california-dmv-practice-test-vietnamese': {
     slug: 'california-dmv-practice-test-vietnamese',
-    metaTitle: 'California DMV Practice Test in Vietnamese 2026 — Bài Thi DMV Tiếng Việt',
+    metaTitle: 'California DMV test in Vietnamese 2026: Thi DMV tiếng Việt',
     metaDescription: 'Free California DMV practice test in Vietnamese / Bài thi DMV miễn phí bằng tiếng Việt. Real exam questions, no signup. Updated 2026.',
     keywords: ['california dmv practice test vietnamese', 'dmv test vietnamese california', 'bài thi dmv tiếng việt', 'california dmv tiếng việt 2026'],
     breadcrumbLabel: 'Vietnamese / Tiếng Việt',
@@ -616,7 +616,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'california-dmv-practice-test-korean': {
     slug: 'california-dmv-practice-test-korean',
-    metaTitle: 'California DMV Practice Test in Korean 2026 — 한국어 DMV 시험',
+    metaTitle: 'California DMV Practice Test in Korean 2026: 한국어 DMV 시험',
     metaDescription: 'Free California DMV practice test in Korean / 한국어 DMV 연습 시험. Real exam questions, no signup, instant answers. Updated 2026.',
     keywords: ['california dmv practice test korean', 'dmv test korean california', 'california dmv 한국어', '한국어 dmv 시험 california 2026'],
     breadcrumbLabel: 'Korean / 한국어',
@@ -666,7 +666,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'california-dmv-practice-test-russian': {
     slug: 'california-dmv-practice-test-russian',
-    metaTitle: 'California DMV Practice Test in Russian 2026 — Тест DMV на русском',
+    metaTitle: 'California DMV test in Russian 2026: Тест DMV на русском',
     metaDescription: 'Free California DMV practice test in Russian / Бесплатный тест ДМВ на русском. Real exam questions, no signup, instant answers. Updated 2026.',
     keywords: ['california dmv practice test russian', 'dmv test russian california', 'тест dmv на русском california', 'california dmv русский 2026'],
     breadcrumbLabel: 'Russian / Русский',
@@ -716,7 +716,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'california-dmv-practice-test-armenian': {
     slug: 'california-dmv-practice-test-armenian',
-    metaTitle: 'California DMV Practice Test in Armenian 2026 — Հայերեն DMV Թեստ',
+    metaTitle: 'California DMV test in Armenian 2026: Հայերեն DMV Թեստ',
     metaDescription: 'Free California DMV practice test in Armenian / Անվճար DMV թեստ հայերեն. Real exam questions, no signup, instant answers. Updated 2026.',
     keywords: ['california dmv practice test armenian', 'dmv test armenian california', 'california dmv հայերեն', 'dmv թեստ հայերեն california 2026'],
     breadcrumbLabel: 'Armenian / Հայերեն',
@@ -766,7 +766,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'california-dmv-practice-test-hindi': {
     slug: 'california-dmv-practice-test-hindi',
-    metaTitle: 'California DMV Practice Test in Hindi 2026 — हिंदी DMV टेस्ट',
+    metaTitle: 'California DMV test in Hindi 2026: हिंदी DMV टेस्ट',
     metaDescription: 'Free California DMV practice test in Hindi / हिंदी में मुफ़्त DMV अभ्यास परीक्षा. Real exam questions, no signup. Updated 2026.',
     keywords: ['california dmv practice test hindi', 'dmv test hindi california', 'california dmv हिंदी', 'हिंदी dmv test california 2026'],
     breadcrumbLabel: 'Hindi / हिंदी',
@@ -816,7 +816,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'california-dmv-practice-test-tagalog': {
     slug: 'california-dmv-practice-test-tagalog',
-    metaTitle: 'California DMV Practice Test in Tagalog 2026 — Libreng Pagsasanay sa Filipino',
+    metaTitle: 'California DMV practice test in Tagalog 2026 (Filipino)',
     metaDescription: 'Free California DMV practice test in Tagalog / Filipino. Libreng pagsasanay para sa California DMV exam. Real questions, no signup. Updated 2026.',
     keywords: ['california dmv practice test tagalog', 'dmv test tagalog california', 'california dmv filipino', 'libreng pagsasanay dmv california 2026'],
     breadcrumbLabel: 'Tagalog / Filipino',
@@ -866,7 +866,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'california-dmv-practice-test-punjabi': {
     slug: 'california-dmv-practice-test-punjabi',
-    metaTitle: 'California DMV Practice Test in Punjabi 2026 — ਪੰਜਾਬੀ DMV ਟੈਸਟ',
+    metaTitle: 'California DMV test in Punjabi 2026: ਪੰਜਾਬੀ DMV ਟੈਸਟ',
     metaDescription: 'Free California DMV practice test in Punjabi / ਪੰਜਾਬੀ ਵਿੱਚ ਮੁਫ਼ਤ DMV ਅਭਿਆਸ ਪ੍ਰੀਖਿਆ. Real exam questions, no signup. Updated 2026.',
     keywords: ['california dmv practice test punjabi', 'dmv test punjabi california', 'california dmv ਪੰਜਾਬੀ', 'punjabi dmv test california 2026'],
     breadcrumbLabel: 'Punjabi / ਪੰਜਾਬੀ',
@@ -916,7 +916,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'california-dmv-practice-test-farsi': {
     slug: 'california-dmv-practice-test-farsi',
-    metaTitle: 'California DMV Practice Test in Farsi 2026 — آزمون DMV به فارسی',
+    metaTitle: 'California DMV test in Farsi 2026: آزمون DMV به فارسی',
     metaDescription: 'Free California DMV practice test in Farsi / آزمون تمرینی رایگان DMV کالیفرنیا به فارسی. Real exam questions, no signup. Updated 2026.',
     keywords: ['california dmv practice test farsi', 'dmv test farsi california', 'california dmv فارسی', 'آزمون dmv به فارسی california 2026', 'california dmv persian'],
     breadcrumbLabel: 'Farsi / فارسی',
@@ -966,7 +966,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'california-dmv-practice-test-turkish': {
     slug: 'california-dmv-practice-test-turkish',
-    metaTitle: 'California DMV Practice Test in Turkish 2026 — Türkçe DMV Sınavı',
+    metaTitle: 'California DMV test in Turkish 2026: Türkçe DMV Sınavı',
     metaDescription: 'Free California DMV practice test in Turkish / Türkçe ücretsiz California DMV sınav soruları. Real exam questions, no signup. Updated 2026.',
     keywords: ['california dmv practice test turkish', 'dmv test turkish california', 'california dmv türkçe', 'türkçe dmv sınavı california 2026'],
     breadcrumbLabel: 'Turkish / Türkçe',
@@ -1020,9 +1020,9 @@ export const HUBS: Record<string, KeywordHub> = {
     youtubeHeading: 'Mira: Examen de práctica del DMV en español',
     youtubeSubtitle: '40 preguntas reales con respuestas y explicaciones, sigue el video o úsalo para estudiar en cualquier momento.',
     youtubeTitle: 'Examen de práctica del DMV de California en español — 40 preguntas',
-    metaTitle: 'Examen de Práctica DMV California 2026 — Gratis en Español',
+    metaTitle: 'Examen de Práctica DMV California 2026: Gratis en Español',
     metaDescription:
-      'Practica gratis para el examen de manejo del DMV de California en español. Preguntas reales del examen de conocimientos con respuestas instantáneas. Sin registro.',
+      'Practica gratis para el examen de manejo del DMV de California en español. Preguntas del examen de conocimientos con respuestas al instante. Sin registro.',
     keywords: [
       'dmv practice test español',
       'examen dmv california español',
@@ -1118,7 +1118,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'texas-dmv-practice-test': {
     slug: 'texas-dmv-practice-test',
-    metaTitle: 'Texas DMV Practice Test 2026 — Free TX Written Test Questions',
+    metaTitle: 'Texas DMV practice test 2026: free written test',
     metaDescription: 'Free Texas DMV practice test 2026. 30 questions, 70% to pass — road signs and traffic rules tested in Texas. No signup, instant answers.',
     keywords: ['texas dmv practice test', 'dmv practice test texas', 'texas dmv test 2026', 'tx dmv practice test', 'free texas dmv test', 'texas permit test'],
     breadcrumbLabel: 'Texas',
@@ -1169,7 +1169,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'florida-dmv-practice-test': {
     slug: 'florida-dmv-practice-test',
-    metaTitle: 'Florida DMV Practice Test 2026 — Free FL Written Test Questions',
+    metaTitle: 'Florida DMV practice test 2026: free written test',
     metaDescription: 'Free Florida DMV practice test 2026. 50 questions, 80% to pass — road signs and traffic rules tested in Florida. No signup, instant answers.',
     keywords: ['florida dmv practice test', 'dmv practice test florida', 'florida dmv test 2026', 'fl dmv practice test', 'free florida dmv test', 'florida permit test'],
     breadcrumbLabel: 'Florida',
@@ -1220,8 +1220,8 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'new-york-dmv-practice-test': {
     slug: 'new-york-dmv-practice-test',
-    metaTitle: 'New York DMV Practice Test 2026 — Real NY DMV Chapter Questions',
-    metaDescription: 'Free New York DMV practice test 2026, sourced from the official NY driver\'s manual chapter quizzes — not California questions relabeled. 20 questions, 70% to pass.',
+    metaTitle: 'New York DMV practice test 2026: manual chapter quiz',
+    metaDescription: 'Free NY DMV practice test 2026 from the official New York driver\'s manual chapter quizzes, not relabeled California questions. 20 questions, 70% to pass.',
     keywords: ['new york dmv practice test', 'dmv practice test new york', 'new york dmv test 2026', 'ny dmv practice test', 'free new york dmv test', 'new york permit test', 'ny dmv manual chapters'],
     breadcrumbLabel: 'New York',
     h1: 'New York DMV Practice Test 2026 — Real NY DMV Questions',
@@ -1281,7 +1281,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'georgia-dmv-practice-test': {
     slug: 'georgia-dmv-practice-test',
-    metaTitle: 'Georgia DMV Practice Test 2026 — Free GA Written Test Questions',
+    metaTitle: 'Georgia DMV practice test 2026: free written test',
     metaDescription: 'Free Georgia DMV practice test 2026. 40 questions, 75% to pass — road signs and traffic rules tested in Georgia. No signup, instant answers.',
     keywords: ['georgia dmv practice test', 'dmv practice test georgia', 'georgia dmv test 2026', 'ga dmv practice test', 'free georgia dmv test', 'georgia permit test'],
     breadcrumbLabel: 'Georgia',
@@ -1332,7 +1332,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'north-carolina-dmv-practice-test': {
     slug: 'north-carolina-dmv-practice-test',
-    metaTitle: 'North Carolina DMV Practice Test 2026 — Free NC Written Test Questions',
+    metaTitle: 'North Carolina DMV practice test 2026: free written test',
     metaDescription: 'Free North Carolina DMV practice test 2026. 37 questions, 80% to pass — road signs and traffic rules tested in North Carolina. No signup, instant answers.',
     keywords: ['north carolina dmv practice test', 'dmv practice test north carolina', 'north carolina dmv test 2026', 'nc dmv practice test', 'free north carolina dmv test', 'north carolina permit test'],
     breadcrumbLabel: 'North Carolina',
@@ -1383,7 +1383,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'new-jersey-dmv-practice-test': {
     slug: 'new-jersey-dmv-practice-test',
-    metaTitle: 'New Jersey DMV Practice Test 2026 — Free NJ Written Test Questions',
+    metaTitle: 'New Jersey DMV practice test 2026: free written test',
     metaDescription: 'Free New Jersey DMV practice test 2026. 50 questions, 80% to pass — road signs and traffic rules tested in New Jersey. No signup, instant answers.',
     keywords: ['new jersey dmv practice test', 'dmv practice test new jersey', 'new jersey dmv test 2026', 'nj dmv practice test', 'free new jersey dmv test', 'new jersey permit test'],
     breadcrumbLabel: 'New Jersey',
@@ -1434,7 +1434,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'virginia-dmv-practice-test': {
     slug: 'virginia-dmv-practice-test',
-    metaTitle: 'Virginia DMV Practice Test 2026 — Free VA Written Test Questions',
+    metaTitle: 'Virginia DMV practice test 2026: free written test',
     metaDescription: 'Free Virginia DMV practice test 2026. 35 questions, 80% to pass — road signs and traffic rules tested in Virginia. No signup, instant answers.',
     keywords: ['virginia dmv practice test', 'dmv practice test virginia', 'virginia dmv test 2026', 'va dmv practice test', 'free virginia dmv test', 'virginia permit test'],
     breadcrumbLabel: 'Virginia',
@@ -1485,7 +1485,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'washington-dmv-practice-test': {
     slug: 'washington-dmv-practice-test',
-    metaTitle: 'Washington DMV Practice Test 2026 — Free WA Written Test Questions',
+    metaTitle: 'Washington DMV practice test 2026: free written test',
     metaDescription: 'Free Washington DMV practice test 2026. 40 questions, 80% to pass — road signs and traffic rules tested in Washington. No signup, instant answers.',
     keywords: ['washington dmv practice test', 'dmv practice test washington', 'washington dmv test 2026', 'wa dmv practice test', 'free washington dmv test', 'washington permit test'],
     breadcrumbLabel: 'Washington',
@@ -1536,7 +1536,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'arizona-dmv-practice-test': {
     slug: 'arizona-dmv-practice-test',
-    metaTitle: 'Arizona DMV Practice Test 2026 — Free AZ Written Test Questions',
+    metaTitle: 'Arizona DMV practice test 2026: free written test',
     metaDescription: 'Free Arizona DMV practice test 2026. 30 questions, 80% to pass — road signs and traffic rules tested in Arizona. No signup, instant answers.',
     keywords: ['arizona dmv practice test', 'dmv practice test arizona', 'arizona dmv test 2026', 'az dmv practice test', 'free arizona dmv test', 'arizona permit test'],
     breadcrumbLabel: 'Arizona',
@@ -1587,7 +1587,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'tennessee-dmv-practice-test': {
     slug: 'tennessee-dmv-practice-test',
-    metaTitle: 'Tennessee DMV Practice Test 2026 — Free TN Written Test Questions',
+    metaTitle: 'Tennessee DMV practice test 2026: free written test',
     metaDescription: 'Free Tennessee DMV practice test 2026. 30 questions, 80% to pass — road signs and traffic rules tested in Tennessee. No signup, instant answers.',
     keywords: ['tennessee dmv practice test', 'dmv practice test tennessee', 'tennessee dmv test 2026', 'tn dmv practice test', 'free tennessee dmv test', 'tennessee permit test'],
     breadcrumbLabel: 'Tennessee',
@@ -1638,7 +1638,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'colorado-dmv-practice-test': {
     slug: 'colorado-dmv-practice-test',
-    metaTitle: 'Colorado DMV Practice Test 2026 — Free CO Written Test Questions',
+    metaTitle: 'Colorado DMV practice test 2026: free written test',
     metaDescription: 'Free Colorado DMV practice test 2026. 25 questions, 80% to pass — road signs and traffic rules tested in Colorado. No signup, instant answers.',
     keywords: ['colorado dmv practice test', 'dmv practice test colorado', 'colorado dmv test 2026', 'co dmv practice test', 'free colorado dmv test', 'colorado permit test'],
     breadcrumbLabel: 'Colorado',
@@ -1689,7 +1689,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'michigan-dmv-practice-test': {
     slug: 'michigan-dmv-practice-test',
-    metaTitle: 'Michigan DMV Practice Test 2026 — Free MI Written Test Questions',
+    metaTitle: 'Michigan DMV practice test 2026: free written test',
     metaDescription: 'Free Michigan DMV practice test 2026. 50 questions, 70% to pass — road signs and traffic rules tested in Michigan. No signup, instant answers.',
     keywords: ['michigan dmv practice test', 'dmv practice test michigan', 'michigan dmv test 2026', 'mi dmv practice test', 'free michigan dmv test', 'michigan permit test'],
     breadcrumbLabel: 'Michigan',
@@ -1740,7 +1740,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'ohio-dmv-practice-test': {
     slug: 'ohio-dmv-practice-test',
-    metaTitle: 'Ohio DMV Practice Test 2026 — Free OH Written Test Questions',
+    metaTitle: 'Ohio DMV practice test 2026: free written test',
     metaDescription: 'Free Ohio DMV practice test 2026. 40 questions, 75% to pass — road signs and traffic rules tested in Ohio. No signup, instant answers.',
     keywords: ['ohio dmv practice test', 'dmv practice test ohio', 'ohio dmv test 2026', 'oh dmv practice test', 'free ohio dmv test', 'ohio permit test'],
     breadcrumbLabel: 'Ohio',
@@ -1791,7 +1791,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'illinois-dmv-practice-test': {
     slug: 'illinois-dmv-practice-test',
-    metaTitle: 'Illinois DMV Practice Test 2026 — Free IL Written Test Questions',
+    metaTitle: 'Illinois DMV practice test 2026: free written test',
     metaDescription: 'Free Illinois DMV practice test 2026. 35 questions, 80% to pass — road signs and traffic rules tested in Illinois. No signup, instant answers.',
     keywords: ['illinois dmv practice test', 'dmv practice test illinois', 'illinois dmv test 2026', 'il dmv practice test', 'free illinois dmv test', 'illinois permit test'],
     breadcrumbLabel: 'Illinois',
@@ -1842,7 +1842,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'pennsylvania-dmv-practice-test': {
     slug: 'pennsylvania-dmv-practice-test',
-    metaTitle: 'Pennsylvania DMV Practice Test 2026 — Free PA Written Test Questions',
+    metaTitle: 'Pennsylvania DMV practice test 2026: free written test',
     metaDescription: 'Free Pennsylvania DMV practice test 2026. 18 questions, 79% to pass — road signs and traffic rules tested in Pennsylvania. No signup, instant answers.',
     keywords: ['pennsylvania dmv practice test', 'dmv practice test pennsylvania', 'pennsylvania dmv test 2026', 'pa dmv practice test', 'free pennsylvania dmv test', 'pennsylvania permit test'],
     breadcrumbLabel: 'Pennsylvania',
@@ -1893,7 +1893,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'maryland-dmv-practice-test': {
     slug: 'maryland-dmv-practice-test',
-    metaTitle: 'Maryland DMV Practice Test 2026 — Free MD Written Test Questions',
+    metaTitle: 'Maryland DMV practice test 2026: free written test',
     metaDescription: 'Free Maryland DMV practice test 2026. 25 questions, 70% to pass — road signs and traffic rules tested in Maryland. No signup, instant answers.',
     keywords: ['maryland dmv practice test', 'dmv practice test maryland', 'maryland dmv test 2026', 'md dmv practice test', 'free maryland dmv test', 'maryland permit test'],
     breadcrumbLabel: 'Maryland',
@@ -1944,7 +1944,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'massachusetts-dmv-practice-test': {
     slug: 'massachusetts-dmv-practice-test',
-    metaTitle: 'Massachusetts DMV Practice Test 2026 — Free MA Written Test Questions',
+    metaTitle: 'Massachusetts DMV practice test 2026: free written test',
     metaDescription: 'Free Massachusetts DMV practice test 2026. 25 questions, 72% to pass — road signs and traffic rules tested in Massachusetts. No signup, instant answers.',
     keywords: ['massachusetts dmv practice test', 'dmv practice test massachusetts', 'massachusetts dmv test 2026', 'ma dmv practice test', 'free massachusetts dmv test', 'massachusetts permit test'],
     breadcrumbLabel: 'Massachusetts',
@@ -1995,7 +1995,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'missouri-dmv-practice-test': {
     slug: 'missouri-dmv-practice-test',
-    metaTitle: 'Missouri DMV Practice Test 2026 — Free MO Written Test Questions',
+    metaTitle: 'Missouri DMV practice test 2026: free written test',
     metaDescription: 'Free Missouri DMV practice test 2026. 25 questions, 80% to pass — road signs and traffic rules tested in Missouri. No signup, instant answers.',
     keywords: ['missouri dmv practice test', 'dmv practice test missouri', 'missouri dmv test 2026', 'mo dmv practice test', 'free missouri dmv test', 'missouri permit test'],
     breadcrumbLabel: 'Missouri',
@@ -2046,7 +2046,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'nevada-dmv-practice-test': {
     slug: 'nevada-dmv-practice-test',
-    metaTitle: 'Nevada DMV Practice Test 2026 — Free NV Written Test Questions',
+    metaTitle: 'Nevada DMV practice test 2026: free written test',
     metaDescription: 'Free Nevada DMV practice test 2026. 50 questions, 80% to pass — road signs and traffic rules tested in Nevada. No signup, instant answers.',
     keywords: ['nevada dmv practice test', 'dmv practice test nevada', 'nevada dmv test 2026', 'nv dmv practice test', 'free nevada dmv test', 'nevada permit test'],
     breadcrumbLabel: 'Nevada',
@@ -2097,7 +2097,7 @@ export const HUBS: Record<string, KeywordHub> = {
 
   'indiana-dmv-practice-test': {
     slug: 'indiana-dmv-practice-test',
-    metaTitle: 'Indiana DMV Practice Test 2026 — Free IN Written Test Questions',
+    metaTitle: 'Indiana DMV practice test 2026: free written test',
     metaDescription: 'Free Indiana DMV practice test 2026. 34 questions, 84% to pass — road signs and traffic rules tested in Indiana. No signup, instant answers.',
     keywords: ['indiana dmv practice test', 'dmv practice test indiana', 'indiana dmv test 2026', 'in dmv practice test', 'free indiana dmv test', 'indiana permit test'],
     breadcrumbLabel: 'Indiana',
@@ -2149,9 +2149,9 @@ export const HUBS: Record<string, KeywordHub> = {
   'new-to-california-dmv-guide': {
     slug: 'new-to-california-dmv-guide',
     sidebarTitle: 'New Resident Requirements',
-    metaTitle: 'New to California DMV Guide 2026 — License Transfer & Registration Tests',
+    metaTitle: 'New to California? DMV license transfer guide 2026',
     metaDescription:
-      'Just moved to California? Free practice tests on the 10-day license transfer rule, 20-day vehicle registration deadline, insurance minimums, and smog rules for new residents.',
+      'Just moved to California? Practice tests on the 10-day license transfer rule, 20-day registration deadline, insurance minimums and smog rules.',
     keywords: [
       'new california resident dmv',
       'california dmv new resident guide',
@@ -2231,9 +2231,9 @@ export const HUBS: Record<string, KeywordHub> = {
   'california-teen-driver-test': {
     slug: 'california-teen-driver-test',
     sidebarTitle: 'Teen Driver Requirements',
-    metaTitle: 'California Teen Driver Practice Test 2026 — Provisional License Rules',
+    metaTitle: 'California teen driver test 2026: provisional rules',
     metaDescription:
-      'Free practice tests on California provisional license rules for teens: passenger and nighttime restrictions, permit hour requirements, and the zero-tolerance DUI law.',
+      'Free practice tests on California provisional license rules for teens: passenger and nighttime limits, permit hours and the zero-tolerance DUI law.',
     keywords: [
       'california teen driver test',
       'california provisional license rules',
@@ -2515,7 +2515,7 @@ export const HUBS: Record<string, KeywordHub> = {
   'california-boater-card-test': {
     slug: 'california-boater-card-test',
     sidebarTitle: 'Boater Card Requirements',
-    metaTitle: 'California Boater Card Practice Test 2026 — Free Boating Safety Quiz',
+    metaTitle: 'California boater card practice test 2026 (free)',
     metaDescription:
       'Free practice tests for the California Boater Card: boating law, BUI penalties, required safety equipment, and life jacket rules.',
     keywords: [

@@ -28,7 +28,7 @@ const hreflang: Record<string, string> = {
 for (const code of ROAD_SIGN_LANG_CODES) hreflang[code] = `${SITE}${BASE_PATH}/${code}`;
 
 export const metadata: Metadata = {
-  title: 'California DMV Road Signs Test 2026 — Regulatory, Warning & Guide Signs (Free)',
+  title: 'California DMV road signs test 2026 (free, with images)',
   description:
     'Free California DMV road signs practice test with real sign images. Practice all regulatory signs, warning signs, and guide signs — instant answers and explanations.',
   keywords: [

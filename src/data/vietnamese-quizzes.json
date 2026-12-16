@@ -3,6 +3,7 @@
     {
       "id": "vietnamese-simulator-test",
       "title": "DMV Vietnamese Simulator Test / DMV Bài Thi Mô Phỏng Tiếng Việt",
+      "metaTitle": "DMV Vietnamese simulator test (Bài Thi Mô Phỏng)",
       "description": "California DMV bài thi mô phỏng bằng tiếng Việt. California DMV Vietnamese driving test with real practice questions from official DMV sample tests.",
       "category": "Vietnamese Tests / Bài Thi Tiếng Việt",
       "slug": "vietnamese-simulator-test",
@@ -511,6 +512,7 @@
       "slug": "vietnamese-practice-test-1",
       "language": "vi",
       "title": "DMV Vietnamese Practice Test 1 / Bài thi thực hành DMV tiếng Việt 1",
+      "metaTitle": "DMV Vietnamese practice test 1 (bài thi thực hành)",
       "description": "Quy tắc giao thông, biển báo, đỗ xe — California DMV.",
       "category": "Vietnamese / Tiếng Việt",
       "difficulty": "medium",
@@ -764,6 +766,7 @@
       "slug": "vietnamese-practice-test-2",
       "language": "vi",
       "title": "DMV Vietnamese Practice Test 2 / Bài thi thực hành DMV tiếng Việt 2",
+      "metaTitle": "DMV Vietnamese practice test 2 (bài thi thực hành)",
       "description": "Rượu bia lái xe, khẩn cấp, đường cao tốc — California DMV.",
       "category": "Vietnamese / Tiếng Việt",
       "difficulty": "medium",

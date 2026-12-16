@@ -41,15 +41,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   const url = `${SITE_URL}/practice-test/${quiz.slug}`;
   const lang = quiz.language || 'en';
+  const seoTitle = quiz.metaTitle || quiz.title;
 
   return {
-    title: quiz.title,
+    title: seoTitle,
     description: quiz.description,
     alternates: {
       canonical: url,
     },
     openGraph: {
-      title: quiz.title,
+      title: seoTitle,
       description: quiz.description,
       url,
       type: 'website',
@@ -58,7 +59,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     },
     twitter: {
       card: 'summary_large_image',
-      title: quiz.title,
+      title: seoTitle,
       description: quiz.description,
     },
   };
