@@ -68,9 +68,12 @@ export default function QuizViewTracker({
     })();
   }, [quizId]);
 
-  // Avoid hydration mismatch: render the base count on the server/first paint,
-  // then add the live count once it loads.
-  const total = baseViews + (isMounted && liveViews !== null ? liveViews : 0);
+  // Never show "0+ people": hold the space until the real count loads (so the
+  // page doesn't jump), and show nothing at all if there is no count.
+  const loading = !isMounted || liveViews === null;
+  const total = baseViews + (liveViews ?? 0);
+  if (loading) return <div aria-hidden="true" className={variant === 'prominent' ? 'h-11' : 'mt-8 h-5'} />;
+  if (total <= 0) return null;
 
   if (variant === 'prominent') {
     return (

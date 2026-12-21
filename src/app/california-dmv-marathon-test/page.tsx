@@ -11,7 +11,7 @@ import quizzesData from '@/data/quizzes.json';
 export const metadata: Metadata = {
   title: 'California DMV marathon test 2026: every question',
   description:
-    'The California DMV marathon test — answer every practice question in one run, and any you miss come back until you get them all right. Free, unlimited, no signup.',
+    'California DMV marathon test: answer every practice question in one run, and the ones you miss come back until you get them right. Free, no signup.',
   keywords: [
     'california dmv marathon test',
     'all dmv test questions california',

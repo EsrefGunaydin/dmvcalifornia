@@ -14,7 +14,7 @@ import { getBaseViews } from '@/lib/quiz-base-views';
 export const metadata: Metadata = {
   title: 'California DMV Cheat Sheet 2026 (Free Quick-Reference)',
   description:
-    'The free 2026 California DMV cheat sheet: BAC limits, curb colors, speed limits, signal distances, right-of-way, parking on hills, points & fines — every fact the written test loves to ask.',
+    'Free California DMV cheat sheet for 2026: BAC limits, curb colors, speed limits, signal distances, right-of-way, hill parking, points and fines on one page.',
   keywords: [
     'california dmv cheat sheet',
     'dmv permit test cheat sheet',

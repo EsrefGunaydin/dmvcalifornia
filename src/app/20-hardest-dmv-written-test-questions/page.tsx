@@ -13,7 +13,7 @@ const questions = hardestData.questions as HardestQuestion[];
 export const metadata: Metadata = {
   title: 'The 20 hardest DMV written test questions, answered',
   description:
-    'The 20 hardest California DMV written test questions, ranked. Tap an answer, see if you got it right, and read why teens always miss it. Free interactive permit-test practice.',
+    'The 20 hardest California DMV written test questions, ranked. Tap an answer, see if you got it right, and read why so many teens miss it. Free, no signup.',
   keywords: [
     'hardest DMV test questions',
     'DMV written test questions teens miss',

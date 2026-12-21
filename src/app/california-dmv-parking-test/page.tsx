@@ -8,7 +8,7 @@ import { MapPin } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'California DMV Parking Test 2026 (Free Practice)',
   description:
-    'Free California DMV parking practice test. Curb colors, parking on hills, no-parking zones, and disabled parking — the parking rules the written test loves to ask.',
+    'Free California DMV parking practice test: curb colors, parking on hills, no-parking zones and disabled parking, with instant answers and explanations.',
   keywords: [
     'california dmv parking test',
     'curb colors california',

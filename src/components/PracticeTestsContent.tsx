@@ -30,7 +30,7 @@ interface Quiz {
   passingScore: number;
   timeLimit?: number;
   language?: QuizLanguage;
-  questions: any[];
+  questionCount: number;
   badge?: string;
 }
 
@@ -72,12 +72,14 @@ const LANGUAGE_PILLS: { value: 'all' | QuizLanguage; flag: string; short: string
   { value: 'hi',   flag: '🇮🇳', short: 'HI' },
 ];
 
+const PAGE_SIZE = 12;
 
 export default function PracticeTestsContent({ quizzes }: PracticeTestsContentProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('default');
   const [filterCategory, setFilterCategory] = useState('all');
-  const [filterLanguage, setFilterLanguage] = useState<'all' | QuizLanguage>('all');
+  const [filterLanguage, setFilterLanguage] = useState<'all' | QuizLanguage>('en');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
 
   // Get unique categories, narrowed to the selected language so categories from
@@ -115,13 +117,19 @@ export default function PracticeTestsContent({ quizzes }: PracticeTestsContentPr
     if (sortBy === 'title') {
       filtered = filtered.sort((a, b) => a.title.localeCompare(b.title));
     } else if (sortBy === 'questions') {
-      filtered = filtered.sort((a, b) => b.questions.length - a.questions.length);
+      filtered = filtered.sort((a, b) => b.questionCount - a.questionCount);
     } else if (sortBy === 'category') {
       filtered = filtered.sort((a, b) => a.category.localeCompare(b.category));
     }
 
     return filtered;
   }, [quizzes, searchQuery, sortBy, filterCategory, filterLanguage]);
+
+  // A new filter starts from the top of its own results
+  useEffect(() => setVisibleCount(PAGE_SIZE), [searchQuery, sortBy, filterCategory, filterLanguage]);
+
+  const visibleQuizzes = filteredQuizzes.slice(0, visibleCount);
+  const visibleSlugs = new Set(visibleQuizzes.map((q) => q.slug));
 
   return (
     <>
@@ -233,13 +241,13 @@ export default function PracticeTestsContent({ quizzes }: PracticeTestsContentPr
 
       {/* Results count */}
       <div className="mb-4 text-sm text-gray-600">
-        Showing {filteredQuizzes.length} of {quizzes.length} tests
+        Showing {visibleQuizzes.length} of {filteredQuizzes.length} tests
       </div>
 
       {/* Simulator callout — a fresh random question set every attempt,
           instead of the same fixed test. Shown when a single language is
           selected so it's always adjacent to that language's tests. */}
-      {filterLanguage !== 'all' && (
+      {filterLanguage !== 'all' && filterLanguage !== 'en' && (
         <Link
           href={`/practice-test/simulator/${filterLanguage}`}
           className="mb-4 flex items-center justify-between gap-4 rounded-xl border-2 border-primary/20 bg-primary/5 p-5 hover:bg-primary/10 transition-colors group"
@@ -263,11 +271,9 @@ export default function PracticeTestsContent({ quizzes }: PracticeTestsContentPr
 
       {/* Flashcards callout — shown when a single language is selected so the
           page stays useful even when that language has only a few tests */}
-      {filterLanguage !== 'all' && (
+      {filterLanguage !== 'all' && filterLanguage !== 'en' && (
         <Link
-          href={filterLanguage === 'en'
-            ? '/practice-test/flashcards'
-            : `/practice-test/flashcards/${filterLanguage}`}
+          href={`/practice-test/flashcards/${filterLanguage}`}
           className="mb-6 flex items-center justify-between gap-4 rounded-xl border-2 border-primary/20 bg-primary/5 p-5 hover:bg-primary/10 transition-colors group"
         >
           <div className="flex items-center gap-4">
@@ -289,17 +295,17 @@ export default function PracticeTestsContent({ quizzes }: PracticeTestsContentPr
 
       {/* Quiz Display */}
       {viewMode === 'grid' ? (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {filteredQuizzes.map((quiz, index) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-6">
+          {visibleQuizzes.map((quiz, index) => (
             <Fragment key={quiz.id}>
               <Link
                 href={`/practice-test/${quiz.slug}`}
-                className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow overflow-hidden group"
+                className="bg-white rounded-lg shadow md:shadow-lg hover:shadow-xl transition-shadow overflow-hidden group"
                 dir={quiz.language === 'ar' || quiz.language === 'fa' ? 'rtl' : 'auto'}
               >
-              <div className="p-6">
+              <div className="p-4 md:p-6">
                 {/* Category Badge + Language Flag */}
-                <div className="mb-4 flex items-center gap-2 flex-wrap">
+                <div className="mb-2 md:mb-4 flex items-center gap-2 flex-wrap">
                   {quiz.badge && (
                     <span className="bg-green-600 text-white px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wide">
                       {quiz.badge}
@@ -314,22 +320,22 @@ export default function PracticeTestsContent({ quizzes }: PracticeTestsContentPr
                 </div>
 
                 {/* Title */}
-                <h2 className="text-2xl font-bold text-gray-900 mb-3 group-hover:text-primary transition-colors">
+                <h2 className="text-lg md:text-2xl font-bold text-gray-900 mb-2 md:mb-3 group-hover:text-primary transition-colors">
                   {quiz.title}
                 </h2>
 
                 {/* Description */}
-                <p className="text-gray-600 mb-4 line-clamp-2">
+                <p className="hidden md:[display:-webkit-box] text-gray-600 mb-4 line-clamp-2">
                   {quiz.description}
                 </p>
 
                 {/* Stats */}
-                <div className="flex flex-wrap gap-4 mb-4">
+                <div className="flex flex-wrap gap-x-4 gap-y-1 md:gap-4 md:mb-4">
                   <div className="flex items-center gap-2 text-sm text-gray-600">
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
-                    <span>{quiz.questions.length} Questions</span>
+                    <span>{quiz.questionCount} Questions</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm text-gray-600">
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -348,7 +354,7 @@ export default function PracticeTestsContent({ quizzes }: PracticeTestsContentPr
                 </div>
 
                 {/* CTA Button */}
-                <div className="flex items-center justify-between pt-4 border-t">
+                <div className="hidden md:flex items-center justify-between pt-4 border-t">
                   <span className="text-primary font-semibold group-hover:underline">
                     Start Practice Test
                   </span>
@@ -370,7 +376,7 @@ export default function PracticeTestsContent({ quizzes }: PracticeTestsContentPr
         </div>
       ) : (
         <div className="space-y-4">
-          {filteredQuizzes.map((quiz) => (
+          {visibleQuizzes.map((quiz) => (
             <Link
               key={quiz.id}
               href={`/practice-test/${quiz.slug}`}
@@ -408,7 +414,7 @@ export default function PracticeTestsContent({ quizzes }: PracticeTestsContentPr
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
-                    <span>{quiz.questions.length} Q</span>
+                    <span>{quiz.questionCount} Q</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm text-gray-600">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -437,6 +443,25 @@ export default function PracticeTestsContent({ quizzes }: PracticeTestsContentPr
           ))}
         </div>
       )}
+
+      {visibleCount < filteredQuizzes.length && (
+        <div className="text-center mt-6">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
+            className="inline-flex items-center justify-center min-h-[48px] px-6 rounded-xl bg-white border-2 border-gray-300 hover:border-dmv-700 text-dmv-950 font-bold transition-colors"
+          >
+            Show more tests
+          </button>
+        </div>
+      )}
+
+      {/* Links to the tests not on screen yet, so they can still be found */}
+      <div className="hidden">
+        {quizzes.filter((q) => !visibleSlugs.has(q.slug)).map((q) => (
+          <Link key={q.id} href={`/practice-test/${q.slug}`} prefetch={false}>{q.title}</Link>
+        ))}
+      </div>
 
       {/* No results message */}
       {filteredQuizzes.length === 0 && (

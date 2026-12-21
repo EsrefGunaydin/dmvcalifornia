@@ -7,13 +7,35 @@ import CookieBanner from '../../components/CookieBanner';
 import blogPostsData from '../../data/blog_posts.json';
 
 export const metadata = {
-  title: 'Blog',
-  description: 'Read our latest articles about California DMV, driving tests, traffic laws, and driving tips.',
+  title: 'California DMV blog: licenses, tests and rules',
+  description: 'Plain guides to the California DMV: getting or renewing a license, REAL ID, passing the written and driving tests, registration, tickets and new laws.',
 };
 
+// First <img> in the body, for older posts that have no hero_image
+function firstImage(html: string): string | null {
+  return html.match(/<img[^>]+src="([^">]+)"/)?.[1] ?? null;
+}
+
 export default function BlogPage() {
-  const posts = blogPostsData.posts;
-  const languageCount = new Set(posts.map((p) => (p as { lang?: string }).lang || 'en')).size;
+  // Only what the cards need. Passing whole posts put every article's full
+  // text into this page (3 MB of HTML).
+  const posts = blogPostsData.posts.map((p) => {
+    const post = p as typeof p & { lang?: string; hero_image?: string | null; updatedAt?: string; views?: number };
+    return {
+      id: post.id,
+      title: post.title,
+      slug: post.slug,
+      excerpt: post.excerpt,
+      publishedAt: post.publishedAt,
+      updatedAt: post.updatedAt,
+      author: post.author,
+      tags: post.tags,
+      lang: post.lang,
+      views: post.views,
+      image: post.hero_image || firstImage(post.content),
+    };
+  });
+  const languageCount = new Set(posts.map((p) => p.lang || 'en')).size;
 
   return (
     <div className="min-h-screen bg-gray-50">

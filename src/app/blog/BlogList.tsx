@@ -9,12 +9,12 @@ type BlogPost = {
   id: number;
   title: string;
   slug: string;
-  content: string;
   excerpt: string;
   publishedAt: string;
+  updatedAt?: string;
   author: string;
   tags?: string[];
-  hero_image?: string | null;
+  image?: string | null;
   lang?: string;
   views?: number;
 };
@@ -46,6 +46,25 @@ const LANGUAGE_META: Record<string, { flag: string; label: string }> = {
 };
 
 const TOP_TAGS = 8;
+const PAGE_SIZE = 12;
+
+function formatDate(date: string): string {
+  // Older posts store "2017-09-27 11:19:07" with no zone, so use the day only
+  return new Date(`${date.slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    // Fixed zone so the server and the browser print the same day
+    timeZone: 'UTC',
+  });
+}
+
+/** Date line on a card. Old publish dates only show when sorting by date. */
+function dateLabel(post: BlogPost, sortBy: SortOption): string | null {
+  if (sortBy === 'newest' || sortBy === 'oldest') return formatDate(post.publishedAt);
+  if (post.updatedAt && post.updatedAt.slice(0, 10) > post.publishedAt.slice(0, 10)) return `Updated ${formatDate(post.updatedAt)}`;
+  return post.publishedAt >= '2025' ? formatDate(post.publishedAt) : null;
+}
 
 function chipClass(active: boolean): string {
   return `inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full border text-[15px] font-semibold transition-colors ${
@@ -59,25 +78,13 @@ function getPostLang(post: BlogPost): string {
   return post.lang || 'en';
 }
 
-// Helper to extract first image from HTML content
-function extractFirstImage(htmlContent: string): string | null {
-  const imgMatch = htmlContent.match(/<img[^>]+src="([^">]+)"/);
-  return imgMatch ? imgMatch[1] : null;
-}
-
-// Resolve the card image: prefer the explicit hero_image, fall back to
-// the first <img> inside the post body for legacy posts that don't have
-// a hero_image set.
-function resolveCardImage(post: BlogPost): string | null {
-  return post.hero_image || extractFirstImage(post.content);
-}
-
 export default function BlogList({ posts }: { posts: BlogPost[] }) {
   const [selectedTag, setSelectedTag] = useState<string>('all');
   const [selectedLang, setSelectedLang] = useState<string>('all');
   const [sortBy, setSortBy] = useState<SortOption>('popular');
   const [showAllTags, setShowAllTags] = useState(false);
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [liveViews, setLiveViews] = useState<Record<string, number>>({});
 
   // Live view counts (MongoDB) are more current than the static snapshot
@@ -90,6 +97,9 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
       })
       .catch(() => {});
   }, []);
+
+  // A new filter starts from the top of its own results
+  useEffect(() => setVisibleCount(PAGE_SIZE), [selectedTag, selectedLang, sortBy, searchQuery]);
 
   const getViews = (post: BlogPost): number => liveViews[post.slug] ?? post.views ?? 0;
 
@@ -131,7 +141,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
     if (searchQuery.trim()) {
       const query = searchQuery.toLowerCase();
       filtered = filtered.filter(post => {
-        const searchableText = `${post.title} ${post.excerpt} ${post.content}`.toLowerCase();
+        const searchableText = `${post.title} ${post.excerpt} ${post.tags?.join(' ') ?? ''}`.toLowerCase();
         return searchableText.includes(query);
       });
     }
@@ -241,7 +251,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-600">
               <span>
-                Showing <strong className="text-gray-900">{filteredPosts.length}</strong> of {posts.length} articles, {SORT_LABELS[sortBy].toLowerCase()} first
+                Showing <strong className="text-gray-900">{Math.min(visibleCount, filteredPosts.length)}</strong> of {filteredPosts.length} articles, {SORT_LABELS[sortBy].toLowerCase()} first
               </span>
               {(selectedTag !== 'all' || selectedLang !== 'all' || searchQuery) && (
                 <button
@@ -271,12 +281,14 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredPosts.map((post, index) => {
-              const firstImage = resolveCardImage(post);
+              const firstImage = post.image;
+              const date = dateLabel(post, sortBy);
 
               return (
                 <Fragment key={post.id}>
                   <article
-                    className="bg-white rounded-2xl border border-gray-200 hover:border-gray-400 transition-colors overflow-hidden group flex flex-col"
+                    // Later cards stay in the page (hidden) so their links can still be found
+                    className={`bg-white rounded-2xl border border-gray-200 hover:border-gray-400 transition-colors overflow-hidden group flex-col ${index < visibleCount ? 'flex' : 'hidden'}`}
                   >
                   {/* Post Hero Image */}
                   {firstImage ? (
@@ -284,6 +296,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
                       <img
                         src={firstImage}
                         alt={post.title}
+                        loading={index < 3 ? undefined : 'lazy'}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
@@ -321,13 +334,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
                     )}
 
                     {/* Date */}
-                    <time className="text-sm text-gray-600 block mb-2">
-                      {new Date(post.publishedAt).toLocaleDateString('en-US', {
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric',
-                      })}
-                    </time>
+                    {date && <span className="text-sm text-gray-600 block mb-2">{date}</span>}
 
                     {/* Title */}
                     <h2 className="text-lg font-bold text-gray-900 mb-2 leading-snug group-hover:text-dmv-700 transition-colors line-clamp-3">
@@ -392,6 +399,17 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
               </Fragment>
               );
             })}
+          </div>
+        )}
+        {visibleCount < filteredPosts.length && (
+          <div className="text-center mt-8">
+            <button
+              type="button"
+              onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
+              className="inline-flex items-center justify-center min-h-[48px] px-6 rounded-xl bg-white border-2 border-gray-300 hover:border-dmv-700 text-dmv-950 font-bold transition-colors"
+            >
+              Show more articles
+            </button>
           </div>
         )}
         </div>

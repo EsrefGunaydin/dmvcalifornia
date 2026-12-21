@@ -214,7 +214,10 @@ export default function PracticeTestsPage() {
         {/* Quiz Cards */}
         <section className="container mx-auto px-4 py-12">
           <div className="max-w-6xl mx-auto">
-            <PracticeTestsContent quizzes={quizzes} />
+            <PracticeTestsContent
+              // Counts only: passing the questions put every one of them into this page
+              quizzes={quizzes.map(({ questions, ...q }) => ({ ...q, questionCount: questions.length }))}
+            />
 
             {/* Special Features */}
             <div className="mt-16 mb-8">

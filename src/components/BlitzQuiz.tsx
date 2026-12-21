@@ -38,7 +38,15 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
-export default function BlitzQuiz({ questions: allQuestions }: { questions: MarathonQuestion[] }) {
+// Random question set, so the server and the browser would disagree. Wait for mount.
+export default function BlitzQuiz(props: { questions: MarathonQuestion[] }) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return <div aria-hidden="true" className="min-h-[520px]" />;
+  return <BlitzQuizInner {...props} />;
+}
+
+function BlitzQuizInner({ questions: allQuestions }: { questions: MarathonQuestion[] }) {
   const { recordStudy } = useStreak();
 
   const [questions, setQuestions] = useState<MarathonQuestion[]>(() =>

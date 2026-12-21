@@ -9,7 +9,7 @@ import videosData from '../../data/videos.json';
 
 export const metadata = {
   title: 'Videos',
-  description: 'Watch our California DMV videos: practice test walkthroughs, driving tips, license guides, and more.',
+  description: 'Free California DMV videos: practice tests with answers, behind-the-wheel tips, road signs, kiosk renewals and license guides, in English and Spanish.',
 };
 
 const OUR_VIDEOS = videosData.ourVideos;

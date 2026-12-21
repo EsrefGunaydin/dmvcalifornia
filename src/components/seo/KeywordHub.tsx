@@ -9,6 +9,7 @@ import {
   GraduationCap, FileCheck, Users, ClipboardCheck, BadgeCheck, ShieldAlert,
   Cake, BookOpen, Car, Calendar, Building2, ArrowRight, type LucideIcon,
 } from 'lucide-react';
+import { hubLabels, type HubLabels } from '@/lib/hub-labels';
 import { Crumbs, btnPrimary, btnOnNavy } from '@/components/landing/ui';
 
 const SITE_URL = 'https://dmvcalifornia.us';
@@ -26,15 +27,15 @@ function ClockIcon() {
   );
 }
 
-function FreePill() {
+function FreePill({ t }: { t: HubLabels }) {
   return (
     <span className="inline-flex items-center gap-1 bg-green-100 text-green-700 text-xs font-bold px-2.5 py-1 rounded-full">
-      ★ FREE
+      ★ {t.free}
     </span>
   );
 }
 
-function FullCard({ card }: { card: HubCard }) {
+function FullCard({ card, t }: { card: HubCard; t: HubLabels }) {
   return (
     <Link
       href={card.href}
@@ -45,7 +46,7 @@ function FullCard({ card }: { card: HubCard }) {
           {card.label}
         </h3>
         <div className="flex flex-col items-end gap-1 flex-shrink-0">
-          <FreePill />
+          <FreePill t={t} />
           {card.badge && (
             <span className="bg-dmv-100 text-dmv-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">
               {card.badge}
@@ -57,20 +58,20 @@ function FullCard({ card }: { card: HubCard }) {
       <div className="mt-auto flex items-center justify-between pt-3 border-t border-gray-100">
         {typeof card.questions === 'number' ? (
           <span className="flex items-center gap-1.5 text-sm text-gray-500">
-            <ClockIcon /> {card.questions} questions
+            <ClockIcon /> <bdi>{t.questions(card.questions)}</bdi>
           </span>
         ) : (
-          <span className="text-sm text-gray-400">Free tool</span>
+          <span className="text-sm text-gray-400">{t.freeTool}</span>
         )}
         <span className="text-dmv-600 font-semibold text-sm group-hover:translate-x-0.5 transition-transform">
-          Start →
+          <bdi>{t.open}</bdi> →
         </span>
       </div>
     </Link>
   );
 }
 
-function FeaturedCard({ card }: { card: HubCard }) {
+function FeaturedCard({ card, t }: { card: HubCard; t: HubLabels }) {
   return (
     <Link
       href={card.href}
@@ -81,7 +82,7 @@ function FeaturedCard({ card }: { card: HubCard }) {
           {card.label}
         </h3>
         <div className="flex flex-col items-end gap-1 flex-shrink-0">
-          <FreePill />
+          <FreePill t={t} />
           {card.badge && (
             <span className="bg-dmv-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">
               {card.badge}
@@ -93,13 +94,13 @@ function FeaturedCard({ card }: { card: HubCard }) {
       <div className="mt-auto flex items-center justify-between pt-4 border-t border-dmv-200">
         {typeof card.questions === 'number' ? (
           <span className="flex items-center gap-1.5 text-base font-medium text-gray-600">
-            <ClockIcon /> {card.questions} questions
+            <ClockIcon /> <bdi>{t.questions(card.questions)}</bdi>
           </span>
         ) : (
-          <span className="text-base text-gray-400">Free tool</span>
+          <span className="text-base text-gray-400">{t.freeTool}</span>
         )}
         <span className="text-dmv-700 font-bold text-base group-hover:translate-x-0.5 transition-transform">
-          Start →
+          <bdi>{t.open}</bdi> →
         </span>
       </div>
     </Link>
@@ -167,7 +168,7 @@ function Roadmap({ roadmap }: { roadmap: HubRoadmap }) {
   );
 }
 
-function Section({ section }: { section: HubSection }) {
+function Section({ section, t }: { section: HubSection; t: HubLabels }) {
   return (
     <section className="mb-10">
       <h2 className="text-2xl font-bold text-gray-900 mb-1">{section.title}</h2>
@@ -181,13 +182,13 @@ function Section({ section }: { section: HubSection }) {
       ) : section.variant === 'featured' ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {section.cards.map((c) => (
-            <FeaturedCard key={c.href} card={c} />
+            <FeaturedCard key={c.href} card={c} t={t} />
           ))}
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {section.cards.map((c) => (
-            <FullCard key={c.href} card={c} />
+            <FullCard key={c.href} card={c} t={t} />
           ))}
         </div>
       )}
@@ -197,6 +198,7 @@ function Section({ section }: { section: HubSection }) {
 
 export default function KeywordHub({ config }: { config: Hub }) {
   const url = `${SITE_URL}/${config.slug}`;
+  const t = hubLabels(config.slug);
   const fullTests = config.sections.find((s) => s.variant === 'cards' || s.variant === 'featured')?.cards ?? [];
 
   const breadcrumbSchema = {
@@ -276,7 +278,7 @@ export default function KeywordHub({ config }: { config: Hub }) {
         {/* Navy hero, shared with the other landing pages */}
         <section className="bg-dmv-950 text-white">
           <div className="relative container mx-auto px-4 py-10 md:py-12">
-            <Crumbs items={[{ label: 'Home', href: '/' }, { label: config.breadcrumbLabel }]} />
+            <Crumbs items={[{ label: t.home ?? 'Home', href: '/' }, { label: config.breadcrumbLabel }]} />
 
             {/* Switcher between sibling hubs (languages, states, vehicles) */}
             <nav aria-label="Related practice tests" className="flex flex-wrap gap-2 mt-5 mb-6">
@@ -306,10 +308,10 @@ export default function KeywordHub({ config }: { config: Hub }) {
               <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] mb-4">{config.h1}</h1>
               <p className="text-lg md:text-xl text-dmv-100 leading-relaxed mb-6">{config.heroSubtitle}</p>
               <div className="flex flex-wrap gap-3">
-                <Link href={fullTests[0]?.href ?? '#tests'} className={btnPrimary}>
-                  Start a free practice test <ArrowRight className="w-5 h-5 flex-shrink-0" />
+                <Link href={fullTests[0]?.href ?? '#tests'} lang={t.lang} dir={t.rtl ? 'rtl' : undefined} className={btnPrimary}>
+                  {t.start} <ArrowRight className={`w-5 h-5 flex-shrink-0 ${t.rtl ? 'rotate-180' : ''}`} />
                 </Link>
-                <a href="#tests" className={btnOnNavy}>See all tests</a>
+                <a href="#tests" lang={t.lang} className={btnOnNavy}>{t.seeAll}</a>
               </div>
               <p className="text-sm text-dmv-200 font-medium mt-5">{config.trustLine}</p>
             </div>
@@ -322,7 +324,7 @@ export default function KeywordHub({ config }: { config: Hub }) {
             {/* Sidebar */}
             <aside className="space-y-6">
               <div className="bg-white rounded-2xl border border-gray-200 p-5">
-                <h2 className="text-lg font-bold text-gray-900 mb-4">{config.sidebarTitle || 'California license requirements'}</h2>
+                <h2 className="text-lg font-bold text-gray-900 mb-4">{config.sidebarTitle || t.requirements || 'California license requirements'}</h2>
                 {config.sidebarRequirements.map((block) => (
                   <div key={block.title} className="mb-4 last:mb-0">
                     <h3 className="font-semibold text-gray-900 mb-2">{block.title}</h3>
@@ -339,7 +341,7 @@ export default function KeywordHub({ config }: { config: Hub }) {
               </div>
 
               <div className="bg-white rounded-2xl border border-gray-200 p-5">
-                <h2 className="text-lg font-bold text-gray-900 mb-3">Helpful resources</h2>
+                <h2 className="text-lg font-bold text-gray-900 mb-3">{t.resources ?? 'Helpful resources'}</h2>
                 <ul className="space-y-2">
                   {config.helpfulResources.map((r) =>
                     r.external ? (
@@ -363,7 +365,7 @@ export default function KeywordHub({ config }: { config: Hub }) {
             {/* Main content */}
             <div id="tests" className="scroll-mt-36">
               {config.sections.map((s) => (
-                <Section key={s.title} section={s} />
+                <Section key={s.title} section={s} t={t} />
               ))}
 
               {config.roadmap && <Roadmap roadmap={config.roadmap} />}
@@ -391,7 +393,7 @@ export default function KeywordHub({ config }: { config: Hub }) {
 
               {/* FAQ */}
               <section className="mb-10">
-                <h2 className="text-2xl font-extrabold text-gray-900 mb-5">Frequently asked questions</h2>
+                <h2 className="text-2xl font-extrabold text-gray-900 mb-5">{t.faq ?? 'Frequently asked questions'}</h2>
                 <div className="space-y-3">
                   {config.faq.map((f) => (
                     <details key={f.q} className="group bg-white rounded-2xl border border-gray-200 p-4 md:p-5">
@@ -407,7 +409,7 @@ export default function KeywordHub({ config }: { config: Hub }) {
 
               {/* Related */}
               <section className="bg-white rounded-2xl border border-gray-200 p-6">
-                <h2 className="text-lg font-bold text-gray-900 mb-3">Keep exploring</h2>
+                <h2 className="text-lg font-bold text-gray-900 mb-3">{t.keepExploring ?? 'Keep exploring'}</h2>
                 <div className="flex flex-wrap gap-2">
                   {config.related.map((r) => (
                     <Link

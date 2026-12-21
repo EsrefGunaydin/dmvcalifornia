@@ -66,7 +66,9 @@ export default function Leaderboard({ entries, quizTitle, quizId, limit = 10 }: 
     return date.toLocaleDateString('en-US', {
       month: 'short',
       day: 'numeric',
-      year: 'numeric'
+      year: 'numeric',
+      // Fixed zone so the server and the browser print the same day
+      timeZone: 'America/Los_Angeles',
     });
   };
 

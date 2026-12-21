@@ -10,7 +10,7 @@ import { getBaseViews } from '@/lib/quiz-base-views';
 export const metadata: Metadata = {
   title: 'California Vehicle Registration Guide 2026: New, Renew, Replace',
   description:
-    'Registering a new purchase, renewing online or by mail, replacing a lost registration card, fees, smog rules, and late penalties, all in one California DMV registration guide.',
+    'California vehicle registration, start to finish: register a new purchase, renew online or by mail, replace a lost card, plus fees, smog and late penalties.',
   keywords: [
     'california vehicle registration',
     'dmv registration renewal',

@@ -10,7 +10,7 @@ import { getBaseViews } from '@/lib/quiz-base-views';
 export const metadata: Metadata = {
   title: 'California DMV Fees 2026: License, ID, REAL ID & Registration',
   description:
-    'Current California DMV fees for 2026 — driver license, renewal, REAL ID, ID card, motorcycle, commercial license, and vehicle registration, with a link to the official fee schedule.',
+    'California DMV fees for 2026: what you pay for a driver license, renewal, REAL ID, ID card, motorcycle or commercial license, and vehicle registration.',
   keywords: [
     'california dmv fees',
     'how much is a california drivers license',
@@ -113,13 +113,13 @@ export default function FeesPage() {
             <div className="max-w-3xl mx-auto space-y-8">
               {GROUPS.map((g) => (
                 <div key={g.title} className="bg-white rounded-2xl border-2 border-gray-200 shadow-sm overflow-hidden">
-                  <h2 className="text-xl font-bold text-gray-900 px-6 pt-6 pb-2">{g.title}</h2>
+                  <h2 className="text-xl font-bold text-gray-900 px-4 sm:px-6 pt-6 pb-2">{g.title}</h2>
                   <table className="w-full">
                     <tbody>
                       {g.rows.map((r) => (
                         <tr key={r.item} className="border-t border-gray-100">
-                          <td className="px-6 py-3 text-gray-700">{r.item}</td>
-                          <td className="px-6 py-3 font-semibold text-gray-900 text-right whitespace-nowrap">{r.fee}</td>
+                          <td className="pl-4 sm:pl-6 pr-3 py-3 text-gray-700">{r.item}</td>
+                          <td className="pl-3 pr-4 sm:pr-6 py-3 font-semibold text-gray-900 text-right">{r.fee}</td>
                         </tr>
                       ))}
                     </tbody>

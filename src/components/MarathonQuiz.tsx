@@ -38,7 +38,16 @@ interface MarathonQuizProps {
   marathonId?: string;
 }
 
-export default function MarathonQuiz({ questions, marathonId }: MarathonQuizProps) {
+// The question order is random and progress comes from localStorage, so the
+// server can't render the same thing as the browser. Wait for mount.
+export default function MarathonQuiz(props: MarathonQuizProps) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return <div aria-hidden="true" className="min-h-[520px]" />;
+  return <MarathonQuizInner {...props} />;
+}
+
+function MarathonQuizInner({ questions, marathonId }: MarathonQuizProps) {
   const total = questions.length;
   const queueKey   = marathonId ? `marathon-queue-${marathonId}`   : null;
   const stateKey   = marathonId ? `marathon-state-${marathonId}`   : null;

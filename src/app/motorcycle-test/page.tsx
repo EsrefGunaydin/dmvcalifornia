@@ -9,7 +9,7 @@ import motorcycleQuizzesData from '@/data/motorcycle-quizzes.json';
 export const metadata: Metadata = {
   title: 'California Motorcycle (Class M) Practice Test',
   description:
-    'Free California Motorcycle Class M license practice test. Real DMV questions covering helmets, lane position, braking, cornering, and group riding to prepare for the official motorcycle written test.',
+    'Free California motorcycle (Class M) practice test. Real DMV questions on helmets, lane position, braking, cornering and group riding, with answers.',
   keywords: [
     'California motorcycle test',
     'Class M license California',

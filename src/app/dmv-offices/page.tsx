@@ -16,7 +16,7 @@ const ONLINE_SERVICES_URL = 'https://www.dmv.ca.gov/portal/';
 export const metadata = {
   title: 'California DMV Phone Number, Hours & Office Locations',
   description:
-    'California DMV phone number: 1-800-777-0133. Find DMV hours (Mon–Fri, 8 AM–5 PM), how to make an appointment, online services, and all 200+ DMV office locations.',
+    'California DMV phone number: 1-800-777-0133. DMV hours (Mon to Fri, 8 AM to 5 PM), how to make an appointment, online services and office locations.',
   alternates: { canonical: `${SITE_URL}/dmv-offices` },
   openGraph: {
     title: 'California DMV Phone Number, Hours & Office Locations',
@@ -254,33 +254,33 @@ export default function DMVOfficesPage() {
       {/* Offices List */}
       <section className="container mx-auto px-4 py-12">
         {letters.map(letter => (
-          <div key={letter} id={`letter-${letter}`} className="mb-12">
-            <h2 className="text-3xl font-extrabold text-gray-900 mb-6 border-b-2 border-primary pb-2 scroll-mt-36">
+          <div key={letter} id={`letter-${letter}`} className="mb-6 md:mb-12 scroll-mt-36">
+            <h2 className="text-xl md:text-3xl font-extrabold text-gray-900 mb-3 md:mb-6 border-b-2 border-primary pb-2 scroll-mt-36">
               {letter}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4">
               {groupedOffices[letter].map(office => (
                 <Link
                   key={office.id}
                   href={`/${office.slug}`}
-                  className="block p-4 bg-white rounded-2xl border border-gray-200 hover:border-gray-400 transition-colors group"
+                  className="flex md:block items-center min-h-[48px] px-3 py-2 md:p-4 bg-white rounded-xl md:rounded-2xl border border-gray-200 hover:border-gray-400 transition-colors group"
                 >
-                  <h3 className="text-lg font-bold text-gray-900 group-hover:text-dmv-700 transition-colors mb-2">
-                    {office.name} DMV
+                  <h3 className="text-sm md:text-lg leading-snug font-bold text-gray-900 group-hover:text-dmv-700 transition-colors md:mb-2">
+                    {office.name}<span className="hidden md:inline"> DMV</span>
                   </h3>
-                  <div className="flex items-center text-sm text-gray-600 mb-1">
+                  <div className="hidden md:flex items-center text-sm text-gray-600 mb-1">
                     <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                     </svg>
                     {office.phone}
                   </div>
-                  <div className="flex items-center text-sm text-gray-600">
+                  <div className="hidden md:flex items-center text-sm text-gray-600">
                     <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                     {office.hours}
                   </div>
-                  <div className="mt-3 text-dmv-700 font-bold text-sm flex items-center">
+                  <div className="hidden md:flex mt-3 text-dmv-700 font-bold text-sm items-center">
                     Office details
                     <svg className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

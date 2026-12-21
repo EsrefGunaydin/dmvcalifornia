@@ -9,7 +9,7 @@ import { getBaseViews } from '@/lib/quiz-base-views';
 export const metadata: Metadata = {
   title: 'How to study for the California DMV test in 2026',
   description:
-    'A step-by-step study plan for the California DMV written test: handbook, cheat sheet, road signs, topic tests, full simulators, and a marathon — everything free, in one place.',
+    'A step-by-step study plan for the California DMV written test: handbook, cheat sheet, road signs, topic tests, full tests and a marathon. All free.',
   keywords: [
     'how to study for california dmv test',
     'california dmv study guide',
