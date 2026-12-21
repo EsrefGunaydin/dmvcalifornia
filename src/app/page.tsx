@@ -201,62 +201,6 @@ export default function Home() {
 
       <main id="main-content" className="container mx-auto px-4 py-8">
 
-        {/* Testimonials */}
-        <div className="mb-12 grid grid-cols-1 xl:grid-cols-4 gap-5 xl:gap-8 items-center">
-          <div className="text-center xl:text-left">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">What our students say</h2>
-            <p className="text-gray-600">Trusted by thousands of drivers across California</p>
-          </div>
-          <div className="xl:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-5">
-            {[
-              {
-                rating: 5,
-                text: "passed first try!! honestly the questions on the real test felt so familiar after doing these. the 20 hardest questions section is a must do before your exam",
-                name: "Maria G.",
-                context: "Los Angeles, CA",
-                avatar: "MG",
-                color: "bg-orange-100 text-orange-700",
-              },
-              {
-                rating: 4,
-                text: "Really helpful for me. English is not my first language so I used the Chinese tests to study. I got 41 correct on the real exam. My only complaint is I wish there were more questions in Chinese but overall very good",
-                name: "Wei L.",
-                context: "San Francisco, CA · International Student",
-                avatar: "WL",
-                color: "bg-blue-100 text-blue-700",
-              },
-              {
-                rating: 5,
-                text: "ok so i failed TWICE and was so frustrated lol. my coworker told me about this site, i did like 3 full tests and read all the explanations. passed on my 3rd attempt. shouldve found this sooner honestly",
-                name: "James T.",
-                context: "Sacramento, CA",
-                avatar: "JT",
-                color: "bg-green-100 text-green-700",
-              },
-            ].map((r) => (
-              <div
-                key={r.name}
-                className="bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition-shadow p-6 flex flex-col gap-4"
-              >
-                <div className="flex items-center gap-3">
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 ${r.color}`}>
-                    {r.avatar}
-                  </div>
-                  <div>
-                    <div className="font-bold text-gray-900 text-sm">{r.name}</div>
-                    <div className="text-xs text-gray-500">{r.context}</div>
-                  </div>
-                  <div className="ml-auto text-sm tracking-tight flex-shrink-0 select-none">
-                    <span className="text-green-500">{'★'.repeat(r.rating)}</span>
-                    <span className="text-gray-200">{'★'.repeat(5 - r.rating)}</span>
-                  </div>
-                </div>
-                <p className="text-gray-700 text-sm leading-relaxed">{r.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
         {/* App + Game — side by side */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
           <AppPromotion variant="banner" className="h-full" />
