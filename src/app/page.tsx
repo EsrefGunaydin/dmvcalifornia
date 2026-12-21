@@ -24,13 +24,29 @@ import commercialQuizzesData from '../data/commercial-quizzes.json';
 import hiQuizzesData from '../data/hi-quizzes.json';
 import koQuizzesData from '../data/ko-quizzes.json';
 import roadSignsTestData from '../data/road-signs-test.json';
-import AdSense from '@/components/AdSense';
-import ADSENSE_CONFIG from '@/config/adsense';
+import { PRACTICE_TEST_HUBS, SITE_URL } from '@/lib/language-alternates';
 import {
   TriangleAlert, ClipboardList, BookOpen, Timer, Flame, DollarSign, Car, Calculator,
   MapPin, GraduationCap, UserCheck, Accessibility, Shield, Gauge, Truck, Anchor, Bike,
-  Navigation, ChevronRight, Globe, Layers, ArrowRight, Sparkles, FileQuestion, Target, Languages,
+  Navigation, ChevronRight, Layers, ArrowRight, Sparkles, FileQuestion, Target, Languages,
 } from 'lucide-react';
+
+// Each language's practice-test page (URLs come from the hreflang cluster)
+const LANGUAGES = [
+  { lang: 'en', label: 'English' },
+  { lang: 'es', label: 'Español' },
+  { lang: 'zh', label: '中文' },
+  { lang: 'vi', label: 'Tiếng Việt' },
+  { lang: 'ko', label: '한국어' },
+  { lang: 'tl', label: 'Tagalog' },
+  { lang: 'ru', label: 'Русский' },
+  { lang: 'hy', label: 'Հայերեն' },
+  { lang: 'fa', label: 'فارسی' },
+  { lang: 'ar', label: 'العربية' },
+  { lang: 'pa', label: 'ਪੰਜਾਬੀ' },
+  { lang: 'hi', label: 'हिन्दी' },
+  { lang: 'tr', label: 'Türkçe' },
+];
 
 export default function Home() {
   // Aggregate every quiz source so the homepage stats stay in sync with the grid
@@ -67,9 +83,32 @@ export default function Home() {
   const yearsServing = new Date().getFullYear() - 2017;
   const totalBlogPosts = blogPostsData.posts.length;
 
-  // Select 6 featured items (2 simulation tests + interactive flashcards + Spanish + Turkish + Chinese)
-  const simulationTests = quizzesData.quizzes.filter(q => q.category === 'Full Simulation Tests').slice(0, 2);
-  const featuredTests = [...simulationTests];
+  const questionCount = (slug: string) =>
+    quizzesData.quizzes.find((q) => q.slug === slug)?.questions.length ?? 0;
+
+  const homeTests = [
+    {
+      href: '/practice-test/california-dmv-practice-test-2026',
+      Icon: FileQuestion,
+      title: 'DMV Practice Test 2026',
+      desc: 'Signs, right-of-way, parking and speed limits. The order changes every time.',
+      meta: `${questionCount('california-dmv-practice-test-2026')} questions`,
+    },
+    {
+      href: '/practice-test/dmv-simulation-test-1',
+      Icon: Target,
+      title: 'DMV Simulation Test #1',
+      desc: 'A full-length run. You need 83% to pass, so 38 right answers.',
+      meta: `${questionCount('dmv-simulation-test-1')} questions`,
+    },
+    {
+      href: '/practice-test/flashcards',
+      Icon: Layers,
+      title: 'Flashcards',
+      desc: 'Flip through the rules at your own pace.',
+      meta: '72 cards in 5 sets',
+    },
+  ];
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-white to-gray-50">
@@ -139,8 +178,8 @@ export default function Home() {
             {/* Success seal - right side on desktop */}
             <div className="flex-shrink-0 hidden md:block">
               <Image
-                src="/images/hero-success-seal.webp"
-                alt="100% success seal"
+                src="/images/hero-success-seal-study-hard.webp"
+                alt="100% success seal: study hard"
                 width={240}
                 height={240}
                 className="w-40 lg:w-56 xl:w-60 h-auto drop-shadow-[0_12px_24px_rgba(15,37,87,0.35)]"
@@ -151,9 +190,70 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Practice tests + languages: first thing after the hero */}
+      <section aria-labelledby="home-tests" className="container mx-auto px-4 pt-8 md:pt-12 pb-8 md:pb-10">
+        <div className="text-center mb-5 md:mb-8">
+          <h2 id="home-tests" className="text-2xl md:text-4xl font-bold text-gray-900 mb-2">
+            California DMV practice tests
+          </h2>
+          <p className="text-gray-600 md:text-lg max-w-2xl mx-auto">
+            Pick a test and see the right answer, with an explanation, after every question.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-5">
+          {homeTests.map(({ href, Icon: TestIcon, title, desc, meta }) => (
+            <Link
+              key={href}
+              href={href}
+              className="group bg-white rounded-xl shadow hover:shadow-lg transition-shadow border border-gray-200 hover:border-primary p-4 md:p-6 flex items-start gap-3 md:gap-4"
+            >
+              <span className="flex-shrink-0 w-11 h-11 rounded-xl bg-primary/10 group-hover:bg-primary/20 transition-colors flex items-center justify-center">
+                <TestIcon className="w-5 h-5 text-primary" />
+              </span>
+              <div className="flex-1 min-w-0">
+                <h3 className="md:text-lg font-bold text-gray-900 group-hover:text-primary transition-colors">{title}</h3>
+                <p className="text-sm text-gray-600 mt-0.5">{desc}</p>
+                <p className="text-sm font-semibold text-gray-700 mt-1.5">{meta}</p>
+              </div>
+              <ChevronRight className="w-5 h-5 text-primary flex-shrink-0 self-center" aria-hidden="true" />
+            </Link>
+          ))}
+        </div>
+
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 mt-5 md:mt-7">
+          <Link
+            href="/california-dmv-practice-test"
+            className="inline-block bg-dmv-600 text-white font-bold px-6 py-3 rounded-lg shadow hover:bg-dmv-700 transition-colors"
+          >
+            California DMV practice test hub →
+          </Link>
+          <Link href="/practice-test" className="text-primary-700 font-semibold hover:underline py-2">
+            View all practice tests →
+          </Link>
+        </div>
+
+        <div className="mt-7 md:mt-10 text-center">
+          <h3 className="font-bold text-gray-900 mb-3">Practice in your language</h3>
+          <ul className="flex flex-wrap justify-center gap-2">
+            {LANGUAGES.map(({ lang, label }) => (
+              <li key={lang}>
+                <Link
+                  href={PRACTICE_TEST_HUBS[lang].replace(SITE_URL, '')}
+                  lang={lang}
+                  className="inline-flex items-center min-h-[44px] px-4 lg:px-3.5 rounded-full bg-white border border-gray-300 text-gray-900 font-semibold text-sm hover:border-dmv-600 hover:text-dmv-700 transition-colors"
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Trust + Stats: full-width navy band */}
       <section className="bg-gradient-to-r from-dmv-950 via-[#17346f] to-dmv-950 shadow-lg">
-        <div className="container mx-auto px-6 py-8">
+        <div className="container mx-auto px-4 sm:px-6 py-6 md:py-8">
           <div className="flex flex-col lg:flex-row items-center lg:items-stretch gap-6 lg:gap-8">
             {/* Left: tagline */}
             <div className="lg:w-56 flex-shrink-0 text-center lg:text-left lg:self-center">
@@ -177,14 +277,14 @@ export default function Home() {
               ].map(({ Icon: StatIcon, value, label, href }) => (
                 <div
                   key={label}
-                  className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 rounded-2xl bg-white/[0.06] border border-white/10 px-4 py-5 sm:px-5 text-center sm:text-left"
+                  className="flex items-center gap-3 sm:gap-4 rounded-2xl bg-white/[0.06] border border-white/10 px-3 py-3 sm:px-5 sm:py-5 text-left"
                 >
-                  <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-dmv-500/25 flex items-center justify-center">
-                    <StatIcon className="w-6 h-6 text-dmv-200" />
+                  <div className="flex-shrink-0 w-9 h-9 sm:w-12 sm:h-12 rounded-xl bg-dmv-500/25 flex items-center justify-center">
+                    <StatIcon className="w-5 h-5 sm:w-6 sm:h-6 text-dmv-200" />
                   </div>
                   <div>
-                    <div className="text-3xl sm:text-4xl font-extrabold text-white leading-none">{value}</div>
-                    <div className="text-dmv-200 text-sm mt-1.5">
+                    <div className="text-2xl sm:text-4xl font-extrabold text-white leading-none">{value}</div>
+                    <div className="text-dmv-200 text-xs sm:text-sm mt-1 sm:mt-1.5">
                       {href ? (
                         <Link href={href} className="hover:text-white transition-colors">{label}</Link>
                       ) : (
@@ -202,24 +302,24 @@ export default function Home() {
       <main id="main-content" className="container mx-auto px-4 py-8">
 
         {/* App + Game — side by side */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 mb-10 md:mb-12">
           <AppPromotion variant="banner" className="h-full" />
           <Link href="/intersection" className="group h-full">
             <div className="relative overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-shadow bg-gradient-to-br from-slate-800 via-slate-700 to-slate-800 border-2 border-slate-600 h-full">
-              <div className="relative z-10 flex items-center gap-5 px-6 py-6 h-full">
+              <div className="relative z-10 flex flex-wrap sm:flex-nowrap items-center gap-4 sm:gap-5 p-5 sm:p-6 h-full">
                 <div className="flex-shrink-0 w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center">
                   <Navigation className="w-7 h-7 text-white" />
                 </div>
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1.5">
                     <span className="bg-primary text-white text-xs font-bold px-2.5 py-1 rounded-full">NEW</span>
                     <span className="text-amber-300 text-xs font-semibold uppercase tracking-wide">Free Game</span>
                   </div>
-                  <h2 className="text-lg font-bold text-white mb-1">Intersection — Who Goes First?</h2>
+                  <h2 className="text-lg font-bold text-white mb-1">Intersection: Who Goes First?</h2>
                   <p className="text-slate-300 text-sm">Master right-of-way with 10 hand-built puzzles.</p>
                 </div>
-                <div className="flex-shrink-0">
-                  <span className="inline-block bg-primary group-hover:opacity-90 text-white font-bold py-2.5 px-5 rounded-lg transition-opacity shadow-md whitespace-nowrap">
+                <div className="w-full sm:w-auto flex-shrink-0">
+                  <span className="block sm:inline-block text-center bg-primary group-hover:opacity-90 text-white font-bold py-2.5 px-5 rounded-lg transition-opacity shadow-md whitespace-nowrap">
                     Play Now →
                   </span>
                 </div>
@@ -230,39 +330,39 @@ export default function Home() {
 
         {/* Free DMV Study Tools — surfaces the dedicated study pages so they
             get homepage internal links (discovery + SEO authority). */}
-        <div className="mb-12">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-              Free DMV Study Tools
+        <div className="mb-10 md:mb-12">
+          <div className="text-center mb-5 md:mb-8">
+            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-2">
+              Free DMV study tools
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Everything you need to pass — road signs, a one-page cheat sheet, a full study plan, and more. All free, no signup.
+              Road signs, a one-page cheat sheet, a full study plan and more. All free, no signup.
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
             {[
               { href: '/california-dmv-road-signs-test', Icon: TriangleAlert, title: 'Road Signs Test', desc: 'Drill all 38 California road signs with real images and instant answers.' },
-              { href: '/california-dmv-cheat-sheet', Icon: ClipboardList, title: 'DMV Cheat Sheet', desc: 'Every number and rule the test loves — BAC, curb colors, speed limits — on one page.' },
+              { href: '/california-dmv-cheat-sheet', Icon: ClipboardList, title: 'DMV Cheat Sheet', desc: 'BAC, curb colors, speed limits and the other numbers to know, on one page.' },
               { href: '/california-dmv-test-study-guide', Icon: BookOpen, title: 'Study Guide', desc: 'A simple 7-step plan from the handbook all the way to test day.' },
-              { href: '/california-dmv-marathon-test', Icon: Timer, title: 'Marathon Test', desc: 'Every question in one run — miss one and it comes back until you master it.' },
+              { href: '/california-dmv-marathon-test', Icon: Timer, title: 'Marathon Test', desc: 'Every question in one run. Miss one and it comes back until you get it right.' },
               { href: '/20-hardest-dmv-written-test-questions', Icon: Flame, title: '20 Hardest Questions', desc: "The trickiest, most-missed questions, explained so they can't surprise you." },
-              { href: '/california-dmv-fees', Icon: DollarSign, title: 'DMV Fees', desc: "License, renewal, REAL ID, and registration costs — what you'll actually pay." },
+              { href: '/california-dmv-fees', Icon: DollarSign, title: 'DMV Fees', desc: "What you'll actually pay for a license, renewal, REAL ID or registration." },
               { href: '/california-dmv-vehicle-registration', Icon: Car, title: 'Vehicle Registration', desc: 'How to register a new purchase or renew, fees, smog rules, and late penalties.' },
               { href: '/california-dmv-fee-calculator', Icon: Calculator, title: 'Fee Calculator', desc: 'Estimate your registration renewal or new-purchase fee in seconds.' },
             ].map(({ href, Icon: ToolIcon, title, desc }) => (
               <Link
                 key={href}
                 href={href}
-                className="group bg-white rounded-xl shadow hover:shadow-lg transition-shadow border border-gray-200 hover:border-primary p-6 flex items-start gap-4"
+                className="group bg-white rounded-xl shadow hover:shadow-lg transition-shadow border border-gray-200 hover:border-primary p-3.5 md:p-5 flex items-center md:items-start gap-3 md:gap-4"
               >
-                <div className="flex-shrink-0 w-11 h-11 rounded-xl bg-primary/10 group-hover:bg-primary/20 transition-colors flex items-center justify-center">
+                <div className="flex-shrink-0 w-9 h-9 md:w-11 md:h-11 rounded-xl bg-primary/10 group-hover:bg-primary/20 transition-colors flex items-center justify-center">
                   <ToolIcon className="w-5 h-5 text-primary" />
                 </div>
-                <div>
-                  <h3 className="text-lg font-bold text-gray-900 group-hover:text-primary transition-colors mb-1">
+                <div className="min-w-0">
+                  <h3 className="text-sm md:text-lg leading-snug font-bold text-gray-900 group-hover:text-primary transition-colors md:mb-1">
                     {title}
                   </h3>
-                  <p className="text-sm text-gray-600">{desc}</p>
+                  <p className="hidden md:block text-sm text-gray-600">{desc}</p>
                 </div>
               </Link>
             ))}
@@ -274,188 +374,18 @@ export default function Home() {
           </div>
         </div>
 
-        {/* All Practice Tests */}
-        <div className="mb-12">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              California DMV Practice Tests
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              The most comprehensive collection of California DMV practice tests. Test your knowledge with real DMV questions and get instant feedback.
-            </p>
-            <Link
-              href="/california-dmv-practice-test"
-              className="inline-block mt-5 bg-dmv-600 text-white font-bold px-6 py-3 rounded-lg shadow hover:bg-dmv-700 transition-colors"
-            >
-              Open the California DMV Practice Test hub →
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {featuredTests.map((quiz) => (
-              <Link
-                key={quiz.id}
-                href={`/practice-test/${quiz.slug}`}
-                className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow overflow-hidden group"
-              >
-                <div className="p-6">
-                  <div className="mb-3 flex items-center gap-2 flex-wrap">
-                    {(quiz as { badge?: string }).badge && (
-                      <span className="bg-green-600 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
-                        {(quiz as { badge?: string }).badge}
-                      </span>
-                    )}
-                    <span className="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-medium">
-                      {quiz.category}
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-primary transition-colors">
-                    {quiz.title}
-                  </h3>
-                  <p className="text-gray-600 text-sm mb-4 line-clamp-2">
-                    {quiz.description}
-                  </p>
-                  <div className="flex items-center justify-between text-sm text-gray-500">
-                    <span>{quiz.questions.length} Questions</span>
-                    <span className="text-primary font-medium group-hover:underline">
-                      Start →
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            ))}
-
-            {/* Flashcards Card */}
-            <Link
-              href="/practice-test/flashcards"
-              className="bg-gradient-to-br from-purple-50 to-white border-2 border-purple-200 rounded-lg shadow-lg hover:shadow-xl transition-shadow overflow-hidden group"
-            >
-              <div className="p-6">
-                <div className="mb-3 flex items-center gap-2">
-                  <span className="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs font-medium">
-                    Study Tool
-                  </span>
-                  <Layers className="w-5 h-5 text-purple-600" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-purple-600 transition-colors">
-                  Interactive Flashcards
-                </h3>
-                <p className="text-gray-600 text-sm mb-4 line-clamp-2">
-                  Master 72 essential DMV questions with interactive flashcards. Study at your own pace across 5 comprehensive sets.
-                </p>
-                <div className="flex items-center justify-between text-sm text-gray-500">
-                  <span>72 Cards • 5 Sets</span>
-                  <span className="text-purple-600 font-medium group-hover:underline">
-                    Start Studying →
-                  </span>
-                </div>
-              </div>
-            </Link>
-
-            {/* Spanish Practice Test Card */}
-            <Link
-              href="/muestra-del-examen-escrito-para-licencia-de-manejar"
-              className="bg-gradient-to-br from-orange-50 to-white border-2 border-orange-200 rounded-lg shadow-lg hover:shadow-xl transition-shadow overflow-hidden group"
-            >
-              <div className="p-6">
-                <div className="mb-3 flex items-center gap-2">
-                  <span className="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs font-medium">
-                    Spanish / Español
-                  </span>
-                  <Globe className="w-5 h-5 text-orange-600" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-orange-600 transition-colors">
-                  Examen de Práctica (Español)
-                </h3>
-                <p className="text-gray-600 text-sm mb-4 line-clamp-2">
-                  Examen de práctica del DMV en español. California DMV practice test in Spanish 2025 with complete answers.
-                </p>
-                <div className="flex items-center justify-between text-sm text-gray-500">
-                  <span>{spanishSignTestData.quiz.questions.length} Questions</span>
-                  <span className="text-orange-600 font-medium group-hover:underline">
-                    Comenzar →
-                  </span>
-                </div>
-              </div>
-            </Link>
-
-            {/* Turkish Practice Test Card */}
-            <Link
-              href="/dmv-turkish-test"
-              className="bg-gradient-to-br from-red-50 to-white border-2 border-red-200 rounded-lg shadow-lg hover:shadow-xl transition-shadow overflow-hidden group"
-            >
-              <div className="p-6">
-                <div className="mb-3 flex items-center gap-2">
-                  <span className="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-medium">
-                    Turkish / Türkçe
-                  </span>
-                  <Globe className="w-5 h-5 text-red-600" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-red-600 transition-colors">
-                  DMV Türkçe Testler
-                </h3>
-                <p className="text-gray-600 text-sm mb-4 line-clamp-2">
-                  California DMV Türkçe sürücü testleri. Turkish driving knowledge tests with complete explanations.
-                </p>
-                <div className="flex items-center justify-between text-sm text-gray-500">
-                  <span>{turkishQuizzesData.quizzes.reduce((s, q) => s + q.questions.length, 0)} Questions • {turkishQuizzesData.quizzes.length} Tests</span>
-                  <span className="text-red-600 font-medium group-hover:underline">
-                    Başla →
-                  </span>
-                </div>
-              </div>
-            </Link>
-
-            {/* Chinese Practice Test Card */}
-            <Link
-              href="/dmv-chinese-test"
-              className="bg-gradient-to-br from-yellow-50 to-white border-2 border-yellow-200 rounded-lg shadow-lg hover:shadow-xl transition-shadow overflow-hidden group"
-            >
-              <div className="p-6">
-                <div className="mb-3 flex items-center gap-2">
-                  <span className="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs font-medium">
-                    Chinese / 中文
-                  </span>
-                  <Globe className="w-5 h-5 text-yellow-600" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-yellow-600 transition-colors">
-                  DMV 中文考試
-                </h3>
-                <p className="text-gray-600 text-sm mb-4 line-clamp-2">
-                  加州 DMV 中文駕駛考試。California DMV Chinese driving knowledge tests with complete answers.
-                </p>
-                <div className="flex items-center justify-between text-sm text-gray-500">
-                  <span>{chineseQuizzesData.quizzes.reduce((s, q) => s + q.questions.length, 0)} Questions • {chineseQuizzesData.quizzes.length} Tests</span>
-                  <span className="text-yellow-600 font-medium group-hover:underline">
-                    開始 →
-                  </span>
-                </div>
-              </div>
-            </Link>
-          </div>
-
-          <div className="text-center mt-8">
-            <Link
-              href="/practice-test"
-              className="inline-block text-primary hover:text-primary-600 font-semibold text-lg"
-            >
-              View All Practice Tests →
-            </Link>
-          </div>
-        </div>
-
         {/* Specialized Driver Guides */}
-        <div className="mb-12">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Specialized Driver Guides
+        <div className="mb-10 md:mb-12">
+          <div className="text-center mb-5 md:mb-8">
+            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-2">
+              Driver guides
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Complete 2026 guides for teens, seniors, veterans, commercial drivers, and other groups with unique California DMV requirements.
+            <p className="text-gray-600 md:text-lg max-w-2xl mx-auto">
+              Guides for teens, seniors, veterans, truck drivers and anyone else with their own DMV rules.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 max-w-5xl mx-auto">
             {[
               { href: '/new-to-california-driver-guide-2026', Icon: MapPin, title: 'New to California', desc: '10-day license + 20-day registration rules' },
               { href: '/california-teen-driver-complete-guide-2026', Icon: GraduationCap, title: 'Teen Drivers', desc: "From learner's permit to provisional license" },
@@ -470,18 +400,18 @@ export default function Home() {
               <Link
                 key={href}
                 href={href}
-                className="group flex items-start gap-4 bg-white border-2 border-gray-100 hover:border-primary/40 rounded-xl p-5 shadow-sm hover:shadow-lg transition-all"
+                className="group flex items-center md:items-start gap-3 md:gap-4 bg-white border-2 border-gray-100 hover:border-primary/40 rounded-xl p-3 md:p-5 shadow-sm hover:shadow-lg transition-all last:col-span-2 md:last:col-span-1"
               >
                 <div className="flex-shrink-0 w-9 h-9 rounded-lg bg-gray-100 group-hover:bg-primary/10 transition-colors flex items-center justify-center">
                   <GuideIcon className="w-4 h-4 text-gray-500 group-hover:text-primary transition-colors" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="font-bold text-gray-900 group-hover:text-primary transition-colors mb-1">
+                  <h3 className="text-sm md:text-base leading-snug font-bold text-gray-900 group-hover:text-primary transition-colors md:mb-1">
                     {title}
                   </h3>
-                  <p className="text-sm text-gray-600 line-clamp-2">{desc}</p>
+                  <p className="hidden md:block text-sm text-gray-600 line-clamp-2">{desc}</p>
                 </div>
-                <ChevronRight className="w-4 h-4 text-primary flex-shrink-0 group-hover:translate-x-1 transition-transform mt-0.5" />
+                <ChevronRight className="hidden md:block w-4 h-4 text-primary flex-shrink-0 group-hover:translate-x-1 transition-transform mt-0.5" />
               </Link>
             ))}
           </div>

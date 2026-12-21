@@ -60,9 +60,9 @@ export default function Header() {
         <div className="flex items-center justify-between">
           {/* Logo and Tagline */}
           <Link href="/" className="inline-block">
-            <h1 className="text-2xl font-bold text-primary hover:text-primary-600">
+            <span className="block text-2xl font-bold text-primary hover:text-primary-600">
               DMV California
-            </h1>
+            </span>
             <p className="text-sm text-gray-600 mt-1">Your DMV Success Partner</p>
           </Link>
 
