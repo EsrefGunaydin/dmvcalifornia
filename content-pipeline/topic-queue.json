@@ -631,7 +631,7 @@
       "target_length": 1600,
       "tier": 2,
       "priority": 2,
-      "status": "ready",
+      "status": "drafted",
       "tags": [
         "drivers license",
         "Chinese"
@@ -646,7 +646,8 @@
       ],
       "notes": "Zhihu essays and 1point3acres threads show real confusion that a direct swap exists (do not link them). Truth: no reciprocity, full retest, Chinese license only usable briefly as a visitor, 10-day rule once resident, IDP is not a substitute. Verify and include the written-test language-availability detail: research flagged that the in-person test may offer Traditional Chinese only, not Simplified. Confirm against dmv.ca.gov before stating; if true it is a valuable callout for mainland readers. Target length is an approximate character-equivalent (Chinese has no whitespace words).",
       "lang": "zh",
-      "author": "DMV California"
+      "author": "DMV California",
+      "drafted_at": "2026-12-21"
     },
     {
       "slug": "doi-bang-lai-xe-viet-nam-sang-california",
