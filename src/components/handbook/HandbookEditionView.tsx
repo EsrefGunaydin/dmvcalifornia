@@ -67,7 +67,7 @@ export default function HandbookEditionView({ edition: e }: { edition: HandbookE
             )}
             {e.archives && e.archives.length > 0 && (
               <div className="mt-4 pt-4 border-t border-gray-100 text-sm">
-                <p className="font-semibold text-gray-600 mb-2">Older editions (compare versions)</p>
+                <p className="font-semibold text-gray-600 mb-2">Other versions</p>
                 <ul className="space-y-1.5">
                   {e.archives.map((a) => (
                     <li key={a.path}>

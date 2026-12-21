@@ -22,7 +22,7 @@ const SITE_URL = 'https://dmvcalifornia.us';
 export const metadata: Metadata = {
   title: 'California Driver Handbook 2026 — Free PDF in Multiple Languages',
   description:
-    'The official California Driver Handbook (2025 edition), free. Read a summary and download the PDF in English, Spanish, Chinese, Korean, Arabic, and Farsi — plus free DMV practice tests to pass your written exam.',
+    'California Driver Handbook, free: read a summary and download the current official PDF in English, Spanish, Chinese, Vietnamese, Russian and more.',
   alternates: { canonical: `${SITE_URL}/california-driver-handbook` },
   openGraph: { title: 'California Driver Handbook 2026 — Free PDF & Study Guide', type: 'website' },
 };
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: 'Where can I download the California Driver Handbook?',
-    a: 'You can download the official California Driver Handbook PDF for free below in several languages. English, Spanish, and Chinese are the current 2025 edition from the California DMV.',
+    a: 'You can download the official California Driver Handbook PDF for free below in several languages. English, Spanish, Chinese, Vietnamese, Russian, Armenian, Hindi and Punjabi are the current edition from the California DMV. Korean, Arabic and Farsi are older copies, because the DMV no longer publishes those.',
   },
   {
     q: 'Is the California Driver Handbook free?',
@@ -38,7 +38,11 @@ const FAQ = [
   },
   {
     q: 'What is the latest edition of the California Driver Handbook?',
-    a: 'The current edition is the 2025 California Driver Handbook. It is the official study source for the DMV written knowledge test.',
+    a: 'The current edition is the 2025 California Driver Handbook (form DL 600, revised June 2025). It is the official study source for the DMV written knowledge test.',
+  },
+  {
+    q: 'Is there a 2026 California Driver Handbook?',
+    a: 'Not yet. As of December 2026, the DMV website still lists the June 2025 revision as its current handbook, so that is the one to study.',
   },
 ];
 
@@ -115,7 +119,7 @@ export default function CaliforniaDriverHandbookHub() {
                     )}
                   </h3>
                   <span className={`${tag} self-start ${e.pdfCurrent ? 'bg-green-100 text-green-900' : 'bg-dmv-100 text-dmv-950'}`}>
-                    {e.pdfCurrent ? '2025 edition' : 'Reference PDF'}
+                    {e.pdfCurrent ? 'Current edition (June 2025)' : 'Older copy'}
                   </span>
                   <div className="mt-auto pt-2 flex flex-wrap gap-x-4 font-bold text-[15px]">
                     <Link href={`/california-driver-handbook/${e.editionSlug}`} className="inline-flex items-center min-h-[44px] text-dmv-700 hover:text-dmv-950">

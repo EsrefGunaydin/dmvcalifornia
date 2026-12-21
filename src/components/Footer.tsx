@@ -55,7 +55,7 @@ export default function Footer() {
               <TrustBadge
                 icon={BookMarked}
                 gradient="from-sky-400 to-primary"
-                caption="2026 Edition"
+                caption="Current Edition"
                 captionColor="text-sky-400"
                 title="CA Driver Handbook"
               />

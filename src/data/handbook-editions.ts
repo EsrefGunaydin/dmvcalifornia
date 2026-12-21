@@ -3,7 +3,8 @@
  * (previously dead/404) URLs `/california-driver-handbook/california-driver-handbook-<lang>`
  * so we recapture their accumulated SEO value instead of creating new URLs.
  *
- * en/es/zh use the current 2025 official DMV PDF. ko/ar/fa: the DMV no longer
+ * en/es/zh/hy/hi/pa/ru/vi use the current official DMV PDF (DL 600, REV. 6/2025;
+ * checked against dmv.ca.gov on 2026-12-21, no 2026 edition exists). ko/ar/fa: the DMV no longer
  * publishes those languages, so we honestly present an archived reference PDF
  * and lead with the (current) language practice tests + the official English PDF.
  */
@@ -39,7 +40,7 @@ export interface HandbookEdition {
   faq: HandbookFaq[];
   sourceNote: string;
   officialUrl: string;
-  /** Older editions kept downloadable so users can compare versions. */
+  /** Older editions and official summaries, kept downloadable. */
   archives?: { label: string; path: string }[];
 }
 
@@ -142,6 +143,7 @@ export const HANDBOOK_EDITIONS: HandbookEdition[] = [
     sourceNote: 'Fuente: Departamento de Vehículos Motorizados de California (DMV). Se ofrece aquí como ayuda de estudio gratuita.',
     officialUrl: 'https://www.dmv.ca.gov/portal/file/california-driver-handbook-spanish-pdf',
     archives: [
+      { label: 'Resumen oficial del manual, 68 páginas (PDF)', path: '/pdfs/california-driver-handbook-spanish-summary.pdf' },
       { label: 'Manual del Conductor — edición 2018 (PDF)', path: '/pdfs/california-driver-handbook-spanish-2018.pdf' },
     ],
   },
