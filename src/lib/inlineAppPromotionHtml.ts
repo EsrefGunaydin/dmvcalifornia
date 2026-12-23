@@ -23,7 +23,7 @@ export const inlineAppPromotionHtml = `
           Preparing for your DMV test?
         </h3>
         <div class="text-gray-600 text-sm mb-3">
-          Our free iPhone app has ${APP_QUESTIONS} practice questions in ${APP_LANGUAGES} languages. It works offline and tracks your daily study streak.
+          Our free iPhone app has ${APP_QUESTIONS} practice questions in ${APP_LANGUAGES} languages. No subscription, and it works offline.
         </div>
         <a
           href="${appStoreUrl('blog_inline')}"

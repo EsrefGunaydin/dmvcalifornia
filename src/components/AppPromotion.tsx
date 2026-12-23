@@ -37,7 +37,7 @@ export default function AppPromotion({ variant = 'sidebar', className = '' }: Ap
                 DMV Practice Tests for iPhone
               </h3>
               <p className="text-white/90 text-sm md:text-base">
-                {APP_QUESTIONS} questions in {APP_LANGUAGES} languages that work offline, with a daily study streak to keep you practicing
+                {APP_QUESTIONS} questions in {APP_LANGUAGES} languages that work offline. Free, with no subscription.
               </p>
             </div>
           </div>
@@ -71,7 +71,7 @@ export default function AppPromotion({ variant = 'sidebar', className = '' }: Ap
           </div>
           <div className="flex-1 min-w-0">
             <h4 className="font-bold text-gray-900 text-sm leading-tight">DMV practice app</h4>
-            <p className="text-xs text-gray-600">Study offline on iPhone</p>
+            <p className="text-xs text-gray-600">Free, no subscription</p>
           </div>
           <a
             href={appStoreUrl}
@@ -108,7 +108,7 @@ export default function AppPromotion({ variant = 'sidebar', className = '' }: Ap
         </div>
 
         <p className="text-gray-700 text-sm mb-4 leading-relaxed">
-          Practice on your iPhone with {APP_QUESTIONS} questions in {APP_LANGUAGES} languages. It works offline and tracks your daily study streak.
+          Practice on your iPhone with {APP_QUESTIONS} questions in {APP_LANGUAGES} languages. It is free, with no subscription, and works offline.
         </p>
 
         <div className="space-y-2 mb-5">

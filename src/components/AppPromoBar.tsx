@@ -16,18 +16,17 @@ interface Pitch {
 }
 
 const ENGLISH: Pitch = {
-  long: 'DMV Practice Tests for iPhone: study offline, anywhere',
-  short: 'Study offline on your iPhone',
+  long: 'DMV Practice Tests for iPhone: free, no subscription, works offline',
+  short: 'Free app, no subscription',
   button: 'Get the app',
 };
 
 // Pitch in the visitor's language on pages written in that language. Each
-// line only promises what the app has in that language: full practice tests
-// everywhere except Spanish, where the app has the signs test and flashcards.
+// line only promises what the app has in that language.
 const PITCHES: Record<string, Pitch> = {
   es: {
-    long: 'App para iPhone: examen de señales y tarjetas de estudio en español, también sin conexión',
-    short: 'Estudia en tu iPhone, sin conexión',
+    long: 'App gratis para iPhone con exámenes del DMV en español, sin suscripción',
+    short: 'App gratis, sin suscripción',
     button: 'Descargar',
   },
   zh: {

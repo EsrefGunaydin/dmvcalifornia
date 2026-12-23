@@ -24,16 +24,15 @@ export default function ResultsAppAsk({ passed, incorrect, language }: ResultsAp
   let heading: string;
   let text: string;
   if (isSpanish) {
-    // The app has no full Spanish tests yet, so this only promises what it has.
     heading = passed ? 'Sigue practicando en tu iPhone' : `Fallaste ${incorrect}. Sigue practicando en tu iPhone`;
-    text = 'La app gratuita funciona sin conexión e incluye el examen de señales y tarjetas de estudio en español.';
+    text = 'La app es gratuita y no requiere suscripción. Incluye exámenes de práctica, el examen de señales y tarjetas de estudio en español, y funciona sin conexión.';
   } else {
     heading = passed
       ? 'Passed. Stay sharp until test day.'
       : `You missed ${incorrect}. Keep practicing on your iPhone.`;
     text = passed
-      ? 'A few questions a day in the free iPhone app keeps it fresh. It works offline and tracks your daily study streak.'
-      : `The free iPhone app has ${APP_QUESTIONS} questions that work offline, and it tracks your daily study streak.`;
+      ? 'A few questions a day in the free iPhone app keeps it fresh. No subscription, and it works offline.'
+      : `The free iPhone app has ${APP_QUESTIONS} questions that work offline, with no subscription.`;
     if (appLanguage) text += ` Includes ${appLanguage} practice tests.`;
   }
 

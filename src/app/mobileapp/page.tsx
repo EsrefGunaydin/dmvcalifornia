@@ -93,7 +93,7 @@ export default function MobileAppPage() {
                 </div>
               </div>
               <p className="text-sm text-dmv-200">
-                Free to download. iOS {APP_MIN_IOS} or later.{' '}
+                Free, with no subscription. iOS {APP_MIN_IOS} or later.{' '}
                 <Link href="/practice-test" className="text-white underline">
                   Or practice on the web
                 </Link>

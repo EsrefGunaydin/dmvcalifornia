@@ -30,8 +30,9 @@ export const APP_TESTS = '83';
 export const APP_LANGUAGES = '13';
 export const APP_MIN_IOS = '16.0';
 
-/** Languages the app has full practice tests in (Spanish is signs and flashcards only). */
+/** Languages, besides English, that the app has practice tests in. */
 export const APP_TEST_LANGUAGES: Record<string, string> = {
+  es: 'Spanish',
   zh: 'Chinese',
   vi: 'Vietnamese',
   ko: 'Korean',
