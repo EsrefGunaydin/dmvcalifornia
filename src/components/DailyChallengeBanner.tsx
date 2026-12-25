@@ -9,7 +9,7 @@ import type { QuizResult } from '@/types/quiz';
 
 interface DailyChallengeBannerProps {
   /** 'card' (default) is the full descriptive card. 'hero' is a compact
-   * DMV-blue button sized to sit next to the hero's "Start Practice Test"
+   * dark green button sized to sit next to the hero's "Start Practice Test"
    * button. */
   variant?: 'card' | 'hero';
 }
@@ -44,7 +44,7 @@ export default function DailyChallengeBanner({ variant = 'card' }: DailyChalleng
       return (
         <Link
           href="/practice-test/daily-challenge"
-          className="inline-flex items-center gap-2 bg-dmv-600 hover:bg-dmv-700 border-2 border-dmv-300 text-white font-bold py-4 px-8 rounded-xl text-lg transition-colors shadow-lg shadow-dmv-700/30 whitespace-nowrap"
+          className="inline-flex items-center gap-2 bg-green-800 hover:bg-green-900 border-2 border-green-300 text-white font-bold py-4 px-8 rounded-xl text-lg transition-colors shadow-lg shadow-green-900/30 whitespace-nowrap"
         >
           <CheckCircle className="w-5 h-5 flex-shrink-0" /> Challenge complete: {score}%
         </Link>
@@ -53,7 +53,7 @@ export default function DailyChallengeBanner({ variant = 'card' }: DailyChalleng
     return (
       <Link
         href="/practice-test/daily-challenge"
-        className="inline-flex items-center gap-2 bg-dmv-600 hover:bg-dmv-700 border-2 border-dmv-300 text-white font-bold py-4 px-8 rounded-xl text-lg transition-colors shadow-lg shadow-dmv-700/30 whitespace-nowrap"
+        className="inline-flex items-center gap-2 bg-green-800 hover:bg-green-900 border-2 border-green-300 text-white font-bold py-4 px-8 rounded-xl text-lg transition-colors shadow-lg shadow-green-900/30 whitespace-nowrap"
       >
         <Calendar className="w-5 h-5 flex-shrink-0" /> Daily Challenge
       </Link>
