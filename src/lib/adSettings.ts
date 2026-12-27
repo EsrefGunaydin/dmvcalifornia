@@ -38,7 +38,7 @@ export const DEFAULT_AD_SETTINGS: AdSettings = {
 };
 
 export const AD_LIMITS = {
-  answers: { min: 5, max: 50 },
+  answers: { min: 3, max: 50 },
   seconds: { min: 60, max: 900 },
   hour: { min: 0, max: 23 },
 } as const;

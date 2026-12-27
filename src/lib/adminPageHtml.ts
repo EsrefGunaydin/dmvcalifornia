@@ -89,7 +89,7 @@ function choice(name: keyof AdSettings, title: string, note: string, options: [n
   return `<label class="row"><span><b>${title}</b><small>${note}</small></span><select name="${name}" data-unit="${unit}">${items}</select></label>`;
 }
 
-const ANSWERS: [number, string][] = [5, 8, 10, 12, 15, 20, 25, 30, 40, 50].map((n) => [n, `${n} answers`]);
+const ANSWERS: [number, string][] = [3, 5, 8, 10, 12, 15, 20, 25, 30, 40, 50].map((n) => [n, `${n} answers`]);
 const SECONDS: [number, string][] = [60, 120, 180, 300, 600, 900].map((n) => [n, n === 60 ? '1 minute' : `${n / 60} minutes`]);
 const HOURS: [number, string][] = Array.from({ length: 24 }, (_, h) => [h, `${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}`]);
 
