@@ -1,6 +1,6 @@
 # App Store text for version 2.3
 
-Nothing here is live. Names, subtitles, screenshots and previews must not mention price ("free", "no subscription"), per App Review guideline 2.3.7. The description may.
+Names, subtitles, screenshots and previews must not mention price ("free", "no subscription"), per App Review guideline 2.3.7. The description may.
 
 ## Subtitle (26 of 30 characters)
 
@@ -44,6 +44,10 @@ Track your progress
 - Set your DMV test date, count down to it and get study reminders
 - Many questions and translations corrected in all languages
 
-## Screenshots
+## Pictures and video
 
-Eight each, in this order: screenshots-iphone-6.9 (1320x2868), screenshots-ipad-13 (2064x2752), screenshots-iphone-duo (1398x2034).
+The text above and the first eight screenshots went to Apple with 2.3.0 on December 27, 2026. The files in this folder are a newer set for the next update. They are not on the App Store yet:
+
+- Ten screenshots for each device (Progress scores and Settings are new): screenshots-iphone-6.9 (1320x2868), screenshots-ipad-13 (2064x2752), screenshots-iphone-duo (1398x2034)
+- app-preview-886x1920.mp4: 28.5 seconds, no sound
+- creative: the product page header (3840x1646) and the search results picture (3840x2560)
