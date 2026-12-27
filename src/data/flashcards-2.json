@@ -33,7 +33,7 @@
       },
       {
         "id": 21,
-        "question": "This red and white sign means:",
+        "question": "A red and white DO NOT ENTER sign means:",
         "answer": "you may not enter the road from your direction"
       },
       {
@@ -44,7 +44,7 @@
       {
         "id": 23,
         "question": "You are crossing an intersection and an emergency vehicle is approaching with a siren and flashing lights. You should:",
-        "answer": "pull to the right in the intersection and stop"
+        "answer": "continue through the intersection, pull to the right, and stop"
       },
       {
         "id": 24,
@@ -58,7 +58,7 @@
       },
       {
         "id": 26,
-        "question": "This white sign means:",
+        "question": "A white X-shaped RAILROAD CROSSING sign means:",
         "answer": "look, listen, and prepare to stop at the crossing, if necessary"
       },
       {

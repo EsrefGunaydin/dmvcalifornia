@@ -37,16 +37,16 @@
       },
       {
         "id": 20,
-        "question": "如果因浓雾驾车时看不清前方道路，而雨刷也无济于事，您应该：",
+        "question": "如果驾车时因浓雾看不清前方道路，而雨刷也无济于事，您应该：",
         "answer": "完全驶离道路，直到能见度改善",
         "questionEn": "If you are unable to see the road ahead while driving because of heavy fog and your wipers do not help, you should:",
         "answerEn": "pull off the road completely until visibility improves"
       },
       {
         "id": 21,
-        "question": "这个红白相间的标志的含义是：",
+        "question": "红白相间的 DO NOT ENTER（禁止驶入）标志的含义是：",
         "answer": "您不可从您所在方向驶入该道路",
-        "questionEn": "This red and white sign means:",
+        "questionEn": "A red and white DO NOT ENTER sign means:",
         "answerEn": "you may not enter the road from your direction"
       },
       {
@@ -58,10 +58,10 @@
       },
       {
         "id": 23,
-        "question": "您正在通过路口，一辆急救车鸣笛并闪着灯驶近。您应该：",
-        "answer": "在路口内靠右停车",
+        "question": "您正在通过路口，一辆紧急车辆鸣笛并闪着灯驶近。您应该：",
+        "answer": "继续穿过路口，然后靠右停车",
         "questionEn": "You are crossing an intersection and an emergency vehicle is approaching with a siren and flashing lights. You should:",
-        "answerEn": "pull to the right in the intersection and stop"
+        "answerEn": "continue through the intersection, pull to the right, and stop"
       },
       {
         "id": 24,
@@ -79,9 +79,9 @@
       },
       {
         "id": 26,
-        "question": "这个白色标志的含义是：",
+        "question": "白色 X 形的 RAILROAD CROSSING（铁路道口）标志的含义是：",
         "answer": "查看、倾听，必要时准备在道口停车",
-        "questionEn": "This white sign means:",
+        "questionEn": "A white X-shaped RAILROAD CROSSING sign means:",
         "answerEn": "look, listen, and prepare to stop at the crossing, if necessary"
       },
       {

@@ -10,7 +10,7 @@
       {
         "id": 1,
         "question": "21 yaşında veya daha büyük bir kişinin kandaki alkol konsantrasyonu (BAC) ____ veya daha yüksekken araç kullanması yasa dışıdır.",
-        "answer": "%0,08 - yüzde sıfır virgül sekiz",
+        "answer": "%0,08 (yüzde sıfır virgül sıfır sekiz)",
         "questionEn": "It is illegal for a person 21 years of age or older to drive with a blood alcohol concentration (BAC) that is ____ or higher.",
         "answerEn": "0.08% - eight hundredths of one percent"
       },
@@ -51,7 +51,7 @@
       },
       {
         "id": 7,
-        "question": "Dikiz aynanızı ve yan aynalarınızı ne zaman ayarlamalısınız:",
+        "question": "Dikiz aynanızı ve yan aynalarınızı ne zaman ayarlamalısınız?",
         "answer": "sürmeye başlamadan önce",
         "questionEn": "You should adjust your rear view and side view mirrors:",
         "answerEn": "before you start driving"
@@ -66,7 +66,7 @@
       {
         "id": 9,
         "question": "California'da meydana gelen bir trafik kazasını (SR 1) DMV'ye yazılı olarak şu durumda bildirmelisiniz:",
-        "answer": "bir çarpışmaya karıştıysanız ve 1,000 dolardan fazla hasar varsa",
+        "answer": "bir çarpışmaya karıştıysanız ve 1.000 dolardan fazla hasar varsa",
         "questionEn": "You must make a written report of traffic accident occurring in California (SR 1) to DMV if you:",
         "answerEn": "are involved in a collision and there is more than $1,000 in damages"
       },
@@ -87,9 +87,9 @@
       {
         "id": 12,
         "question": "Gece az aydınlatılmış bir caddede uzun farlarla araç kullanıyorsunuz. Şuna 500 fit yaklaştığınızda farlarınızı kısmalısınız:",
-        "answer": "arkanızdan yaklaşan bir araca",
+        "answer": "karşıdan gelen bir araca",
         "questionEn": "You are driving at night on a dimly lit street and using high beams. You should dim your lights when you are within 500 feet of:",
-        "answerEn": "a vehicle approaching you from behind"
+        "answerEn": "an oncoming vehicle"
       },
       {
         "id": 13,

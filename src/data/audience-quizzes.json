@@ -168,9 +168,9 @@
         },
         {
           "id": 13,
-          "question": "Under California's REAL ID rules, what changed for driver's licenses starting May 7, 2025?",
+          "question": "Under federal REAL ID rules, what changed starting May 7, 2025?",
           "options": [
-            "A REAL ID-compliant license or ID became required to board domestic flights or enter certain federal facilities",
+            "A REAL ID-compliant license or ID, or another accepted ID such as a passport, became required to board domestic flights or enter certain federal facilities",
             "All existing California licenses were automatically invalidated",
             "New residents were exempted from needing any form of ID to drive"
           ],
@@ -183,12 +183,12 @@
           "id": 14,
           "question": "What kind of documentation does a new resident need to prove California residency when applying for a REAL ID?",
           "options": [
-            "Two original documents showing their California physical address",
+            "Two different printed documents showing their California physical address",
             "A single photocopy of any utility bill",
             "A letter from their previous state's DMV confirming their move"
           ],
           "correctAnswer": 0,
-          "explanation": "REAL ID applicants must present two original documents, such as a utility bill or lease, that show their current California physical address.",
+          "explanation": "REAL ID applicants must present two different printed documents, such as a utility bill and a lease, that show their California physical address. Copies are accepted for proof of residency.",
           "category": "REAL ID",
           "difficulty": "medium"
         },
@@ -196,12 +196,12 @@
           "id": 15,
           "question": "A new resident holds a valid driver's license issued by a foreign country. What should they generally expect when applying for a California license?",
           "options": [
-            "They may need to complete the vision screening, written knowledge test, and a behind-the-wheel driving test",
+            "They must complete the vision screening, written knowledge test, and a behind-the-wheel driving test",
             "Their foreign license transfers automatically with no testing required",
             "They must wait one full year of California residency before applying"
           ],
           "correctAnswer": 0,
-          "explanation": "Most holders of foreign driver's licenses are treated as new drivers by California and must pass the vision screening, written test, and behind-the-wheel drive test, though a small number of countries have different arrangements.",
+          "explanation": "California treats holders of foreign driver's licenses as new drivers. They must pass the vision screening, the written test, and the behind-the-wheel drive test.",
           "category": "Testing Requirements",
           "difficulty": "hard"
         },
@@ -330,7 +330,7 @@
             "No, because it was already smog-checked in their previous state"
           ],
           "correctAnswer": 0,
-          "explanation": "A first-time registration of an out-of-state gasoline vehicle from 1976 or later requires a California smog inspection, even though the vehicle would qualify for an age-based exemption on a routine renewal.",
+          "explanation": "A first-time registration of an out-of-state gasoline vehicle from 1976 or later requires a California smog inspection. The age-based exemption for newer vehicles applies to routine renewals, not to a vehicle coming from another state.",
           "category": "Smog Check",
           "difficulty": "hard"
         },
@@ -466,14 +466,14 @@
         },
         {
           "id": 17,
-          "question": "How many attempts does a driving test fee typically allow an applicant for their behind-the-wheel test in California?",
+          "question": "How many attempts at the behind-the-wheel driving test does one California license application allow?",
           "options": [
             "Up to three attempts",
             "Unlimited attempts within one year",
             "Exactly one attempt with no retakes"
           ],
           "correctAnswer": 0,
-          "explanation": "A single application fee generally covers up to three attempts at the behind-the-wheel driving test before a new fee is required.",
+          "explanation": "One application allows up to three attempts at the behind-the-wheel driving test. A retest fee applies to each repeat test, and after three failures the applicant must reapply.",
           "category": "Testing Requirements",
           "difficulty": "medium"
         },
@@ -688,12 +688,12 @@
           "id": 15,
           "question": "A new resident applies for a REAL ID and brings only photocopies of their identity documents. What is likely to happen?",
           "options": [
-            "The application will likely be rejected, since REAL ID applications generally require original documents",
+            "The application will likely be rejected, since the identity document must be an original or a certified copy",
             "Photocopies are always accepted for REAL ID applications",
             "Photocopies are accepted only for applicants over age 65"
           ],
           "correctAnswer": 0,
-          "explanation": "REAL ID applications generally require original identity and residency documents, not photocopies, so bringing copies can delay or block the application.",
+          "explanation": "For a REAL ID, the identity document must be an original or a certified copy, so a photocopy can delay or block the application. Copies are accepted only for proof of California residency.",
           "category": "REAL ID",
           "difficulty": "medium"
         },
@@ -712,14 +712,14 @@
         },
         {
           "id": 17,
-          "question": "A new resident's out-of-state license was issued by a country that does not have testing reciprocity with California. What is the most likely outcome when they apply?",
+          "question": "A new resident's driver's license was issued by a foreign country. What is the most likely outcome when they apply for a California license?",
           "options": [
             "They will likely need to pass the vision, written, and behind-the-wheel tests as a new applicant",
             "Their foreign license is honored permanently with no California license ever required",
             "They are barred from driving in California under any circumstances"
           ],
           "correctAnswer": 0,
-          "explanation": "Without a reciprocity arrangement, California generally treats the applicant like any new driver, requiring the full battery of vision, written, and driving tests.",
+          "explanation": "California treats an applicant with a foreign license like any new driver, requiring the vision, written, and behind-the-wheel driving tests.",
           "category": "Testing Requirements",
           "difficulty": "hard"
         },
@@ -1217,7 +1217,7 @@
         },
         {
           "id": 14,
-          "question": "A teen gets a provisional license at 17 years and 2 months old. When will the passenger and nighttime restrictions end?",
+          "question": "A teen gets a provisional license at 16 years and 2 months old. When will the passenger and nighttime restrictions end?",
           "options": [
             "Automatically at 12 months of licensure, since that comes before turning 18",
             "Not until age 21",
@@ -1299,10 +1299,10 @@
           "options": [
             "It's the same, 0.08%",
             "It's far stricter, set at 0.01%",
-            "There's no separate limit for minors"
+            "There's no separate limit for drivers under 21"
           ],
           "correctAnswer": 1,
-          "explanation": "Minors are held to a much lower 0.01% BAC threshold, essentially any measurable alcohol, compared to the 0.08% adult limit.",
+          "explanation": "Drivers under 21 are held to a much lower 0.01% BAC threshold, essentially any measurable alcohol, compared to the 0.08% limit for drivers 21 and older.",
           "category": "DUI Zero Tolerance",
           "difficulty": "hard"
         }
@@ -1387,7 +1387,7 @@
           "id": 6,
           "question": "A teen gets a provisional license at 16 years and 1 month old. Which milestone will end their restrictions first?",
           "options": [
-            "Turning 18, since 12 months of licensure would happen earlier",
+            "Turning 18, since that comes before 12 months of licensure",
             "Completing 12 months of licensure, since that happens well before turning 18",
             "Neither, restrictions last until age 21"
           ],
@@ -1644,27 +1644,27 @@
         },
         {
           "id": 5,
-          "question": "Under AB 2687, which change took effect for California license renewals starting October 1, 2024?",
+          "question": "Which DMV change took effect for California license renewals starting October 1, 2024?",
           "options": [
             "All drivers over 70 must retake the written test every cycle",
             "The mandatory written knowledge test was eliminated for most renewals with a clean record",
             "Online renewal was eliminated for drivers under 70"
           ],
           "correctAnswer": 1,
-          "explanation": "AB 2687 removed the requirement to retake the written knowledge test for most renewing drivers who don't have at-fault collisions or violations on their recent record.",
+          "explanation": "Starting October 1, 2024, DMV dropped the written knowledge test for most renewing drivers age 70 and older. Drivers with a recent DUI suspension, several recent accidents, or more than one violation point can still be tested.",
           "category": "Renewal Process",
           "difficulty": "hard"
         },
         {
           "id": 6,
-          "question": "Which of these situations can still cause DMV to require a written test at renewal, even after AB 2687?",
+          "question": "Which of these situations can still cause DMV to require a written test at renewal, even after the October 2024 change?",
           "options": [
             "The driver recently moved to a new address",
-            "The driver's license has been expired for more than a year",
+            "The driver has had several recent accidents or violation points",
             "The driver renews using a different DMV office than last time"
           ],
           "correctAnswer": 1,
-          "explanation": "A license that has lapsed for over a year, or a record with at-fault collisions or violations, can still trigger a required written knowledge test.",
+          "explanation": "Drivers with two or more accidents in two years, three or more in three years, a recent DUI suspension, or more than one violation point can still be required to take the written knowledge test.",
           "category": "Renewal Process",
           "difficulty": "medium"
         },
@@ -1696,14 +1696,14 @@
         },
         {
           "id": 9,
-          "question": "If a driver has strong vision in one eye but weaker vision in the other, what combination can still meet DMV's screening standard?",
+          "question": "DMV's vision standard is 20/40 with both eyes together. What does it also require when each eye is tested on its own?",
           "options": [
             "20/40 in one eye and at least 20/70 in the other",
             "20/200 in one eye and 20/20 in the other",
             "Any combination as long as one eye tests at 20/20"
           ],
           "correctAnswer": 0,
-          "explanation": "DMV accepts 20/40 in one eye paired with at least 20/70 in the other eye as meeting the minimum vision screening standard.",
+          "explanation": "DMV's standard is 20/40 with both eyes together, and also 20/40 in one eye and at least 20/70 in the other. Corrective lenses are allowed.",
           "category": "Vision & Medical",
           "difficulty": "medium"
         },
@@ -2162,14 +2162,14 @@
         },
         {
           "id": 3,
-          "question": "Before AB 2687 took effect, what was generally true about the written knowledge test for renewing California drivers?",
+          "question": "Before October 1, 2024, what was generally true about the written knowledge test for California drivers renewing a license?",
           "options": [
             "It was required more broadly at renewal than it is today",
             "It never applied to any renewing driver",
             "It only applied to drivers under 25"
           ],
           "correctAnswer": 0,
-          "explanation": "Prior to AB 2687's changes taking effect in October 2024, the written knowledge test was required more broadly at renewal than it is under the current, narrower rules.",
+          "explanation": "Before October 1, 2024, drivers age 70 and older generally had to pass the written knowledge test at renewal. DMV now requires it mainly from renewing drivers with a poor recent record.",
           "category": "Renewal Process",
           "difficulty": "hard"
         },
@@ -2706,14 +2706,14 @@
         },
         {
           "id": 3,
-          "question": "Even though DP placard holders are exempt from meter fees, some cities such as San Francisco and Los Angeles may still:",
+          "question": "Even with a valid DP placard, which of these parking rules must a driver still follow?",
           "options": [
-            "Charge double the meter rate",
-            "Enforce posted time limits at metered spaces",
-            "Ban DP placards from metered spaces entirely"
+            "Paying the fee at an on-street parking meter",
+            "No parking next to red, yellow, or white curbs",
+            "The posted time limit next to a green curb"
           ],
           "correctAnswer": 1,
-          "explanation": "Some cities keep time limits in place for placard holders even though the meter fee itself is waived, so it is worth checking local signage.",
+          "explanation": "A DP placard lets the holder park free at on-street meters and stay as long as needed at a green curb. It does not allow parking next to red, yellow, or white curbs.",
           "category": "Where You Can Park",
           "difficulty": "hard"
         },
@@ -2995,7 +2995,7 @@
           "options": [
             "A left-foot accelerator",
             "A steering wheel knob installed purely as a comfort aid rather than a primary steering method",
-            "A swing-out seat"
+            "Hand controls"
           ],
           "correctAnswer": 1,
           "explanation": "A comfort-only steering knob does not change how the vehicle is fundamentally controlled, so it is treated differently from equipment like a left-foot accelerator.",
@@ -3020,11 +3020,11 @@
           "question": "For significant vehicle modifications, the DMV Driver Safety Branch may request which additional form from the driver's doctor?",
           "options": [
             "REG 195",
-            "DL 91 Medical Evaluation",
+            "DS 326 Driver Medical Evaluation",
             "FTB 3853"
           ],
           "correctAnswer": 1,
-          "explanation": "The DL 91 Medical Evaluation form can be requested from a physician when a modification is significant enough to warrant a closer medical review.",
+          "explanation": "DMV Driver Safety can send the DS 326, Driver Medical Evaluation, for the driver's doctor to complete when it needs medical information about the driver.",
           "category": "Adaptive Equipment",
           "difficulty": "hard"
         },
@@ -3292,11 +3292,11 @@
           "question": "Does DMV charge a separate fee just for adding the VETERAN designation, on top of the normal license or ID card fee?",
           "options": [
             "Yes, a $100 designation surcharge applies",
-            "No, it is added as part of the standard DL or ID application fee",
+            "Yes, an additional $5 fee",
             "Yes, but only for a personalized card"
           ],
           "correctAnswer": 1,
-          "explanation": "There is no distinct add-on charge; the designation is included when a veteran pays the regular license or ID application fee.",
+          "explanation": "DMV charges an additional $5 fee to add the VETERAN designation, on top of the regular license or ID card application fee.",
           "category": "Veteran Designation",
           "difficulty": "medium"
         },
@@ -3535,14 +3535,14 @@
         },
         {
           "id": 6,
-          "question": "What federal law provides the underlying legal basis for these driver's license and registration accommodations for military members?",
+          "question": "What federal law protects nonresident service members stationed in California from paying the state's vehicle license fee?",
           "options": [
             "The Servicemembers Civil Relief Act (SCRA)",
             "The Uniformed Services Employment Act",
             "The GI Bill"
           ],
           "correctAnswer": 0,
-          "explanation": "The Servicemembers Civil Relief Act protects deployed or reassigned service members from losing civil rights and privileges, including driving credentials, due to their military service.",
+          "explanation": "The Servicemembers Civil Relief Act is the federal basis for the nonresident military vehicle license fee exemption. The separate driver's license extension for members stationed outside California comes from state law, California Vehicle Code Section 12817.",
           "category": "SCRA Extensions",
           "difficulty": "easy"
         },
@@ -3615,12 +3615,12 @@
           "id": 12,
           "question": "What federal statute does California DMV cite as the basis for the nonresident military vehicle registration exemption?",
           "options": [
-            "50 U.S.C. Section 574",
+            "50 U.S.C. Section 4001 (formerly Section 574)",
             "26 U.S.C. Section 61",
             "18 U.S.C. Section 922"
           ],
           "correctAnswer": 0,
-          "explanation": "Section 574 of Title 50 of the U.S. Code, part of the Servicemembers Civil Relief Act framework, backs the nonresident military registration exemption.",
+          "explanation": "Section 4001 of Title 50 of the U.S. Code, part of the Servicemembers Civil Relief Act and formerly numbered Section 574, backs the nonresident military registration exemption.",
           "category": "Nonresident Military Registration",
           "difficulty": "easy"
         },
@@ -3849,11 +3849,11 @@
           "question": "Which vehicle types can carry the DV fee exemption benefit?",
           "options": [
             "Only full-size pickup trucks",
-            "A passenger vehicle, motorcycle, or commercial vehicle under 8,000 lbs not used for hire",
+            "A passenger vehicle, motorcycle, or commercial vehicle of 8,000 lbs or less unladen, not used for hire",
             "Any vehicle including commercial big rigs used for profit"
           ],
           "correctAnswer": 1,
-          "explanation": "The exemption covers a passenger vehicle, motorcycle, or a lighter commercial vehicle under 8,000 pounds that is not used for hire or profit.",
+          "explanation": "The exemption covers a passenger vehicle, a motorcycle, or a commercial vehicle with an unladen weight of 8,000 pounds or less that is not used for hire or profit.",
           "category": "Disabled Veteran (DV) Plates",
           "difficulty": "hard"
         },
@@ -3898,14 +3898,14 @@
         },
         {
           "id": 15,
-          "question": "What is the name of the DMV program that waives CDL knowledge and driving tests for qualified military members with truck-driving experience?",
+          "question": "What is the name of the DMV program that waives the CDL driving test for qualified military members with truck-driving experience?",
           "options": [
             "Troops to Trucks",
             "Fast Track CDL",
             "Warriors to Wheels"
           ],
           "correctAnswer": 0,
-          "explanation": "Troops to Trucks is the program that lets qualified military drivers skip parts of the standard CDL testing based on their service experience.",
+          "explanation": "Troops to Trucks lets qualified military drivers skip the CDL driving test based on their service experience. Waiving the knowledge test is handled through the separate Even Exchange Program.",
           "category": "CDL Waivers & Special Programs",
           "difficulty": "medium"
         },
@@ -3927,11 +3927,11 @@
           "question": "What does the Even Exchange Program help military commercial drivers do?",
           "options": [
             "Trade in an old vehicle for a new one at no cost",
-            "Convert out-of-state or military commercial driving credentials without retesting",
+            "Get an initial California CDL without taking the knowledge and skills tests",
             "Exchange a suspended license for a new one automatically"
           ],
           "correctAnswer": 1,
-          "explanation": "The Even Exchange Program lets qualifying military commercial drivers convert their existing credentials to a California CDL without repeating tests.",
+          "explanation": "The Even Exchange Program lets qualified military commercial drivers apply for a waiver of the CDL knowledge and skills tests when they seek their first California CDL.",
           "category": "CDL Waivers & Special Programs",
           "difficulty": "medium"
         },
@@ -3953,11 +3953,11 @@
           "question": "Are Troops to Trucks and the Even Exchange Program available only to currently serving active-duty members?",
           "options": [
             "Yes, only active-duty members qualify",
-            "No, qualified veterans and former service members can use them too",
+            "No, recently discharged service members can use them too",
             "No, they are open to anyone regardless of military service"
           ],
           "correctAnswer": 1,
-          "explanation": "Eligibility extends to qualified veterans and former service members with the right documentation, not just those currently on active duty.",
+          "explanation": "The programs also cover recently discharged service members with the right documentation. DMV requires the discharge to be within the last 12 months.",
           "category": "CDL Waivers & Special Programs",
           "difficulty": "medium"
         },
@@ -4183,14 +4183,14 @@
         },
         {
           "id": 16,
-          "question": "Under what circumstance must a boat under 16 feet carry visual distress signals such as flares?",
+          "question": "On coastal waters, under what circumstance must a boat under 16 feet carry visual distress signals such as flares?",
           "options": [
             "Only for nighttime operation",
             "Never, boats under 16 feet are always exempt",
             "Only when operating more than 3 miles offshore"
           ],
           "correctAnswer": 0,
-          "explanation": "Boats shorter than 16 feet only need visual distress signals when they will be out after dark; boats 16 feet and up must carry them at all times.",
+          "explanation": "On coastal waters, boats shorter than 16 feet only need visual distress signals suitable for night use between sunset and sunrise. Boats 16 feet and longer must carry them at all times.",
           "category": "Safety Equipment",
           "difficulty": "hard"
         },
@@ -4286,14 +4286,14 @@
         },
         {
           "id": 3,
-          "question": "What is the minimum age at which a person can obtain a California Boater Card at all?",
+          "question": "What is the minimum age to operate a boat with a motor over 15 horsepower in California while a supervising adult Boater Card holder is on board?",
           "options": [
             "12",
             "16",
             "18"
           ],
           "correctAnswer": 0,
-          "explanation": "Boaters as young as 12 can complete the course and hold the card, though they still face supervision rules until they are older.",
+          "explanation": "Children ages 12 to 15 may operate a boat with a motor over 15 horsepower only when an adult 18 or older supervises on board. From age 16, supervision is no longer required.",
           "category": "Boater Card",
           "difficulty": "easy"
         },
@@ -4390,14 +4390,14 @@
         },
         {
           "id": 11,
-          "question": "What is the typical penalty range for a standard misdemeanor BUI conviction in California?",
+          "question": "What is the maximum penalty for a first misdemeanor BUI conviction without injury in California?",
           "options": [
-            "Up to 6 months to 1 year in county jail and a fine up to $1,000",
+            "Up to 6 months in county jail and a fine up to $1,000",
             "A warning with no jail time",
             "Mandatory 5 years in state prison"
           ],
           "correctAnswer": 0,
-          "explanation": "A first misdemeanor BUI carries county jail time measured in months, not years, plus a fine capped at $1,000.",
+          "explanation": "A first misdemeanor BUI can bring up to 6 months in county jail and a fine of up to $1,000. A second conviction within 7 years can raise the jail term to as much as 1 year.",
           "category": "BUI Law",
           "difficulty": "easy"
         },
@@ -4545,7 +4545,7 @@
         },
         {
           "id": 2,
-          "question": "At what age can a person operate a motorized vessel in California completely on their own, without an adult supervisor aboard?",
+          "question": "At what age can a person operate a vessel with a motor over 15 horsepower in California without an adult supervisor aboard?",
           "options": [
             "12",
             "16",
@@ -5323,7 +5323,7 @@
         },
         {
           "id": 20,
-          "question": "Besides a front lamp and rear reflector, what other reflective equipment does California law require for night riding, unless the bike has reflectorized tires?",
+          "question": "Besides a front lamp and rear reflector, what other reflective equipment does California law require for night riding?",
           "options": [
             "Pedal or ankle reflectors",
             "A rearview mirror",

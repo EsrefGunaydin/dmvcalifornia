@@ -44,9 +44,9 @@
       },
       {
         "id": 21,
-        "question": "این تابلوی قرمز و سفید به این معناست:",
+        "question": "تابلوی قرمز و سفید «ورود ممنوع» (DO NOT ENTER) به این معناست:",
         "answer": "شما نمی‌توانید از جهت خود وارد جاده شوید",
-        "questionEn": "This red and white sign means:",
+        "questionEn": "A red and white DO NOT ENTER sign means:",
         "answerEn": "you may not enter the road from your direction"
       },
       {
@@ -58,15 +58,15 @@
       },
       {
         "id": 23,
-        "question": "در حال عبور از یک تقاطع هستید و خودروی اورژانسی با آژیر و چراغ‌های چشمک‌زن نزدیک می‌شود. باید:",
-        "answer": "در تقاطع به سمت راست بروید و توقف کنید",
+        "question": "در حال عبور از یک تقاطع هستید و خودروی امدادی (مانند آمبولانس، پلیس یا آتش‌نشانی) با آژیر و چراغ‌های چشمک‌زن نزدیک می‌شود. باید:",
+        "answer": "از تقاطع عبور کنید، سپس به سمت راست بروید و توقف کنید",
         "questionEn": "You are crossing an intersection and an emergency vehicle is approaching with a siren and flashing lights. You should:",
-        "answerEn": "pull to the right in the intersection and stop"
+        "answerEn": "continue through the intersection, pull to the right, and stop"
       },
       {
         "id": 24,
         "question": "در جاده‌ای دوطرفه هستید و خودروی جلویی در حال گردش به چپ به سمت یک ورودی است. شما می‌توانید قانوناً از سمت راست سبقت بگیرید:",
-        "answer": "اگر بین جدول و خودرو جاده کافی وجود داشته باشد",
+        "answer": "اگر بین جدول و آن خودرو فضای کافی در جاده وجود داشته باشد",
         "questionEn": "You are on a two-way road and the vehicle ahead of you is turning left into a driveway. You may legally pass on the right:",
         "answerEn": "if there is enough road between the curb and the vehicle"
       },
@@ -79,9 +79,9 @@
       },
       {
         "id": 26,
-        "question": "این تابلوی سفید به این معناست:",
+        "question": "تابلوی سفید ضربدری تقاطع راه‌آهن (RAILROAD CROSSING) به این معناست:",
         "answer": "نگاه کنید، گوش دهید و در صورت لزوم برای توقف در محل عبور آماده شوید",
-        "questionEn": "This white sign means:",
+        "questionEn": "A white X-shaped RAILROAD CROSSING sign means:",
         "answerEn": "look, listen, and prepare to stop at the crossing, if necessary"
       },
       {
@@ -101,7 +101,7 @@
       {
         "id": 29,
         "question": "چرخ‌های شما باید مستقیم رو به جلو باشند، مگر اینکه:",
-        "answer": "روی سربالایی یا ورودی شیب‌دار پارک کرده باشید",
+        "answer": "در سربالایی، سراشیبی یا ورودی شیب‌دار پارک کرده باشید",
         "questionEn": "Your wheels should be pointed straight ahead, unless you are:",
         "answerEn": "parked on a hill or sloping driveway"
       },

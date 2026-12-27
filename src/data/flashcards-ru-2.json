@@ -9,7 +9,7 @@
     "cards": [
       {
         "id": 16,
-        "question": "У кого преимущество проезда на перекрёстке без пешеходных переходов?",
+        "question": "У кого преимущество проезда на перекрёстке без обозначенных пешеходных переходов?",
         "answer": "у пешеходов всегда есть преимущество",
         "questionEn": "Who has the right-of-way at an intersection with no crosswalks?",
         "answerEn": "pedestrians always have the right-of-way"
@@ -38,15 +38,15 @@
       {
         "id": 20,
         "question": "Если из-за густого тумана во время движения вы не видите дорогу впереди, а дворники не помогают, вам следует:",
-        "answer": "полностью съехать с дороги, пока видимость не улучшится",
+        "answer": "полностью съехать с дороги и ждать, пока видимость не улучшится",
         "questionEn": "If you are unable to see the road ahead while driving because of heavy fog and your wipers do not help, you should:",
         "answerEn": "pull off the road completely until visibility improves"
       },
       {
         "id": 21,
-        "question": "Этот красно-белый знак означает:",
-        "answer": "вам нельзя выезжать на дорогу со своего направления",
-        "questionEn": "This red and white sign means:",
+        "question": "Красно-белый знак «Въезд запрещён» (DO NOT ENTER) означает:",
+        "answer": "вам нельзя въезжать на эту дорогу с вашей стороны",
+        "questionEn": "A red and white DO NOT ENTER sign means:",
         "answerEn": "you may not enter the road from your direction"
       },
       {
@@ -59,29 +59,29 @@
       {
         "id": 23,
         "question": "Вы пересекаете перекрёсток, и приближается машина экстренной службы с сиреной и мигающими огнями. Вам следует:",
-        "answer": "прижаться вправо на перекрёстке и остановиться",
+        "answer": "проехать перекрёсток, затем прижаться вправо и остановиться",
         "questionEn": "You are crossing an intersection and an emergency vehicle is approaching with a siren and flashing lights. You should:",
-        "answerEn": "pull to the right in the intersection and stop"
+        "answerEn": "continue through the intersection, pull to the right, and stop"
       },
       {
         "id": 24,
-        "question": "Вы на двусторонней дороге, и машина впереди поворачивает налево в подъезд. Вы можете законно обогнать справа:",
+        "question": "Вы на двусторонней дороге, и машина впереди поворачивает налево на подъездную дорожку. Вы можете законно объехать её справа:",
         "answer": "если между бордюром и автомобилем достаточно места",
         "questionEn": "You are on a two-way road and the vehicle ahead of you is turning left into a driveway. You may legally pass on the right:",
         "answerEn": "if there is enough road between the curb and the vehicle"
       },
       {
         "id": 25,
-        "question": "Если у вас зелёный свет, но движение заблокировало перекрёсток:",
-        "answer": "не выезжайте на перекрёсток и ждите, пока движение не освободится",
+        "question": "Если у вас зелёный свет, но перекрёсток заблокирован другими машинами:",
+        "answer": "не выезжайте на перекрёсток и ждите, пока он не освободится",
         "questionEn": "If you have a green light, but traffic is blocking the intersection:",
         "answerEn": "stay out of the intersection and wait until traffic clears"
       },
       {
         "id": 26,
-        "question": "Этот белый знак означает:",
+        "question": "Белый X-образный знак железнодорожного переезда (RAILROAD CROSSING) означает:",
         "answer": "смотрите, слушайте и будьте готовы остановиться у переезда, если необходимо",
-        "questionEn": "This white sign means:",
+        "questionEn": "A white X-shaped RAILROAD CROSSING sign means:",
         "answerEn": "look, listen, and prepare to stop at the crossing, if necessary"
       },
       {
@@ -101,14 +101,14 @@
       {
         "id": 29,
         "question": "Ваши колёса должны быть направлены прямо, если только вы не:",
-        "answer": "припаркованы на холме или наклонном подъезде",
+        "answer": "припаркованы на холме или наклонной подъездной дорожке",
         "questionEn": "Your wheels should be pointed straight ahead, unless you are:",
         "answerEn": "parked on a hill or sloping driveway"
       },
       {
         "id": 30,
         "question": "Вы едете в крайней правой полосе четырёхполосного шоссе и замечаете толстые прерывистые белые линии слева от вашей полосы. Вы едете по:",
-        "answer": "полосе выезда",
+        "answer": "полосе съезда",
         "questionEn": "You are driving in the far right lane of a four-lane freeway and notice thick broken white lines on the left side of your lane. You are driving in:",
         "answerEn": "an exit lane"
       }

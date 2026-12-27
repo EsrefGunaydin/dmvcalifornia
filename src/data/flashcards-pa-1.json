@@ -10,20 +10,20 @@
       {
         "id": 1,
         "question": "21 ਸਾਲ ਜਾਂ ਇਸ ਤੋਂ ਵੱਧ ਉਮਰ ਦੇ ਵਿਅਕਤੀ ਲਈ ____ ਜਾਂ ਇਸ ਤੋਂ ਵੱਧ ਖੂਨ ਵਿੱਚ ਅਲਕੋਹਲ ਦੀ ਮਾਤਰਾ (BAC) ਨਾਲ ਗੱਡੀ ਚਲਾਉਣਾ ਗੈਰ-ਕਾਨੂੰਨੀ ਹੈ।",
-        "answer": "0.08% - ਇੱਕ ਫੀਸਦੀ ਦਾ ਅੱਠ ਸੌਵਾਂ ਹਿੱਸਾ",
+        "answer": "0.08%, ਭਾਵ ਇੱਕ ਫੀਸਦੀ ਦੇ ਸੌ ਹਿੱਸਿਆਂ ਵਿੱਚੋਂ ਅੱਠ ਹਿੱਸੇ",
         "questionEn": "It is illegal for a person 21 years of age or older to drive with a blood alcohol concentration (BAC) that is ____ or higher.",
         "answerEn": "0.08% - eight hundredths of one percent"
       },
       {
         "id": 2,
         "question": "ਤੁਹਾਨੂੰ 5 ਦਿਨਾਂ ਦੇ ਅੰਦਰ DMV ਨੂੰ ਸੂਚਿਤ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ ਜੇਕਰ ਤੁਸੀਂ:",
-        "answer": "ਆਪਣਾ ਵਾਹਨ ਵੇਚਦੇ ਜਾਂ ਤਬਦੀਲ ਕਰਦੇ ਹੋ",
+        "answer": "ਆਪਣਾ ਵਾਹਨ ਵੇਚਦੇ ਹੋ ਜਾਂ ਕਿਸੇ ਹੋਰ ਦੇ ਨਾਂ ਕਰਦੇ ਹੋ",
         "questionEn": "You must notify DMV within 5 days if you:",
         "answerEn": "sell or transfer your vehicle"
       },
       {
         "id": 3,
-        "question": "ਤੁਸੀਂ ਸੱਜੇ ਮੁੜਨ ਦੀ ਤਿਆਰੀ ਕਰ ਰਹੇ ਹੋ। ਤੁਹਾਨੂੰ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ:",
+        "question": "ਤੁਸੀਂ ਸੱਜੇ ਮੁੜਨ ਦੀ ਤਿਆਰੀ ਕਰ ਰਹੇ ਹੋ। ਤੁਹਾਨੂੰ ਚਾਹੀਦਾ ਹੈ:",
         "answer": "ਮੁੜਨ ਤੋਂ ਪਹਿਲਾਂ ਆਖਰੀ 100 ਫੁੱਟ ਦੌਰਾਨ ਸਿਗਨਲ ਦੇਣਾ",
         "questionEn": "You are getting ready to make a right turn. You should:",
         "answerEn": "signal during the last 100 feet before you turn"
@@ -44,7 +44,7 @@
       },
       {
         "id": 6,
-        "question": "ਜਦੋਂ ਕਿਸੇ ਚੌਰਾਹੇ 'ਤੇ ਟ੍ਰੈਫਿਕ ਸਿਗਨਲ ਲਾਈਟ ਕੰਮ ਨਹੀਂ ਕਰ ਰਹੀ ਹੋਵੇ, ਤਾਂ ਤੁਹਾਨੂੰ ਚਾਹੀਦਾ ਹੈ:",
+        "question": "ਜਦੋਂ ਕਿਸੇ ਚੌਰਾਹੇ 'ਤੇ ਟ੍ਰੈਫਿਕ ਸਿਗਨਲ ਲਾਈਟ ਕੰਮ ਨਾ ਕਰ ਰਹੀ ਹੋਵੇ, ਤਾਂ ਤੁਹਾਨੂੰ ਚਾਹੀਦਾ ਹੈ:",
         "answer": "ਪੂਰੀ ਤਰ੍ਹਾਂ ਰੁਕਣਾ ਅਤੇ ਫਿਰ ਸੁਰੱਖਿਅਤ ਹੋਣ 'ਤੇ ਅੱਗੇ ਵਧਣਾ",
         "questionEn": "When a traffic signal light isn't working at an intersection, you should:",
         "answerEn": "come to a complete stop then proceed when it is safe"
@@ -87,9 +87,9 @@
       {
         "id": 12,
         "question": "ਤੁਸੀਂ ਰਾਤ ਨੂੰ ਮੱਧਮ ਰੌਸ਼ਨੀ ਵਾਲੀ ਸੜਕ 'ਤੇ ਹਾਈ ਬੀਮ ਵਰਤਦੇ ਹੋਏ ਗੱਡੀ ਚਲਾ ਰਹੇ ਹੋ। ਤੁਹਾਨੂੰ ਆਪਣੀਆਂ ਲਾਈਟਾਂ ਮੱਧਮ ਕਰਨੀਆਂ ਚਾਹੀਦੀਆਂ ਹਨ ਜਦੋਂ ਤੁਸੀਂ ਇਸ ਤੋਂ 500 ਫੁੱਟ ਦੇ ਅੰਦਰ ਹੋਵੋ:",
-        "answer": "ਪਿੱਛੇ ਤੋਂ ਤੁਹਾਡੇ ਨੇੜੇ ਆ ਰਹੇ ਵਾਹਨ",
+        "answer": "ਸਾਹਮਣੇ ਤੋਂ ਆ ਰਿਹਾ ਵਾਹਨ",
         "questionEn": "You are driving at night on a dimly lit street and using high beams. You should dim your lights when you are within 500 feet of:",
-        "answerEn": "a vehicle approaching you from behind"
+        "answerEn": "an oncoming vehicle"
       },
       {
         "id": 13,

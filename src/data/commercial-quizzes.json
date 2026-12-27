@@ -729,11 +729,11 @@
           "question": "When inspecting the air brake system, the warning device for low air pressure should activate before pressure drops below:",
           "options": [
             "20 psi.",
-            "60 psi.",
+            "55 psi.",
             "100 psi."
           ],
           "correctAnswer": 1,
-          "explanation": "The low-air warning must activate before pressure falls below 60 psi. Below that level, brakes lose stopping power and emergency brakes may apply.",
+          "explanation": "The low-air warning must activate before pressure falls below 55 psi (or the level set by the manufacturer). If it comes on, stop and park safely as soon as possible.",
           "category": "Air Brakes",
           "difficulty": "medium"
         },

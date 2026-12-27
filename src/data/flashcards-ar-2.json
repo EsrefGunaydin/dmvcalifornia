@@ -44,9 +44,9 @@
       },
       {
         "id": 21,
-        "question": "هذه الإشارة الحمراء والبيضاء تعني:",
+        "question": "لافتة «ممنوع الدخول» (DO NOT ENTER) الحمراء والبيضاء تعني:",
         "answer": "لا يمكنك دخول الطريق من اتجاهك",
-        "questionEn": "This red and white sign means:",
+        "questionEn": "A red and white DO NOT ENTER sign means:",
         "answerEn": "you may not enter the road from your direction"
       },
       {
@@ -59,14 +59,14 @@
       {
         "id": 23,
         "question": "أنت تعبر تقاطعاً وتقترب مركبة طوارئ بصفارة وأضواء وامضة. يجب عليك:",
-        "answer": "الانحراف إلى اليمين داخل التقاطع والتوقف",
+        "answer": "متابعة السير حتى تتجاوز التقاطع، ثم الانحراف إلى اليمين والتوقف",
         "questionEn": "You are crossing an intersection and an emergency vehicle is approaching with a siren and flashing lights. You should:",
-        "answerEn": "pull to the right in the intersection and stop"
+        "answerEn": "continue through the intersection, pull to the right, and stop"
       },
       {
         "id": 24,
         "question": "أنت على طريق ذي اتجاهين والمركبة التي أمامك تنعطف يساراً إلى مدخل سيارات. يمكنك التجاوز قانونياً من اليمين:",
-        "answer": "إذا كان هناك طريق كافٍ بين الرصيف والمركبة",
+        "answer": "إذا كانت هناك مساحة كافية من الطريق بين الرصيف والمركبة",
         "questionEn": "You are on a two-way road and the vehicle ahead of you is turning left into a driveway. You may legally pass on the right:",
         "answerEn": "if there is enough road between the curb and the vehicle"
       },
@@ -79,9 +79,9 @@
       },
       {
         "id": 26,
-        "question": "هذه الإشارة البيضاء تعني:",
+        "question": "اللافتة البيضاء على شكل حرف X عند معبر السكة الحديدية (RAILROAD CROSSING) تعني:",
         "answer": "انظر واستمع واستعد للتوقف عند المعبر إذا لزم الأمر",
-        "questionEn": "This white sign means:",
+        "questionEn": "A white X-shaped RAILROAD CROSSING sign means:",
         "answerEn": "look, listen, and prepare to stop at the crossing, if necessary"
       },
       {
@@ -107,7 +107,7 @@
       },
       {
         "id": 30,
-        "question": "تقود في أقصى المسار الأيمن من طريق سريع بأربعة مسارات وتلاحظ خطوطاً بيضاء متقطعة سميكة على الجانب الأيسر من مسارك. أنت تقود في:",
+        "question": "تقود في المسار الواقع في أقصى اليمين من طريق سريع بأربعة مسارات وتلاحظ خطوطًا بيضاء متقطعة سميكة على الجانب الأيسر من مسارك. أنت تقود في:",
         "answer": "مسار خروج",
         "questionEn": "You are driving in the far right lane of a four-lane freeway and notice thick broken white lines on the left side of your lane. You are driving in:",
         "answerEn": "an exit lane"

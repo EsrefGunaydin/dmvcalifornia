@@ -2,9 +2,9 @@
   "quizzes": [
     {
       "id": "tagalog-simulator-test",
-      "title": "DMV Tagalog Simulator Test / DMV Tagalog Pagsasanay na Pagsusulit",
+      "title": "DMV Tagalog Simulator Test / Pagsasanay na Pagsusulit ng DMV sa Tagalog",
       "metaTitle": "DMV Tagalog simulator test (Pagsasanay na Pagsusulit)",
-      "description": "California DMV pagsasanay na pagsusulit sa Tagalog. California DMV Tagalog driving test with real practice questions.",
+      "description": "Pagsasanay na pagsusulit ng California DMV sa Tagalog. California DMV Tagalog driving test with real practice questions.",
       "category": "Tagalog Tests / Mga Pagsusulit sa Tagalog",
       "slug": "tagalog-simulator-test",
       "language": "tl",
@@ -26,14 +26,14 @@
         },
         {
           "id": 2,
-          "question": "Kapag hindi kokontrolin ang pagtawid sa riles, ano ang limitasyon ng bilis kapag nasa loob ka ng 100 talampakan at hindi makakita ng 400 talampakan sa parehong direksyon?",
+          "question": "Kapag ang tawiran sa riles ay walang kontrol (uncontrolled), ano ang limitasyon ng bilis kapag nasa loob ka ng 100 talampakan at hindi mo makita ang 400 talampakan sa magkabilang direksyon?",
           "options": [
             "15 mph.",
             "20 mph.",
             "25 mph."
           ],
           "correctAnswer": 0,
-          "explanation": "Kung hindi mo makita ang 400 talampakan sa mga riles sa isang uncontrolled crossing, huwag magmaneho ng mas mabilis sa 15 mph.",
+          "explanation": "Kung hindi mo makita ang 400 talampakan sa mga riles sa isang uncontrolled crossing, huwag magmaneho nang mas mabilis sa 15 mph.",
           "category": "Bilis",
           "difficulty": "hard"
         },
@@ -41,7 +41,7 @@
           "id": 3,
           "question": "Alin sa sumusunod ang isang halimbawa ng wastong pag-parallel parking sa isang kalye?",
           "options": [
-            "Hindi bababa sa dalawang metro ang layo ng sasakyan mula sa iba pang mga sasakyan.",
+            "Hindi bababa sa dalawang talampakan ang layo ng sasakyan mula sa iba pang mga sasakyan.",
             "Ang mga gulong sa harap at likod ay nakadikit sa katabing gilid ng bangketa.",
             "Ang mga gulong sa harap at likuran ay nasa loob ng 18 pulgada mula sa gilid ng bangketa."
           ],
@@ -52,9 +52,9 @@
         },
         {
           "id": 4,
-          "question": "Anong bilis dapat ang pagmamaneho mo kapag pumapasok sa isang highway?",
+          "question": "Gaano kabilis ka dapat magmaneho kapag pumapasok sa isang highway?",
           "options": [
-            "Mismo sa o malapit sa bilis ng trapiko.",
+            "Kapareho o malapit sa bilis ng trapiko.",
             "Mas mabagal kaysa sa bilis ng trapiko.",
             "Mas matulin kaysa sa bilis ng trapiko."
           ],
@@ -71,8 +71,8 @@
             "700 feet.",
             "500 feet."
           ],
-          "correctAnswer": 1,
-          "explanation": "Dapat mong ilipat ang high beam sa low beam sa loob ng 500 talampakan bago sumalubong sa ibang sasakyan.",
+          "correctAnswer": 2,
+          "explanation": "Dapat mong ilipat ang high beam sa low beam kapag nasa loob na ng 500 talampakan ang kasalubong mong sasakyan.",
           "category": "Headlights",
           "difficulty": "medium"
         },
@@ -82,7 +82,7 @@
           "options": [
             "Ang isang tao na sumusundo o naghahatid ng pasahero sa lugar na iyon.",
             "Ang taong may kapansanan at may espesyal na plakard o plaka ng lisensya ng sasakyan.",
-            "Ang isang tao ay makaparada lamang sa gilid ng bangketa sa loob ng 15 minuto."
+            "Ang isang taong paparada sa gilid ng bangketa nang wala pang 15 minuto."
           ],
           "correctAnswer": 1,
           "explanation": "Ang gilid ng bangketang may asul na kulay ay para lamang sa mga may kapansanan na may espesyal na plakard o plaka.",
@@ -93,8 +93,8 @@
           "id": 7,
           "question": "Ano ang dapat mong gawin kapag may school bus sa unahan na nagsisimulang magpakislap ng dilaw na warning lights?",
           "options": [
-            "Magbagal at maging handa upang ihinto.",
-            "Maingat na pumasa sa kaliwa ng bus ng paaralan.",
+            "Magbagal at maging handa na huminto.",
+            "Maingat na lumampas sa kaliwa ng school bus.",
             "Huminto kaagad at manatiling nakatigil."
           ],
           "correctAnswer": 0,
@@ -106,22 +106,22 @@
           "id": 8,
           "question": "Alin sa sumusunod ang kinakailangan ng Basic Speed Law ng California?",
           "options": [
-            "Itugma ang iyong bilis sa iyong nakapalibot na trapiko.",
+            "Itugma ang iyong bilis sa trapikong nakapaligid sa iyo.",
             "Palaging magmaneho sa limitasyon ng bilis, anuman ang mga kondisyon.",
-            "Huwag kailanman magmaneho ng mabilis kaysa sa naayon na kaligtasan ng kasalukuyang kondisyon."
+            "Huwag kailanman magmaneho nang mas mabilis kaysa sa ligtas para sa kasalukuyang kondisyon."
           ],
           "correctAnswer": 2,
-          "explanation": "Sinasabi ng Basic Speed Law ng California na huwag kailanman magmaneho ng mas mabilis kaysa sa ligtas para sa kasalukuyang kondisyon.",
+          "explanation": "Sinasabi ng Basic Speed Law ng California na huwag kailanman magmaneho nang mas mabilis kaysa sa ligtas para sa kasalukuyang kondisyon.",
           "category": "Bilis",
           "difficulty": "medium"
         },
         {
           "id": 9,
-          "question": "Dapat mong ipaalam sa DMV sa loob ng 5 araw, kung ikaw ay:",
+          "question": "Dapat mong ipaalam sa DMV sa loob ng 5 araw kung:",
           "options": [
-            "Makatanggap ng paglabag sa trapiko.",
-            "Ibenta o ilipat ang pagmamay-ari ng iyong sasakyan.",
-            "Kulayan ang iyong sasakyan ng ibang kulay."
+            "Nakatanggap ka ng tiket dahil sa paglabag sa trapiko.",
+            "Ibinenta o inilipat mo ang pagmamay-ari ng iyong sasakyan.",
+            "Pininturahan mo ng ibang kulay ang iyong sasakyan."
           ],
           "correctAnswer": 1,
           "explanation": "Kinakailangang ipaalam sa DMV sa loob ng 5 araw kung ibinenta o inilipat mo ang pagmamay-ari ng iyong sasakyan.",
@@ -134,7 +134,7 @@
           "options": [
             "Tumitingin lamang sa gitna ng kalsada.",
             "Palaging pagalawin ang mga mata upang suriin ang palibot.",
-            "Gamit ang iyong mga headlight ng high-beam sa fog."
+            "Paggamit ng high beam na headlights sa hamog (fog)."
           ],
           "correctAnswer": 1,
           "explanation": "Ang ligtas na pagmamaneho ay nangangahulugang palaging ginagalaw ang mga mata upang suriin ang iyong palibot.",
@@ -145,7 +145,7 @@
           "id": 11,
           "question": "Ano ang dapat mong gawin kapag naabot ang isang panulukan kung saan ang isang tao na nagpapatakbo ng isang de-motor na wheelchair ay pumasok sa tawiran?",
           "options": [
-            "Manatiling nakahinto sa likod ng linya ng tawiran hanggang ang de-motor na wheelchair ay ligtas na natapos na pagtawid.",
+            "Manatiling nakahinto sa likod ng linya ng tawiran hanggang ligtas nang makatawid ang taong naka-de-motor na wheelchair.",
             "Ipagpalagay na sa iyo ang right-of-way kung ang de-motor na wheelchair ay huminto sa tawiran.",
             "Manatiling nakahinto sa likod ng pinakamalapit na linya ng tawiran hanggang sa ang de-motor na wheelchair ay lampas sa hanay ng iyong sasakyan."
           ],
@@ -158,9 +158,9 @@
           "id": 12,
           "question": "Alin sa sumusunod ang totoo tungkol sa mga malalaking trak?",
           "options": [
-            "Ang mga ito ay gawa sa maraming trailer, kaya mas madali silang imaneho kaysa sa mga sasakyang pampasada.",
+            "Ang mga ito ay gawa sa maraming trailer, kaya mas madali silang imaneho kaysa sa mga karaniwang kotse.",
             "Mayroon silang malalaking mga blind spot, na nagpapahirap sa drayber ng trak na makita ang iba pang mga sasakyan.",
-            "Mayroon silang malalaki at malalaking mga emergency brake, na nagbibigay sa kanila ng kakayahang huminto nang mabilis."
+            "Mayroon silang malalaki at malalakas na emergency brake, na nagbibigay sa kanila ng kakayahang huminto nang mabilis."
           ],
           "correctAnswer": 1,
           "explanation": "Ang malalaking trak ay may malalaking blind spot na nagpapahirap sa kanilang drayber na makita ang ibang sasakyan.",
@@ -189,7 +189,7 @@
             "Pagdalo sa isang klase ng pamamahala ng galit."
           ],
           "correctAnswer": 0,
-          "explanation": "Ang pagtakas mula sa isang banggaan na may seryosong pinsala ay itinuturing na felony sa California at maaaring magresulta sa pagkakulong sa isang bilangguan ng estado.",
+          "explanation": "Ang sadyang pagtakas sa pulis na nagdulot ng malubhang pinsala sa isang tao ay maaaring parusahan ng pagkakulong sa bilangguan ng estado nang hanggang pitong taon.",
           "category": "Mga Parusa",
           "difficulty": "medium"
         },
@@ -197,31 +197,31 @@
           "id": 15,
           "question": "Ano ang dapat gawin ng isang drayber na huminto sa isang panulukan at nais lumiko pakaliwa?",
           "options": [
-            "Gamitin ang right-of-way turn bago dumating ang mga sasakyan.",
+            "Kunin ang right-of-way bago ang mga paparating na sasakyan.",
             "Lumiko kaagad kung walang mga taong naglalakad.",
-            "Ibigay ang right-of-way sa sinumang paparating na sasakyan na masyadong malapit at delikado."
+            "Ibigay ang right-of-way sa anumang paparating na sasakyan na sapat ang lapit para maging panganib."
           ],
           "correctAnswer": 2,
-          "explanation": "Ang drayber na lumiliko pakaliwa ay dapat magbigay-daan sa sinumang paparating na sasakyan na masyadong malapit o delikado.",
+          "explanation": "Ang drayber na lumiliko pakaliwa ay dapat magbigay-daan sa anumang paparating na sasakyan na sapat ang lapit para maging panganib.",
           "category": "Pagliko",
           "difficulty": "medium"
         },
         {
           "id": 16,
-          "question": "Bilang dagdag sa pagpepreno sa paradahan, ano ang dapat mong gawin kapag pumaparada sa isang burol?",
+          "question": "Bukod sa paglalagay ng parking brake, ano ang dapat mong gawin kapag pumaparada sa isang burol na walang bangketa (curb)?",
           "options": [
-            "Ilipat ang mga gulong sa harapan pakaliwa, palayo sa gilid ng kalsada",
-            "Pumarada nang paltos, mas malapit ang likurang gulong sa gilid ng kalsada",
-            "Ilipat ang mga gulong sa harapan pakanan, patungo sa gilid ng kalsada"
+            "Ipihit ang mga gulong sa harapan pakaliwa, palayo sa gilid ng kalsada",
+            "Pumarada nang pahilis, mas malapit ang likurang gulong sa gilid ng kalsada",
+            "Ipihit ang mga gulong sa harapan pakanan, patungo sa gilid ng kalsada"
           ],
           "correctAnswer": 2,
-          "explanation": "Kapag pumaparada sa isang burol nang walang bangketa, ilipat ang mga gulong sa harapan patungo sa gilid ng kalsada upang hindi gumulong ang sasakyan patungo sa trapiko kung mabigo ang preno.",
+          "explanation": "Kapag pumaparada sa isang burol nang walang bangketa, ipihit ang mga gulong sa harapan patungo sa gilid ng kalsada upang hindi gumulong ang sasakyan patungo sa trapiko kung mabigo ang preno.",
           "category": "Paradahan",
           "difficulty": "medium"
         },
         {
           "id": 17,
-          "question": "Ikaw ay wala pang 18 taong gulang at mayroon kang lisensya sa loob ng walong buwan. Maaari kang magmaneho:",
+          "question": "Ikaw ay wala pang 18 taong gulang at walong buwan ka nang may lisensya. Maaari kang magmaneho:",
           "options": [
             "Sa anumang oras.",
             "Sa pagitan ng alas-5 ng umaga at 11 ng gabi.",
@@ -234,14 +234,14 @@
         },
         {
           "id": 18,
-          "question": "Kapag ikaw ay gumagawa ng isang kaliwang pagliko mula sa isang one-way na kalye papunta sa isang one-way na kalye.",
+          "question": "Saang lane ka dapat magsimulang lumiko pakaliwa mula sa isang one-way na kalye papunta sa isa pang one-way na kalye?",
           "options": [
             "Ang lane na pinakamalapit sa gitna ng kalye.",
-            "Ang malayong kaliwang lane.",
-            "Maaari mong i-liko mula sa anumang lane."
+            "Ang pinakakaliwang lane.",
+            "Maaari kang lumiko mula sa anumang lane."
           ],
           "correctAnswer": 1,
-          "explanation": "Kapag lumiliko pakaliwa mula sa isang one-way patungo sa isa pang one-way na kalye, magsimula sa pinakamalayong kaliwang lane.",
+          "explanation": "Kapag lumiliko pakaliwa mula sa isang one-way patungo sa isa pang one-way na kalye, magsimula sa pinakakaliwang lane.",
           "category": "Pagliko",
           "difficulty": "medium"
         },
@@ -250,8 +250,8 @@
           "question": "Kinakailangan mong abisuhan ang DMV sa pamamagitan ng pagsumite ng Report of Traffic Accident Occurring in California (SR-1) form kung:",
           "options": [
             "Nabigo kang bayaran ang iyong mga bayarin sa pagpaparehistro.",
-            "Ikaw ay kasangkot sa isang banggaan na may higit sa $1,000 na multa.",
-            "Pinayagan mo ang isang lisensyadong drayber mula sa ibang estado upang himukin ang iyong sasakyan."
+            "Ikaw ay nasangkot sa isang banggaan na may higit sa $1,000 na pinsala.",
+            "Pinayagan mo ang isang lisensyadong drayber mula sa ibang estado na imaneho ang iyong sasakyan."
           ],
           "correctAnswer": 1,
           "explanation": "Kinakailangang magsumite ng SR-1 form sa DMV kung ang banggaan ay may pinsalang higit sa $1,000.",
@@ -260,14 +260,14 @@
         },
         {
           "id": 20,
-          "question": "Kailan madulas ang kalsada sa mainit na araw sa panahong umuulan?",
+          "question": "Sa isang mainit na araw, kailan pinakamadulas ang kalsada kapag umulan?",
           "options": [
             "Kapag umulan na nang ilang oras.",
-            "Para sa mga ilang unang minuto.",
+            "Sa unang ilang minuto ng ulan.",
             "Kaagad pagkatapos na tumigil ang pag-ulan."
           ],
           "correctAnswer": 1,
-          "explanation": "Ang kalsada ay pinaka-madulas sa unang ilang minuto ng ulan pagkatapos ng tagtuyot, dahil sa langis at alikabok na lumulutang sa ibabaw.",
+          "explanation": "Ang kalsada ay pinakamadulas sa unang ilang minuto ng ulan pagkatapos ng tagtuyot, dahil sa langis at alikabok na lumulutang sa ibabaw.",
           "category": "Panahon",
           "difficulty": "medium"
         }
@@ -275,9 +275,9 @@
     },
     {
       "id": "tagalog-practice-test-1",
-      "title": "DMV Tagalog Practice Test 1 / DMV Tagalog Pagsasanay na Pagsusulit 1",
+      "title": "DMV Tagalog Practice Test 1 / Pagsasanay na Pagsusulit ng DMV sa Tagalog 1",
       "metaTitle": "DMV Tagalog practice test 1 (Pagsasanay na Pagsusulit)",
-      "description": "California DMV pagsasanay na pagsusulit sa Tagalog. California DMV Tagalog driving test with real practice questions.",
+      "description": "Pagsasanay na pagsusulit ng California DMV sa Tagalog. California DMV Tagalog driving test with real practice questions.",
       "category": "Tagalog Tests / Mga Pagsusulit sa Tagalog",
       "slug": "tagalog-practice-test-1",
       "language": "tl",
@@ -307,7 +307,7 @@
           ],
           "correctAnswer": 1,
           "explanation": "Ang dalawang dobleng dilaw na linya na magkalayo ng 2 talampakan o higit pa ay dapat ituring na hadlang — huwag itong tawirin.",
-          "category": "Markahan ng Daan",
+          "category": "Mga Marka sa Daan",
           "difficulty": "hard"
         },
         {
@@ -318,8 +318,8 @@
             "Lumiko mula sa iyong kasalukuyang lane at huwag pumasok sa lane ng bisikleta.",
             "Maghintay hanggang matapos ang lane ng bisikleta bago lumiko."
           ],
-          "correctAnswer": 1,
-          "explanation": "Kapag lumiliko pakanan, manatili sa iyong lane at huwag pumasok sa lane ng bisikleta hanggang handa ka nang lumiko.",
+          "correctAnswer": 0,
+          "explanation": "Kapag kakanan sa kalyeng may lane ng bisikleta, pumasok muna sa lane ng bisikleta sa loob ng 200 talampakan bago ang panulukan, pagkatapos tiyaking walang paparating na nagbibisikleta, saka lumiko.",
           "category": "Pagliko",
           "difficulty": "medium"
         },
@@ -332,7 +332,7 @@
             "Dapat kang magmaneho ng 65 mph lamang kung ang mga kondisyon sa pagmamaneho ay perpekto."
           ],
           "correctAnswer": 2,
-          "explanation": "Ang naka-post na limitasyon sa bilis ay ang pinakamataas na pinapayagan lamang kung perpekto ang mga kondisyon sa pagmamaneho.",
+          "explanation": "Ang naka-post na limitasyon ang pinakamataas na bilis na pinapayagan, at para lamang ito sa perpektong kondisyon ng pagmamaneho.",
           "category": "Bilis",
           "difficulty": "medium"
         },
@@ -345,7 +345,7 @@
             "Kung ang lugar ay hindi bababa sa dalawampung talampakan ang layo mula sa isang riles ng tren."
           ],
           "correctAnswer": 0,
-          "explanation": "Bawal kailanman pumarada sa isang crosshatched na lugar dahil ito ay para sa access ng mga sasakyan, hindi paradahan.",
+          "explanation": "Bawal kailanman pumarada sa isang crosshatched na lugar. Dapat itong manatiling bakante, halimbawa para sa pagsakay at pagbaba ng mga taong naka-wheelchair.",
           "category": "Paradahan",
           "difficulty": "easy"
         },
@@ -367,17 +367,17 @@
           "question": "Kung ang isang signal ng trapiko ay berde, ngunit hinaharangan ng trapiko ang panulukan, ano ang dapat mong gawin?",
           "options": [
             "Bahagyang pumasok sa panulukan, ayon sa daloy ng trapiko.",
-            "Maghintay at huwag pumasok sa panulukan hanggang ang iyong sasakyan ay tuluyan ng makadaan.",
-            "Magmaneho sa paligid ng trapikong shoulder upang makatulong na mabawasan ang siksikan."
+            "Maghintay at huwag pumasok sa panulukan hanggang ang iyong sasakyan ay tuluyan nang makadaan.",
+            "Dumaan sa shoulder paikot sa trapiko upang makatulong na mabawasan ang siksikan."
           ],
           "correctAnswer": 1,
           "explanation": "Kahit berde ang ilaw, maghintay sa labas ng panulukan hanggang sa may sapat na espasyo para makadaan ka.",
-          "category": "Trapiko Lights",
+          "category": "Mga Ilaw-Trapiko",
           "difficulty": "medium"
         },
         {
           "id": 8,
-          "question": "Sa aling lane dapat ka dapat mapunta kapag lumiliko pakanan?",
+          "question": "Sa aling lane ka dapat mapunta kapag lumiliko pakanan?",
           "options": [
             "Anumang lane na walang trapiko.",
             "Ang lane na pinakamalapit sa kaliwang dulo ng kalsada.",
@@ -394,7 +394,7 @@
           "options": [
             "Sa lahat ng oras.",
             "Sa oras ng paaralan lamang.",
-            "Lamang kapag ang mga bata ay naroroon sa harap ng isang paaralan."
+            "Kapag may mga bata lamang sa harap ng isang paaralan."
           ],
           "correctAnswer": 0,
           "explanation": "Kinakailangang sumunod sa mga bantay sa tawiran sa lahat ng oras.",
@@ -405,12 +405,12 @@
           "id": 10,
           "question": "Alin sa sumusunod ang iligal habang nagmamaneho?",
           "options": [
-            "Magsuot ng headset o earplugs na sumasaklaw sa parehong mga tainga.",
-            "Magsuot ng headset o earplug na sumasaklaw sa isang tainga.",
+            "Pagsusuot ng headset o earplugs na tumatakip sa parehong tainga.",
+            "Pagsusuot ng headset o earplug na tumatakip sa isang tainga.",
             "Paggamit ng cruise control sa mga kalyeng pang-residensyal."
           ],
           "correctAnswer": 0,
-          "explanation": "Iligal ang pagsusuot ng headset o earplugs na sumasaklaw sa parehong tainga habang nagmamaneho.",
+          "explanation": "Iligal ang pagsusuot ng headset o earplugs na tumatakip sa parehong tainga habang nagmamaneho.",
           "category": "Batas DMV",
           "difficulty": "easy"
         },
@@ -420,7 +420,7 @@
           "options": [
             "Simulan ang pagtawid kapag ang sasakyan sa harap mo ay tumatawid sa mga riles.",
             "Maghintay sa mga riles hanggang sa ang stoplight sa panulukan ay naging berde.",
-            "Maghintay hanggang sa ganap mong matawid ang mga riles bago magpatuloy."
+            "Maghintay hanggang sa kaya mo nang ganap na matawid ang mga riles bago magpatuloy."
           ],
           "correctAnswer": 2,
           "explanation": "Huwag magsimulang tumawid sa mga riles maliban kung sigurado kang may sapat na espasyo para lubos itong matawid.",
@@ -431,9 +431,9 @@
           "id": 12,
           "question": "Alin sa sumusunod ang dapat mong gawin kung may bumubuntot sa likod mo?",
           "options": [
-            "Lumipat ng mga lanes at payagan ang tailgater na dumaan.",
+            "Lumipat ng lane at hayaang makalampas ang tailgater.",
             "Bilisan ang iyong takbo para tumugma sa bilis ng sasakyan.",
-            "Tapakan ang mga preno bilang sensyas na ikaw ay gagalaw ng mas mabagal."
+            "Tapakan ang preno bilang senyas na mas mabagal na ang takbo mo."
           ],
           "correctAnswer": 0,
           "explanation": "Kung may bumubuntot sa iyo, lumipat ng lane kung kaya at hayaan silang dumaan.",
@@ -442,11 +442,11 @@
         },
         {
           "id": 13,
-          "question": "Kapag nagmamaneho ka sa limitasyon ng bilis, maaari kang bibigyan ng speeding ticket:",
+          "question": "Kapag nagmamaneho ka sa limitasyon ng bilis, maaari kang bigyan ng speeding ticket:",
           "options": [
             "Kung ang kalsada o kondisyon ng panahon ay nangangailangan ng mas mabagal na bilis.",
-            "Maaari lamang kung ikaw ay papalapit sa isang matalim na kurbada sa kalsada.",
-            "Sa ilalim ng walang pangyayari dahil ito ay palaging ligal."
+            "Kung papalapit ka lamang sa isang matalim na kurbada sa kalsada.",
+            "Hindi kailanman, dahil ito ay palaging ligal."
           ],
           "correctAnswer": 0,
           "explanation": "Maaari kang makatanggap ng speeding ticket kahit nasa limitasyon ng bilis kung ang kondisyon ng kalsada o panahon ay nangangailangan ng mas mabagal na takbo.",
@@ -455,20 +455,20 @@
         },
         {
           "id": 14,
-          "question": "Aling mga ilaw ang dapat gamitin kung nahihirapan ang drayber na makakita ang ibang sasakyan dahil sa alikabok o usok sa daan?",
+          "question": "Aling mga ilaw ang dapat gamitin kung nahihirapan ang drayber na makita ang ibang sasakyan dahil sa alikabok o usok sa daan?",
           "options": [
             "Emergency flashers.",
             "Parking lights.",
             "Headlights."
           ],
           "correctAnswer": 2,
-          "explanation": "Kung nahihirapan makakita ang ibang drayber dahil sa alikabok o usok, dapat mong buksan ang iyong headlights.",
+          "explanation": "Kung nahihirapang makita ng mga drayber ang ibang sasakyan dahil sa alikabok o usok, dapat mong buksan ang iyong headlights.",
           "category": "Headlights",
           "difficulty": "easy"
         },
         {
           "id": 15,
-          "question": "Ano ang ididirekta ng isang dilaw na ilaw ng signal ng trapiko na nagfa-flash sa isang drayber?",
+          "question": "Ano ang ipinag-uutos sa drayber ng kumikislap na dilaw na ilaw-trapiko?",
           "options": [
             "Huminto at magpatuloy kapag pinapayagan ka ng trapiko na magpatuloy nang ligtas.",
             "Magbagal at magpatuloy nang may pag-iingat.",
@@ -476,15 +476,15 @@
           ],
           "correctAnswer": 1,
           "explanation": "Ang kumikislap na dilaw na ilaw ay nangangahulugang magbagal at magpatuloy nang may pag-iingat.",
-          "category": "Trapiko Lights",
+          "category": "Mga Ilaw-Trapiko",
           "difficulty": "easy"
         },
         {
           "id": 16,
           "question": "Ano ang dapat mong gawin kung ang isang taong naglalakad ay nasa tawiran pa nang magsimula nang kumislap ang sign na \"DON'T WALK\" at berde na ang iyong ilaw?",
           "options": [
-            "Maghintay hanggang ang mga taong naglalakad sa kalye ay nakalampas na bago umandar.",
-            "Maghintay hanggang sa ipahiwatig ng mga taong naglalakad na pwede ka ng magpatuloy.",
+            "Maghintay hanggang wala na sa iyong dadaanan ang mga taong naglalakad bago umandar.",
+            "Maghintay hanggang sa ipahiwatig ng mga taong naglalakad na puwede ka nang magpatuloy.",
             "Maghintay hanggang ganap na nakatawid ang mga taong naglalakad sa kalye bago umandar."
           ],
           "correctAnswer": 2,

@@ -37,16 +37,16 @@
       },
       {
         "id": 20,
-        "question": "Kung hindi mo makita ang daan sa unahan habang nagmamaneho dahil sa makapal na ulap-usok (fog) at hindi nakakatulong ang wiper, dapat kang:",
-        "answer": "tuluyang huminto sa gilid ng daan hanggang gumanda ang visibility",
+        "question": "Kung hindi mo makita ang daan sa unahan habang nagmamaneho dahil sa makapal na hamog (fog) at hindi nakakatulong ang wiper, dapat kang:",
+        "answer": "tuluyang umalis sa daan at huminto hanggang gumanda ang visibility",
         "questionEn": "If you are unable to see the road ahead while driving because of heavy fog and your wipers do not help, you should:",
         "answerEn": "pull off the road completely until visibility improves"
       },
       {
         "id": 21,
-        "question": "Ang pula at puting karatulang ito ay nangangahulugang:",
+        "question": "Ang pula at puting karatulang DO NOT ENTER (bawal pumasok) ay nangangahulugang:",
         "answer": "hindi ka maaaring pumasok sa daan mula sa iyong direksyon",
-        "questionEn": "This red and white sign means:",
+        "questionEn": "A red and white DO NOT ENTER sign means:",
         "answerEn": "you may not enter the road from your direction"
       },
       {
@@ -59,9 +59,9 @@
       {
         "id": 23,
         "question": "Tumatawid ka sa isang interseksyon at may papalapit na emergency vehicle na may sirena at kumukurap na ilaw. Dapat kang:",
-        "answer": "gumilid sa kanan sa loob ng interseksyon at huminto",
+        "answer": "magpatuloy hanggang makalampas sa interseksyon, saka gumilid sa kanan at huminto",
         "questionEn": "You are crossing an intersection and an emergency vehicle is approaching with a siren and flashing lights. You should:",
-        "answerEn": "pull to the right in the intersection and stop"
+        "answerEn": "continue through the intersection, pull to the right, and stop"
       },
       {
         "id": 24,
@@ -79,9 +79,9 @@
       },
       {
         "id": 26,
-        "question": "Ang puting karatulang ito ay nangangahulugang:",
+        "question": "Ang puting karatulang hugis X sa tawiran ng riles (RAILROAD CROSSING) ay nangangahulugang:",
         "answer": "tumingin, makinig, at maghandang huminto sa krosing kung kinakailangan",
-        "questionEn": "This white sign means:",
+        "questionEn": "A white X-shaped RAILROAD CROSSING sign means:",
         "answerEn": "look, listen, and prepare to stop at the crossing, if necessary"
       },
       {
@@ -101,7 +101,7 @@
       {
         "id": 29,
         "question": "Ang iyong mga gulong ay dapat nakaturo nang diretso sa unahan, maliban kung ikaw ay:",
-        "answer": "nakaparada sa burol o nakasalubong na driveway",
+        "answer": "nakaparada sa burol o sa nakahilig na driveway",
         "questionEn": "Your wheels should be pointed straight ahead, unless you are:",
         "answerEn": "parked on a hill or sloping driveway"
       },

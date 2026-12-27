@@ -82,7 +82,7 @@
       "options": [
         "A convertible with an adult and two children",
         "A carpool van containing only the driver",
-        "A sport utility vehicle containing an adult, child, and family pet"
+        "A sport utility vehicle containing one adult and a family pet"
       ],
       "correctAnswer": 0,
       "explanation": "Carpool lanes (HOV lanes) can only be used if you have the minimum number of occupants shown on the posted signs. Pets do not count as passengers."
@@ -174,14 +174,14 @@
     {
       "id": 15,
       "image": "/images/traffic-signs/sign-27.webp",
-      "question": "A yellow diamond-shaped sign with a black 'X' and two R's indicates:",
+      "question": "A round yellow sign with a black 'X' and two R's indicates:",
       "options": [
         "Railroad crossing ahead",
         "Rest area ahead",
         "Road closed"
       ],
       "correctAnswer": 0,
-      "explanation": "A yellow diamond with an X and two R's warns of a railroad crossing ahead."
+      "explanation": "A round yellow sign with an X and two R's warns of a railroad crossing ahead."
     },
     {
       "id": 16,
@@ -325,7 +325,7 @@
         "Children playing area"
       ],
       "correctAnswer": 0,
-      "explanation": "A pentagon-shaped fluorescent yellow-green sign with children figures means a school zone is ahead. Reduce speed to 25 mph (CVC §22352) when school is in session."
+      "explanation": "A yellow or fluorescent yellow-green pentagon-shaped sign with children figures means a school zone is ahead. Reduce speed to 25 mph (CVC §22352) when school is in session."
     },
     {
       "id": 28,
@@ -373,7 +373,7 @@
         "Roundabout ahead"
       ],
       "correctAnswer": 0,
-      "explanation": "A circular sign with a U-turn arrow crossed out by a red diagonal line means U-turns are prohibited at this intersection."
+      "explanation": "A white sign with a U-turn arrow crossed out by a red diagonal line means U-turns are prohibited at this intersection."
     },
     {
       "id": 32,
@@ -382,10 +382,10 @@
       "options": [
         "No left turn",
         "Left turn yield on green",
-        "One way only — no left turn"
+        "One way only, no left turn"
       ],
       "correctAnswer": 0,
-      "explanation": "A circular sign with a left-turn arrow crossed out by a red diagonal line means left turns are prohibited at this intersection."
+      "explanation": "A white sign with a left-turn arrow crossed out by a red diagonal line means left turns are prohibited at this intersection."
     },
     {
       "id": 33,
@@ -421,7 +421,7 @@
         "Sharp curve ahead"
       ],
       "correctAnswer": 0,
-      "explanation": "A diamond sign with a curving arrow indicates a winding road ahead — a series of curves in opposite directions. Reduce speed and stay in your lane."
+      "explanation": "A diamond sign with a curving arrow indicates a winding road ahead: a series of curves in opposite directions. Reduce speed and stay in your lane."
     },
     {
       "id": 36,
@@ -456,8 +456,8 @@
         "Don't pass unless it seems safe to do so",
         "Don't pass other vehicles for any reason"
       ],
-      "correctAnswer": 1,
-      "explanation": "A 'Do Not Pass' sign indicates it's unsafe to pass in that area. Only pass when it's clearly safe and legal."
+      "correctAnswer": 2,
+      "explanation": "A DO NOT PASS sign means you may not pass other vehicles in that area, even if the road ahead looks clear."
     }
   ]
 }

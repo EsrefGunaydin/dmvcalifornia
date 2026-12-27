@@ -44,9 +44,9 @@
       },
       {
         "id": 21,
-        "question": "Bu kırmızı ve beyaz işaret şu anlama gelir:",
+        "question": "Kırmızı beyaz DO NOT ENTER (Girilmez) tabelası şu anlama gelir:",
         "answer": "kendi yönünüzden yola giremezsiniz",
-        "questionEn": "This red and white sign means:",
+        "questionEn": "A red and white DO NOT ENTER sign means:",
         "answerEn": "you may not enter the road from your direction"
       },
       {
@@ -58,10 +58,10 @@
       },
       {
         "id": 23,
-        "question": "Bir kavşaktan geçerken siren ve yanıp sönen ışıklarla bir acil durum aracı yaklaşıyor. Şunu yapmalısınız:",
-        "answer": "kavşakta sağa çekip durmalısınız",
+        "question": "Bir kavşaktan geçerken siren ve yanıp sönen ışıklarla bir acil durum aracı yaklaşıyor. Ne yapmalısınız?",
+        "answer": "kavşağı geçin, sonra sağa çekilip durun",
         "questionEn": "You are crossing an intersection and an emergency vehicle is approaching with a siren and flashing lights. You should:",
-        "answerEn": "pull to the right in the intersection and stop"
+        "answerEn": "continue through the intersection, pull to the right, and stop"
       },
       {
         "id": 24,
@@ -79,9 +79,9 @@
       },
       {
         "id": 26,
-        "question": "Bu beyaz işaret şu anlama gelir:",
+        "question": "Beyaz, X şeklindeki RAILROAD CROSSING (demiryolu geçidi) tabelası şu anlama gelir:",
         "answer": "geçitte bakın, dinleyin ve gerekirse durmaya hazırlanın",
-        "questionEn": "This white sign means:",
+        "questionEn": "A white X-shaped RAILROAD CROSSING sign means:",
         "answerEn": "look, listen, and prepare to stop at the crossing, if necessary"
       },
       {

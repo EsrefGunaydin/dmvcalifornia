@@ -2,9 +2,9 @@
   "quizzes": [
     {
       "id": "vietnamese-simulator-test",
-      "title": "DMV Vietnamese Simulator Test / DMV Bài Thi Mô Phỏng Tiếng Việt",
+      "title": "DMV Vietnamese Simulator Test / Bài Thi Mô Phỏng DMV Tiếng Việt",
       "metaTitle": "DMV Vietnamese simulator test (Bài Thi Mô Phỏng)",
-      "description": "California DMV bài thi mô phỏng bằng tiếng Việt. California DMV Vietnamese driving test with real practice questions from official DMV sample tests.",
+      "description": "Bài thi mô phỏng của DMV California bằng tiếng Việt. California DMV Vietnamese driving test with real practice questions from official DMV sample tests.",
       "category": "Vietnamese Tests / Bài Thi Tiếng Việt",
       "slug": "vietnamese-simulator-test",
       "language": "vi",
@@ -13,14 +13,14 @@
       "questions": [
         {
           "id": 1,
-          "question": "Khi nào được phép lái xe ra khỏi làn đường để vượt xe khác?",
+          "question": "Khi nào được phép lái xe ra khỏi phần đường trải nhựa để vượt xe khác?",
           "options": [
             "Nếu xe đằng trước đang rẽ trái.",
             "Trường hợp đó không hợp pháp trong bất kỳ điều kiện nào.",
             "Nếu có từ hai làn đường một chiều trở lên."
           ],
-          "correctAnswer": 2,
-          "explanation": "Được phép lái xe ra khỏi làn đường để vượt xe khác nếu có từ hai làn đường một chiều trở lên.",
+          "correctAnswer": 1,
+          "explanation": "Không bao giờ được phép lái xe ra khỏi phần đường trải nhựa để vượt xe khác, trong bất kỳ điều kiện nào.",
           "category": "Vượt xe",
           "difficulty": "medium"
         },
@@ -43,10 +43,10 @@
           "options": [
             "Bánh trước và bánh sau đang chạm vào lề đường liền kề.",
             "Xe cách các xe khác ít nhất hai feet.",
-            "Bánh trước và bánh sau cách lề đường 18 inch."
+            "Bánh trước và bánh sau cách lề đường không quá 18 inch."
           ],
           "correctAnswer": 2,
-          "explanation": "Khi đỗ xe song song đúng cách, bánh trước và bánh sau phải cách lề đường 18 inch.",
+          "explanation": "Khi đỗ xe song song đúng cách, bánh trước và bánh sau phải cách lề đường không quá 18 inch.",
           "category": "Đậu xe",
           "difficulty": "medium"
         },
@@ -65,14 +65,14 @@
         },
         {
           "id": 5,
-          "question": "Bạn nên chuyển từ đèn pha sang đèn cốt khi đến gần xe đang đi về phía mình bao nhiêu feet?",
+          "question": "Bạn nên chuyển từ đèn pha (chiếu xa) sang đèn cốt (chiếu gần) khi còn cách xe đang chạy ngược chiều về phía mình bao nhiêu feet?",
           "options": [
             "700 feet.",
             "900 feet.",
             "500 feet."
           ],
-          "correctAnswer": 1,
-          "explanation": "Bạn nên chuyển từ đèn pha sang đèn cốt khi đến gần xe đang đi về phía mình trong khoảng 900 feet.",
+          "correctAnswer": 2,
+          "explanation": "Bạn phải chuyển từ đèn pha (chiếu xa) sang đèn cốt (chiếu gần) khi cách xe đang chạy ngược chiều về phía mình trong vòng 500 feet.",
           "category": "Đèn xe",
           "difficulty": "medium"
         },
@@ -81,11 +81,11 @@
           "question": "Ai có thể đỗ xe hợp pháp bên cạnh lề đường sơn màu xanh?",
           "options": [
             "Một người nào đó đang đón hoặc trả khách tại địa điểm đó.",
-            "Người khuyết tật có biển hiệu hoặc biển số xe đặc biệt dành cho người khuyết tật.",
-            "Một người sẽ chỉ được đỗ ở lề đường trong vòng ít hơn 15 phút."
+            "Người khuyết tật có thẻ đỗ xe hoặc biển số xe đặc biệt dành cho người khuyết tật.",
+            "Một người sẽ đỗ xe ở lề đường dưới 15 phút."
           ],
           "correctAnswer": 1,
-          "explanation": "Lề đường sơn màu xanh chỉ dành cho người khuyết tật có biển hiệu hoặc biển số xe đặc biệt.",
+          "explanation": "Lề đường sơn màu xanh chỉ dành cho người khuyết tật có thẻ đỗ xe hoặc biển số xe đặc biệt.",
           "category": "Đậu xe",
           "difficulty": "easy"
         },
@@ -106,8 +106,8 @@
           "id": 8,
           "question": "Điều nào sau đây là yêu cầu thuộc Luật Tốc độ Căn bản của California?",
           "options": [
-            "Luôn lái xe trong giới hạn tốc độ dù trong bất kể điều kiện nào.",
-            "Đồng nhất tốc độ của bạn với tốc độ giao thông xung quanh.",
+            "Luôn lái xe đúng bằng tốc độ giới hạn, bất kể điều kiện nào.",
+            "Giữ tốc độ của bạn bằng với tốc độ giao thông xung quanh.",
             "Không bao giờ lái xe nhanh hơn mức an toàn đối với điều kiện hiện tại."
           ],
           "correctAnswer": 2,
@@ -119,7 +119,7 @@
           "id": 9,
           "question": "Bạn phải thông báo cho DMV trong vòng 5 ngày, nếu bạn:",
           "options": [
-            "Nhận lỗi vi phạm giao thông.",
+            "Nhận giấy phạt vi phạm giao thông.",
             "Bán hoặc chuyển nhượng quyền sở hữu xe của bạn.",
             "Sơn xe của bạn thành một màu khác."
           ],
@@ -134,7 +134,7 @@
           "options": [
             "Chỉ nhìn chằm chằm vào phần giữa đường.",
             "Luôn di chuyển mắt để quan sát xung quanh.",
-            "Sử dụng đèn pha trong sương mù."
+            "Sử dụng đèn chiếu xa trong sương mù."
           ],
           "correctAnswer": 1,
           "explanation": "Thực hành lái xe an toàn là luôn di chuyển mắt để quan sát xung quanh.",
@@ -143,7 +143,7 @@
         },
         {
           "id": 11,
-          "question": "Bạn nên làm gì khi đến giao lộ có người điều khiển xe lăn đã đi vào phần đường dành cho người đi bộ qua đường?",
+          "question": "Bạn nên làm gì khi đến giao lộ mà có người điều khiển xe lăn có động cơ đã đi vào phần đường dành cho người đi bộ qua đường?",
           "options": [
             "Tiếp tục dừng lại phía sau vạch sang đường cho đến khi xe lăn có động cơ kết thúc việc sang đường an toàn.",
             "Nhận quyền ưu tiên nếu xe lăn có động cơ dừng ở lối dành cho người đi bộ qua đường.",
@@ -160,7 +160,7 @@
           "options": [
             "Xe có hệ thống phanh khẩn cấp lớn và mạnh mẽ, giúp xe có khả năng dừng lại nhanh chóng.",
             "Xe có những điểm mù lớn, khiến tài xế xe tải khó nhìn thấy các phương tiện khác.",
-            "Xe kết cấu từ nhiều rơ-moóc, giúp xe cơ động hơn so với các phương tiện chở khách."
+            "Xe được ghép từ nhiều rơ-moóc, giúp xe cơ động hơn so với xe hơi thông thường."
           ],
           "correctAnswer": 1,
           "explanation": "Xe tải cỡ lớn có những điểm mù lớn, khiến tài xế xe tải khó nhìn thấy các phương tiện khác.",
@@ -172,7 +172,7 @@
           "question": "Một trong những nguyên nhân phổ biến nhất gây ra va chạm giao thông là gì?",
           "options": [
             "Chú ý đến không gian xung quanh bạn.",
-            "Luồng lượng giao thông cải thiện hơn.",
+            "Giao thông lưu thông tốt hơn.",
             "Người lái xe mất tập trung."
           ],
           "correctAnswer": 2,
@@ -185,7 +185,7 @@
           "question": "Bất kỳ người lái xe nào cố tình bỏ trốn hoặc cố gắng trốn tránh người thi hành luật pháp, mà trong trường hợp đó có một người bị thương nặng, sẽ phải:",
           "options": [
             "Bị giam trong nhà tù tiểu bang lên đến bảy năm.",
-            "Mức phạt dưới $1.000.",
+            "Nộp phạt dưới $1.000.",
             "Tham gia lớp học kiềm chế cơn tức giận."
           ],
           "correctAnswer": 0,
@@ -199,10 +199,10 @@
           "options": [
             "Giành quyền ưu tiên trước luồng giao thông đang tới.",
             "Rẽ ngay lập tức nếu không có người đi bộ.",
-            "Nhường quyền ưu tiên cho bất kỳ xe nào đang đến gần và đủ khả năng gây nguy hiểm."
+            "Nhường quyền ưu tiên cho bất kỳ xe nào đang đến đủ gần để gây nguy hiểm."
           ],
           "correctAnswer": 2,
-          "explanation": "Khi rẽ trái, bạn phải nhường quyền ưu tiên cho bất kỳ xe nào đang đến gần và đủ khả năng gây nguy hiểm.",
+          "explanation": "Khi rẽ trái, bạn phải nhường quyền ưu tiên cho bất kỳ xe nào đang đến đủ gần để gây nguy hiểm.",
           "category": "Quyền ưu tiên",
           "difficulty": "medium"
         },
@@ -211,11 +211,11 @@
           "question": "Ngoài việc cài phanh, bạn nên làm gì khi đỗ xe trên dốc?",
           "options": [
             "Đảm bảo bánh xe phía trước song song với vỉa hè.",
-            "Đảm bảo rằng xe của bạn ở trạng thái \"tự do\".",
-            "Đảm bảo rằng xe của bạn đang ở vị trí \"đỗ\" hoặc vào số."
+            "Đảm bảo rằng xe của bạn ở số \"N\" (số mo).",
+            "Đảm bảo rằng xe của bạn đang ở số \"P\" (đỗ) hoặc đã vào số."
           ],
           "correctAnswer": 2,
-          "explanation": "Khi đỗ xe trên dốc, ngoài việc cài phanh, bạn nên đảm bảo xe ở vị trí \"đỗ\" hoặc vào số.",
+          "explanation": "Khi đỗ xe trên dốc, ngoài việc cài phanh, bạn nên đảm bảo xe ở số \"P\" (đỗ) hoặc đã vào số.",
           "category": "Đậu xe",
           "difficulty": "medium"
         },
@@ -247,20 +247,20 @@
         },
         {
           "id": 19,
-          "question": "Bạn phải thông báo cho DMV bằng cách nộp biểu mẫu Báo cáo Xảy ra Tai nạn Giao thông ở California (SR-1) nếu:",
+          "question": "Bạn phải thông báo cho DMV bằng cách nộp biểu mẫu Báo cáo Tai nạn Giao thông Xảy ra ở California (SR-1) nếu:",
           "options": [
             "Bạn đã cho phép một tài xế có giấy phép từ tiểu bang khác lái xe của bạn.",
-            "Bạn đã tham gia vào một vụ va chạm gây ra thiệt hại hơn $1.000.",
+            "Bạn có liên quan đến một vụ va chạm gây ra thiệt hại hơn $1.000.",
             "Bạn không thanh toán được phí đăng ký."
           ],
           "correctAnswer": 1,
-          "explanation": "Bạn phải nộp biểu mẫu SR-1 nếu tham gia vào vụ va chạm gây ra thiệt hại hơn $1.000.",
+          "explanation": "Bạn phải nộp biểu mẫu SR-1 nếu liên quan đến một vụ va chạm gây ra thiệt hại hơn $1.000.",
           "category": "Luật DMV",
           "difficulty": "medium"
         },
         {
           "id": 20,
-          "question": "Trong một ngày nắng nóng, ở lượng mưa là bao nhiêu sẽ khiến đường trở nên trơn trượt?",
+          "question": "Vào một ngày nắng nóng, khi trời mưa thì đường trơn trượt nhất vào lúc nào?",
           "options": [
             "Khi trời đã mưa được vài giờ.",
             "Trong vài phút đầu tiên.",
@@ -286,27 +286,27 @@
         },
         {
           "id": 22,
-          "question": "Bạn phải thông báo cho DMV bằng cách nộp biểu mẫu Báo cáo Xảy ra Tai nạn Giao thông ở California (SR-1) nếu:",
+          "question": "Bạn phải thông báo cho DMV bằng cách nộp biểu mẫu Báo cáo Tai nạn Giao thông Xảy ra ở California (SR-1) nếu:",
           "options": [
-            "Xe của bạn không đạt yêu cầu trong chương trình kiểm tra khói bụi.",
-            "Bạn đã tham gia vào một vụ va chạm có gây ra thương tích.",
+            "Xe của bạn không đạt yêu cầu kiểm tra khí thải (smog check).",
+            "Bạn có liên quan đến một vụ va chạm có gây ra thương tích.",
             "Bạn thay đổi công ty bảo hiểm."
           ],
           "correctAnswer": 1,
-          "explanation": "Bạn phải nộp biểu mẫu SR-1 nếu tham gia vào vụ va chạm có gây ra thương tích.",
+          "explanation": "Bạn phải nộp biểu mẫu SR-1 nếu liên quan đến một vụ va chạm có gây ra thương tích.",
           "category": "Luật DMV",
           "difficulty": "medium"
         },
         {
           "id": 23,
-          "question": "Điều gì được biểu thị bằng bộ hai đường đôi màu vàng cách nhau hơn 2 feet?",
+          "question": "Hai bộ vạch đôi màu vàng liền nét cách nhau từ 2 feet trở lên biểu thị điều gì?",
           "options": [
             "Các làn đường di chuyển cùng chiều.",
             "Rào chắn.",
-            "Làn đường cho xe chở nhiều người/Làn đường dành cho xe cộ đông đúc (HOV)."
+            "Làn đường cho xe chở nhiều người (carpool/HOV)."
           ],
-          "correctAnswer": 2,
-          "explanation": "Bộ hai đường đôi màu vàng cách nhau hơn 2 feet biểu thị làn đường HOV (xe chở nhiều người).",
+          "correctAnswer": 1,
+          "explanation": "Hai bộ vạch đôi màu vàng liền nét cách nhau từ 2 feet trở lên được coi là một rào chắn. Không được lái xe trên hoặc băng qua các vạch này.",
           "category": "Vạch đường",
           "difficulty": "medium"
         },
@@ -318,8 +318,8 @@
             "Chờ đến khi đi hết làn đường dành cho xe đạp, sau đó rẽ.",
             "Rẽ khỏi làn đường hiện tại của bạn và không đi vào làn đường dành cho xe đạp."
           ],
-          "correctAnswer": 2,
-          "explanation": "Khi muốn rẽ phải ở ngã tư có làn đường xe đạp, bạn nên nhập vào làn đường xe đạp trước khi rẽ. Lưu ý: Đáp án chính thức của DMV là nhập vào làn đường dành cho xe đạp trước khi rẽ.",
+          "correctAnswer": 0,
+          "explanation": "Khi rẽ phải ở nơi có làn đường dành cho xe đạp, bạn phải nhập vào làn đường đó trong vòng 200 feet trước ngã tư rồi mới rẽ, sau khi đã kiểm tra xem có người đi xe đạp hay không.",
           "category": "Rẽ xe",
           "difficulty": "medium"
         },
@@ -332,20 +332,20 @@
             "Bạn chỉ được lái xe với tốc độ 65 dặm/giờ nếu điều kiện lái lý tưởng."
           ],
           "correctAnswer": 2,
-          "explanation": "Giới hạn tốc độ 65 dặm/giờ chỉ áp dụng khi điều kiện lái lý tưởng.",
+          "explanation": "65 dặm/giờ là tốc độ tối đa, và bạn chỉ được chạy ở tốc độ đó khi điều kiện lái xe lý tưởng.",
           "category": "Tốc độ",
           "difficulty": "medium"
         },
         {
           "id": 26,
-          "question": "Khi nào được phép đỗ xe trong khu vực cắt ngang (đường chéo)?",
+          "question": "Khi nào được phép đỗ xe trong khu vực có vạch kẻ chéo?",
           "options": [
-            "Không bao giờ được phép đỗ xe ở khu vực có đường chéo.",
+            "Không bao giờ được phép đỗ xe ở khu vực có vạch kẻ chéo.",
             "Nếu khu vực này cách đường ray xe lửa ít nhất 20 feet.",
             "Nếu khu vực được đặt biển báo là làn đường dành cho xe đạp, trừ trường hợp có biển báo khác."
           ],
           "correctAnswer": 0,
-          "explanation": "Không bao giờ được phép đỗ xe ở khu vực có đường chéo.",
+          "explanation": "Không bao giờ được phép đỗ xe ở khu vực có vạch kẻ chéo.",
           "category": "Đậu xe",
           "difficulty": "easy"
         },
@@ -354,11 +354,11 @@
           "question": "Bạn nên làm gì nếu điện thoại di động đổ chuông và bạn không có thiết bị rảnh tay?",
           "options": [
             "Nghe điện thoại và trao đổi ngắn gọn.",
-            "Không nghe điện thoại và chuyển tin nhắn vào hộp thư thoại.",
+            "Không nghe điện thoại và để cuộc gọi chuyển vào hộp thư thoại.",
             "Nghe điện thoại nếu bạn đang dừng ở đèn đỏ."
           ],
           "correctAnswer": 1,
-          "explanation": "Nếu không có thiết bị rảnh tay, bạn không nên nghe điện thoại và để tin nhắn chuyển vào hộp thư thoại.",
+          "explanation": "Nếu không có thiết bị rảnh tay, bạn không nên nghe điện thoại và hãy để cuộc gọi chuyển vào hộp thư thoại.",
           "category": "Mất tập trung",
           "difficulty": "easy"
         },
@@ -390,14 +390,14 @@
         },
         {
           "id": 30,
-          "question": "Khi nào bạn bắt buộc phải tuân theo chỉ dẫn của người điều hướng giao thông?",
+          "question": "Khi nào bạn bắt buộc phải tuân theo chỉ dẫn của người hướng dẫn qua đường ở trường học (crossing guard)?",
           "options": [
             "Tại mọi thời điểm.",
             "Chỉ khi trẻ em có mặt trước trường học.",
             "Chỉ trong giờ học."
           ],
           "correctAnswer": 0,
-          "explanation": "Bạn phải tuân theo chỉ dẫn của người điều hướng giao thông tại mọi thời điểm.",
+          "explanation": "Bạn phải tuân theo chỉ dẫn của người hướng dẫn qua đường ở trường học tại mọi thời điểm.",
           "category": "Luật giao thông",
           "difficulty": "easy"
         },
@@ -407,10 +407,10 @@
           "options": [
             "Đeo tai nghe hoặc nút bịt tai bịt cả hai tai.",
             "Đeo tai nghe hoặc nút bịt tai bịt một bên tai.",
-            "Sử dụng hệ thống kiểm soát hành trình đối với đường khu phố dân cư."
+            "Sử dụng hệ thống kiểm soát hành trình trên đường trong khu dân cư."
           ],
           "correctAnswer": 0,
-          "explanation": "Vi phạm luật khi lái xe nếu đeo tai nghe hoặc nút bịt tai bịt cả hai tai.",
+          "explanation": "Đeo tai nghe hoặc nút bịt tai bịt cả hai tai khi lái xe là vi phạm luật.",
           "category": "Luật pháp",
           "difficulty": "easy"
         },
@@ -418,12 +418,12 @@
           "id": 32,
           "question": "Bạn nên làm gì khi luồng giao thông di chuyển chậm và đông đúc, và bạn phải băng qua đường sắt để đến ngã tư sắp tới?",
           "options": [
-            "Bắt đầu sang đường khi xe phía trước băng qua đường rầy.",
+            "Bắt đầu băng qua đường ray khi xe phía trước đang băng qua.",
             "Chờ trên đường ray cho đến khi đèn giao thông ở ngã tư chuyển sang xanh.",
-            "Chờ đến khi bạn có thể sang phía bên kia đường rầy trước khi đi tiếp."
+            "Chờ đến khi bạn có thể băng qua hoàn toàn đường ray rồi mới đi tiếp."
           ],
           "correctAnswer": 2,
-          "explanation": "Bạn phải chờ đến khi có thể băng qua hoàn toàn phía bên kia đường rầy trước khi đi tiếp, không được dừng trên đường sắt.",
+          "explanation": "Bạn phải chờ đến khi có thể băng qua hoàn toàn đường ray rồi mới đi tiếp, không được dừng trên đường ray.",
           "category": "Đường sắt",
           "difficulty": "medium"
         },
@@ -442,10 +442,10 @@
         },
         {
           "id": 34,
-          "question": "Khi bạn đang lái xe vượt quá tốc độ, bạn có thể bị phạt lỗi chạy quá tốc độ:",
+          "question": "Khi bạn đang lái xe trong giới hạn tốc độ, bạn có thể bị phạt lỗi chạy quá tốc độ:",
           "options": [
             "Nếu điều kiện đường xá hoặc thời tiết yêu cầu tốc độ chậm hơn.",
-            "Trong mọi trường hợp vì trường hợp đó luôn luôn hợp pháp.",
+            "Không có trường hợp nào, vì việc đó luôn luôn hợp pháp.",
             "Chỉ khi bạn đang đến gần một khúc cua gấp trên đường."
           ],
           "correctAnswer": 0,
@@ -459,10 +459,10 @@
           "options": [
             "Đèn đỗ xe.",
             "Đèn nháy khẩn cấp.",
-            "Đèn pha."
+            "Đèn chiếu sáng phía trước (headlights)."
           ],
-          "correctAnswer": 1,
-          "explanation": "Trong trường hợp khói bụi bay qua đường, nên sử dụng đèn nháy khẩn cấp để các xe khác có thể nhìn thấy bạn.",
+          "correctAnswer": 2,
+          "explanation": "Khi khói hoặc bụi bay qua đường làm bạn khó nhìn thấy các xe khác, bạn phải bật đèn chiếu sáng phía trước (headlights).",
           "category": "Đèn xe",
           "difficulty": "medium"
         },
@@ -474,8 +474,8 @@
             "Giảm tốc độ và đi tiếp một cách thận trọng.",
             "Dừng lại và chờ tín hiệu đèn xanh nhấp nháy."
           ],
-          "correctAnswer": 0,
-          "explanation": "Đèn tín hiệu giao thông màu vàng nhấp nháy yêu cầu người lái xe giảm tốc độ và đi tiếp một cách thận trọng. Lưu ý: Theo đáp án DMV, người lái cần dừng lại nếu cần thiết và đi tiếp khi an toàn.",
+          "correctAnswer": 1,
+          "explanation": "Đèn vàng nhấp nháy có nghĩa là bạn phải giảm tốc độ và đi tiếp một cách thận trọng. Bạn không bắt buộc phải dừng lại.",
           "category": "Đèn tín hiệu",
           "difficulty": "medium"
         },
@@ -487,8 +487,8 @@
             "Chờ đến khi người đi bộ báo hiệu rằng bạn có thể đi tiếp.",
             "Chờ đến khi người đi bộ sang phía bên kia đường trước khi đi tiếp."
           ],
-          "correctAnswer": 0,
-          "explanation": "Bạn phải chờ đến khi người đi bộ đi ra khỏi phần đường của bạn trước khi đi tiếp.",
+          "correctAnswer": 2,
+          "explanation": "Bạn phải chờ đến khi người đi bộ sang hẳn phía bên kia đường rồi mới đi tiếp, dù đèn của bạn đã xanh.",
           "category": "Người đi bộ",
           "difficulty": "easy"
         },
@@ -496,12 +496,12 @@
           "id": 38,
           "question": "Khi nào một người được phép lái xe cùng đồ uống có cồn đã mở nắp?",
           "options": [
-            "Nếu thùng hàng để trong thùng xe.",
-            "Nếu thùng chứa ở trong thùng xe.",
-            "Nếu thùng hàng ở dưới ghế trước."
+            "Nếu chai hoặc lon ở trong hộc đựng đồ (glove compartment).",
+            "Nếu chai hoặc lon ở trong cốp xe.",
+            "Nếu chai hoặc lon ở dưới ghế trước."
           ],
           "correctAnswer": 1,
-          "explanation": "Một người chỉ được phép lái xe cùng đồ uống có cồn đã mở nắp nếu thùng chứa ở trong thùng xe (cốp xe).",
+          "explanation": "Một người chỉ được phép lái xe cùng đồ uống có cồn đã mở nắp nếu chai hoặc lon ở trong cốp xe.",
           "category": "Luật pháp",
           "difficulty": "medium"
         }
@@ -511,7 +511,7 @@
       "id": "vietnamese-practice-test-1",
       "slug": "vietnamese-practice-test-1",
       "language": "vi",
-      "title": "DMV Vietnamese Practice Test 1 / Bài thi thực hành DMV tiếng Việt 1",
+      "title": "DMV Vietnamese Practice Test 1 / Bài thi thử DMV tiếng Việt 1",
       "metaTitle": "DMV Vietnamese practice test 1 (bài thi thực hành)",
       "description": "Quy tắc giao thông, biển báo, đỗ xe — California DMV.",
       "category": "Vietnamese / Tiếng Việt",
@@ -551,8 +551,8 @@
             "20 mph",
             "15 mph"
           ],
-          "correctAnswer": 2,
-          "explanation": "Trong khu vực trường học khi có trẻ em, tốc độ tối đa là 15 mph.",
+          "correctAnswer": 0,
+          "explanation": "Trong khu vực trường học khi có trẻ em, tốc độ tối đa là 25 mph, trừ khi có biển báo khác.",
           "category": "Tốc độ"
         },
         {
@@ -629,14 +629,14 @@
         },
         {
           "id": 10,
-          "question": "Vạch kẻ đường màu trắng liền có nghĩa là gì?",
+          "question": "Hai vạch kẻ đường màu trắng liền song song (vạch trắng đôi) có nghĩa là gì?",
           "options": [
             "Có thể vượt qua cẩn thận",
             "Không nên vượt qua",
             "Không được vượt qua"
           ],
           "correctAnswer": 2,
-          "explanation": "Vạch trắng liền có nghĩa là không được vượt qua.",
+          "explanation": "Vạch trắng đôi liền có nghĩa là không được vượt qua. Hãy chờ đến khi có vạch trắng đứt đoạn rồi mới chuyển làn.",
           "category": "Vạch kẻ đường"
         },
         {
@@ -668,11 +668,11 @@
           "question": "Theo luật California, bạn phải bật đèn pha khi nào?",
           "options": [
             "Chỉ vào ban đêm",
-            "Từ hoàng hôn đến bình minh và khi tầm nhìn dưới 1.000 feet",
+            "Từ 30 phút sau khi mặt trời lặn đến 30 phút trước khi mặt trời mọc và khi tầm nhìn dưới 1.000 feet",
             "Chỉ trong thời tiết xấu"
           ],
           "correctAnswer": 1,
-          "explanation": "Theo luật California, phải bật đèn pha từ hoàng hôn đến bình minh và khi tầm nhìn dưới 1.000 feet.",
+          "explanation": "Theo luật California, phải bật đèn pha từ 30 phút sau khi mặt trời lặn đến 30 phút trước khi mặt trời mọc và khi tầm nhìn dưới 1.000 feet.",
           "category": "Đèn xe"
         },
         {
@@ -749,7 +749,7 @@
         },
         {
           "id": 20,
-          "question": "Đèn xanh giao thông có nghĩa là gì?",
+          "question": "Đèn giao thông màu xanh có nghĩa là gì?",
           "options": [
             "Bắt buộc phải đi",
             "Được phép đi nếu đường an toàn",
@@ -765,9 +765,9 @@
       "id": "vietnamese-practice-test-2",
       "slug": "vietnamese-practice-test-2",
       "language": "vi",
-      "title": "DMV Vietnamese Practice Test 2 / Bài thi thực hành DMV tiếng Việt 2",
+      "title": "DMV Vietnamese Practice Test 2 / Bài thi thử DMV tiếng Việt 2",
       "metaTitle": "DMV Vietnamese practice test 2 (bài thi thực hành)",
-      "description": "Rượu bia lái xe, khẩn cấp, đường cao tốc — California DMV.",
+      "description": "Rượu bia và lái xe, tình huống khẩn cấp, đường cao tốc. California DMV.",
       "category": "Vietnamese / Tiếng Việt",
       "difficulty": "medium",
       "timeLimit": 25,
@@ -783,7 +783,7 @@
           ],
           "correctAnswer": 1,
           "explanation": "Giới hạn nồng độ cồn trong máu (BAC) hợp pháp cho lái xe từ 21 tuổi trở lên là 0.08%.",
-          "category": "Rượu bia lái xe"
+          "category": "Rượu bia và lái xe"
         },
         {
           "id": 2,
@@ -819,13 +819,13 @@
           ],
           "correctAnswer": 1,
           "explanation": "Đối với lái xe thương mại, giới hạn BAC tối đa là 0.04%.",
-          "category": "Rượu bia lái xe"
+          "category": "Rượu bia và lái xe"
         },
         {
           "id": 5,
           "question": "Dây an toàn là bắt buộc cho:",
           "options": [
-            "Chỉ lái xe và hành khách trước",
+            "Chỉ người lái xe và hành khách ghế trước",
             "Chỉ trẻ em",
             "Tất cả hành khách trong xe"
           ],
@@ -951,7 +951,7 @@
           ],
           "correctAnswer": 2,
           "explanation": "Tại California, lái xe dưới 21 tuổi bị coi là vi phạm nếu BAC đạt 0.01% trở lên.",
-          "category": "Rượu bia lái xe"
+          "category": "Rượu bia và lái xe"
         },
         {
           "id": 16,
@@ -969,24 +969,24 @@
           "id": 17,
           "question": "Khi lái xe trong sương mù dày, bạn phải:",
           "options": [
-            "Bật đèn pha cao để nhìn rõ hơn",
-            "Giảm tốc và dùng đèn pha thấp hoặc đèn sương mù",
+            "Bật đèn chiếu xa để nhìn rõ hơn",
+            "Giảm tốc và dùng đèn chiếu gần, có thể bật thêm đèn sương mù",
             "Tăng tốc để thoát nhanh"
           ],
           "correctAnswer": 1,
-          "explanation": "Khi lái xe trong sương mù dày, hãy giảm tốc độ và dùng đèn pha thấp hoặc đèn sương mù thay vì đèn pha cao.",
+          "explanation": "Khi lái xe trong sương mù dày, hãy giảm tốc độ và dùng đèn chiếu gần thay vì đèn chiếu xa. Có thể bật thêm đèn sương mù, nhưng không được chỉ dùng đèn sương mù.",
           "category": "Thời tiết"
         },
         {
           "id": 18,
           "question": "Bạn phải nhường đường cho người đi bộ:",
           "options": [
-            "Chỉ tại vạch qua đường có vạch kẻ",
+            "Chỉ tại lối qua đường có vạch kẻ",
             "Chỉ khi đèn cho phép người đi bộ",
-            "Tại tất cả vạch qua đường, có hoặc không có vạch kẻ"
+            "Tại tất cả lối qua đường, có hoặc không có vạch kẻ"
           ],
           "correctAnswer": 2,
-          "explanation": "Bạn phải nhường đường cho người đi bộ tại tất cả các vạch qua đường, dù có hay không có vạch kẻ.",
+          "explanation": "Bạn phải nhường đường cho người đi bộ tại tất cả các lối qua đường, dù có hay không có vạch kẻ.",
           "category": "Người đi bộ"
         },
         {
@@ -1003,7 +1003,7 @@
         },
         {
           "id": 20,
-          "question": "Rượu bia có thể được vận chuyển hợp pháp ở đâu trong xe?",
+          "question": "Rượu bia đã mở nắp có thể được vận chuyển hợp pháp ở đâu trong xe?",
           "options": [
             "Ghế sau",
             "Hộc để đồ",
@@ -1011,7 +1011,7 @@
           ],
           "correctAnswer": 2,
           "explanation": "Rượu bia đã mở nắp chỉ được phép vận chuyển hợp pháp trong cốp xe.",
-          "category": "Rượu bia lái xe"
+          "category": "Rượu bia và lái xe"
         }
       ]
     }

@@ -80,7 +80,7 @@
           "id": 6,
           "question": "Roadways are the most slippery:",
           "options": [
-            "After it has been raining for awhile",
+            "After it has been raining for a while",
             "During a heavy downpour",
             "The first rain after a dry spell"
           ],
@@ -104,7 +104,7 @@
         },
         {
           "id": 8,
-          "question": "With a Class C drivers license a person may drive:",
+          "question": "With a Class C driver license a person may drive:",
           "options": [
             "A vehicle pulling two trailers",
             "Any 3-axle vehicle regardless of the weight",
@@ -459,7 +459,7 @@
           "options": [
             "Increase your chances of an accident",
             "Help prevent traffic congestion",
-            "Get you to your destination much faster and safer"
+            "Get to your destination much faster and safer"
           ],
           "correctAnswer": 0,
           "explanation": "Continually passing other cars and weaving between lanes increases your chances of a collision.",
@@ -553,7 +553,7 @@
             "You can frustrate the other drivers and make them angry"
           ],
           "correctAnswer": 2,
-          "explanation": "Tailgating can frustrate other drivers, provoke road rage, and increases your risk of a rear-end collision.",
+          "explanation": "Tailgating can frustrate other drivers, provoke road rage, and increase your risk of a rear-end collision.",
           "category": "Lanes, Turns & Passing",
           "difficulty": "medium"
         },
@@ -640,7 +640,7 @@
     {
       "id": "dmv-simulation-test-1",
       "title": "California DMV Simulation Test #1",
-      "description": "Full-length California DMV practice test 2025 with 46 questions. This simulation mimics the real DMV written test online California format. Pass with 83% (38/46 correct) to prepare for your official DMV Class C practice test.",
+      "description": "Full-length California DMV practice test 2026 with 46 questions. This simulation mimics the real DMV written test online California format. Pass with 83% (38/46 correct) to prepare for your official DMV Class C practice test.",
       "category": "Full Simulation Tests",
       "slug": "dmv-simulation-test-1",
       "passingScore": 83,
@@ -882,7 +882,7 @@
         },
         {
           "id": 19,
-          "question": "You are driving up a corner with a flashing yellow signal light. What should you do?",
+          "question": "You are driving up to a corner with a flashing yellow signal light. What should you do?",
           "options": [
             "Wait for the green light before entering",
             "Slow down and cross carefully"
@@ -907,7 +907,7 @@
         },
         {
           "id": 21,
-          "question": "There is a railroad crossing ahead and you can't see if any trains are coming until you're just about to enter the intersection. The speed limit is:",
+          "question": "There is a railroad crossing ahead and you can't see if any trains are coming until you're just about to reach the tracks. The speed limit is:",
           "options": [
             "10 m.p.h.",
             "15 m.p.h.",
@@ -946,14 +946,14 @@
         },
         {
           "id": 24,
-          "question": "You are involved in an accident and there is more than $500 in damages. You must:",
+          "question": "You are involved in an accident and there is more than $1,000 in damages. You must:",
           "options": [
             "Show evidence that you have insurance only to a peace officer",
             "Make a written report (SR 1) to the DMV",
             "Make a written report (SR 1) to the CHP only if anyone is injured or killed"
           ],
           "correctAnswer": 1,
-          "explanation": "File an SR-1 report with DMV for accidents with injury, death, or over $500 damage.",
+          "explanation": "File an SR 1 report with DMV within 10 days if anyone is injured or killed, or if there is more than $1,000 in property damage.",
           "category": "Accidents",
           "difficulty": "medium"
         },
@@ -972,14 +972,14 @@
         },
         {
           "id": 26,
-          "question": "You should avoid driving through deep puddles or flowing water. If you must drive through water, the California Driver Handbook recommends you try them by:",
+          "question": "You should avoid driving through deep puddles or flowing water. If you must drive through water and your brakes get wet, you can dry them by:",
           "options": [
-            "Driving at an increased accelerator at the same time",
+            "Lightly pressing the gas and brake pedals at the same time",
             "Alternately pressing the brake and gas pedals",
             "Pressing the brake pedal hard for 3 or 4 seconds"
           ],
           "correctAnswer": 0,
-          "explanation": "When driving through water, maintain steady accelerator pressure. After going through water, test your brakes to ensure they work properly.",
+          "explanation": "If your brakes get wet, dry them by lightly pressing the accelerator and brake pedals at the same time, only until the brakes are dry. Then test your brakes to make sure they work.",
           "category": "Weather Conditions",
           "difficulty": "hard"
         },
@@ -1041,7 +1041,7 @@
           "options": [
             "Will help you know if you are being followed by a tailgater",
             "Is not a good idea",
-            "Only when you are slowing down"
+            "Is needed only when you are slowing down"
           ],
           "correctAnswer": 0,
           "explanation": "Check mirrors regularly to be aware of tailgaters and traffic behind.",
@@ -1053,7 +1053,7 @@
           "options": [
             "Ride facing traffic when there is no bike lane",
             "Be given a safe amount of space when being passed by automobile drivers",
-            "never walk the bicycle across the street"
+            "Never walk the bicycle across the street"
           ],
           "correctAnswer": 1,
           "explanation": "Drivers must give cyclists safe passing space.",
@@ -1063,14 +1063,14 @@
         },
         {
           "id": 33,
-          "question": "Where to stop with no limit line?",
+          "question": "Where must you stop at a STOP sign when there is no limit line?",
           "options": [
-            "Far enough to see cross traffic",
-            "At the corner",
-            "After crosswalk"
+            "Far enough out to see cross traffic",
+            "Before the crosswalk, or before the intersection if there is no crosswalk",
+            "After the crosswalk"
           ],
-          "correctAnswer": 0,
-          "explanation": "Stop where you can see cross traffic.",
+          "correctAnswer": 1,
+          "explanation": "With no limit line, stop before the crosswalk. If there is no crosswalk either, stop before you enter the intersection. After stopping, move forward slowly if you need a better view of cross traffic.",
           "category": "Intersections",
           "difficulty": "medium"
         },
@@ -1083,7 +1083,7 @@
             "75"
           ],
           "correctAnswer": 1,
-          "explanation": "Signal at least 100 feet before turning in business or residential areas.",
+          "explanation": "Signal at least 100 feet before you turn.",
           "category": "Turning",
           "difficulty": "easy"
         },
@@ -1131,7 +1131,7 @@
         {
           "question": "Which one of the following is NOT a safe driving habit?",
           "options": [
-            "Keep parking lights on at all times",
+            "Keep your eyes moving and scan your surroundings",
             "Fix your eyes on the vehicle ahead",
             "Turn your head and look before you turn the steering wheel"
           ],
@@ -1253,7 +1253,7 @@
     {
       "id": "dmv-simulation-test-2",
       "title": "California DMV Simulation Test #2",
-      "description": "Full-length California DMV practice test 2025 with 46 questions. This simulation mimics the real DMV written test online California format. Pass with 83% (38/46 correct) to prepare for your official DMV Class C practice test.",
+      "description": "Full-length California DMV practice test 2026 with 46 questions. This simulation mimics the real DMV written test online California format. Pass with 83% (38/46 correct) to prepare for your official DMV Class C practice test.",
       "category": "Full Simulation Tests",
       "slug": "dmv-simulation-test-2",
       "passingScore": 83,
@@ -1592,9 +1592,9 @@
           "id": 26,
           "question": "Which of these is true about signal persons at road construction sites?",
           "options": [
-            "You must follow their instructions or you may see orange cones",
-            "You must follow their instructions on the road ahead is blocked",
-            "Their signals are simply suggestions at all times"
+            "You must follow their instructions only if you see orange cones",
+            "You must follow their instructions at all times",
+            "Their signals are only suggestions"
           ],
           "correctAnswer": 1,
           "explanation": "California law requires drivers to obey flaggers (signal persons) at construction sites. They have the authority to direct traffic for safety.",
@@ -1668,14 +1668,14 @@
         },
         {
           "id": 32,
-          "question": "Where should you stop when there is no limit line?",
+          "question": "Where must you stop at a STOP sign when there is no limit line?",
           "options": [
             "Out far enough to see cross traffic",
-            "At the corner",
+            "Before the crosswalk, or before the intersection if there is no crosswalk",
             "After the crosswalk"
           ],
-          "correctAnswer": 0,
-          "explanation": "Stop where you have clear view of cross traffic.",
+          "correctAnswer": 1,
+          "explanation": "With no limit line, stop before the crosswalk. If there is no crosswalk either, stop before you enter the intersection. After stopping, move forward slowly if you need a better view of cross traffic.",
           "category": "Intersections",
           "difficulty": "medium"
         },
@@ -1739,8 +1739,8 @@
             "Closer to the parked car than the oncoming car",
             "A middle course between the oncoming and parked cars"
           ],
-          "correctAnswer": 1,
-          "explanation": "When passing a parked vehicle with oncoming traffic, stay closer to the parked car. The oncoming vehicle needs space to avoid the parked car too.",
+          "correctAnswer": 2,
+          "explanation": "With an oncoming car on one side and a parked car on the other, keep a middle course so you have space on both sides. If one danger is clearly greater, slow down and give it more room.",
           "category": "Safe Driving",
           "difficulty": "medium"
         },
@@ -1813,7 +1813,7 @@
           "question": "When you hear the siren or see the red emergency light of a closely approaching ambulance, police vehicle, or fire truck, you must",
           "options": [
             "Drive to the right edge of the road and stop",
-            "Move in to the right lane and drive slowly until has passed",
+            "Move into the right lane and drive slowly until it has passed",
             "Speed up to clear traffic"
           ],
           "correctAnswer": 0,
@@ -1867,7 +1867,7 @@
     {
       "id": "practice-test-1",
       "title": "Traffic Signs & Signals Practice Test",
-      "description": "California DMV practice test 2025 focused on traffic signs & signals. Perfect for targeted DMV written test online California preparation with 20 questions and detailed explanations for DMV Class C practice test success.",
+      "description": "California DMV practice test 2026 focused on traffic signs & signals. Perfect for targeted DMV written test online California preparation with 20 questions and detailed explanations for DMV Class C practice test success.",
       "category": "Practice Tests",
       "slug": "practice-test-traffic-signs-and-signals",
       "passingScore": 80,
@@ -1934,10 +1934,10 @@
           "options": [
             "A convertible with an adult and two children",
             "A carpool van containing only the driver",
-            "A sport utility vehicle containing an adult, child, and family pet"
+            "A sport utility vehicle containing one adult and a family pet"
           ],
           "correctAnswer": 0,
-          "explanation": "Carpool lanes (HOV lanes) can only be used if you have the minimum number of occupants shown on the posted signs. Pets do not count as passengers.",
+          "explanation": "This sign means the lane is for vehicles with 2 or more people, including the driver. Pets do not count.",
           "category": "Lane Usage",
           "difficulty": "medium",
           "image": "/images/traffic-signs/sign-9.webp",
@@ -2110,14 +2110,14 @@
         },
         {
           "id": 17,
-          "question": "A yellow diamond-shaped sign with a black 'X' and two R's indicates:",
+          "question": "A round yellow sign with a black 'X' and two R's indicates:",
           "options": [
             "Railroad crossing ahead",
             "Rest area ahead",
             "Road closed"
           ],
           "correctAnswer": 0,
-          "explanation": "A yellow diamond with an X and two R's warns of a railroad crossing ahead.",
+          "explanation": "A round yellow sign with an X and two R's warns of a railroad crossing ahead. Look, listen, slow down, and prepare to stop.",
           "category": "Traffic Signs",
           "difficulty": "easy",
           "image": "/images/traffic-signs/sign-27.webp",
@@ -2138,7 +2138,7 @@
         },
         {
           "id": 19,
-          "question": "You are driving up a corner with a flashing yellow signal light. What should you do?",
+          "question": "You are driving up to a corner with a flashing yellow signal light. What should you do?",
           "options": [
             "Wait for the green light before entering",
             "Slow down and cross carefully"
@@ -2167,7 +2167,7 @@
     {
       "id": "practice-test-2",
       "title": "Right-of-Way & Intersections Practice Test",
-      "description": "California DMV practice test 2025 focused on right-of-way & intersections. Perfect for targeted DMV written test online California preparation with 20 questions and detailed explanations for DMV Class C practice test success.",
+      "description": "California DMV practice test 2026 focused on right-of-way & intersections. Perfect for targeted DMV written test online California preparation with 20 questions and detailed explanations for DMV Class C practice test success.",
       "category": "Practice Tests",
       "slug": "practice-test-right-of-way-and-intersections",
       "passingScore": 80,
@@ -2201,7 +2201,7 @@
         },
         {
           "id": 3,
-          "question": "If you get drowsy while driving and refuse to take a test of your blood alcohol concentration (BAC):",
+          "question": "If you are arrested for driving under the influence and refuse to take a test of your blood alcohol concentration (BAC):",
           "options": [
             "Your license will be suspended for at least one year",
             "You will not be forced to have blood drawn",
@@ -2233,7 +2233,7 @@
           "options": [
             "Light rail vehicles can interrupt traffic signals",
             "You must always pass a light rail vehicle on the right",
-            "Light rail vehicles do not have the same responsibilities"
+            "Light rail vehicles do not have the same rights and responsibilities as other vehicles"
           ],
           "correctAnswer": 0,
           "explanation": "Light rail vehicles can preempt traffic signals and have priority.",
@@ -2307,14 +2307,14 @@
         },
         {
           "id": 11,
-          "question": "Seat belts not effective when:",
+          "question": "Seat belts are not effective:",
           "options": [
-            "Over 40 mph",
-            "Always effective",
+            "When going over 40 mph",
+            "Seat belts are always effective",
             "At slow speeds"
           ],
           "correctAnswer": 1,
-          "explanation": "Seat belts always effective.",
+          "explanation": "Seat belts are effective at all speeds and can save lives in crashes.",
           "category": "Safety Equipment",
           "difficulty": "easy"
         },
@@ -2336,8 +2336,8 @@
           "question": "You can drive in a carpool lane if:",
           "options": [
             "You are driving an empty 15 passenger van",
-            "Want to pass the vehicle ahead",
-            "Have the minimum number of passengers shown on the sign"
+            "You want to pass the vehicle ahead",
+            "You have the minimum number of passengers shown on the sign"
           ],
           "correctAnswer": 2,
           "explanation": "Carpool lanes (HOV lanes) can only be used if you have the minimum number of occupants shown on the posted signs, typically 2 or 3 people.",
@@ -2405,7 +2405,7 @@
             "Leave a note on the other car"
           ],
           "correctAnswer": 2,
-          "explanation": "Leave a note with your contact information if you hit a parked car.",
+          "explanation": "If you hit a parked car and cannot find the owner, leave a note with your name, phone number, and address, and report the collision to law enforcement.",
           "category": "Accidents",
           "difficulty": "easy"
         },
@@ -2441,7 +2441,7 @@
     {
       "id": "practice-test-3",
       "title": "Parking & Vehicle Control Practice Test",
-      "description": "California DMV practice test 2025 focused on parking & vehicle control. Perfect for targeted DMV written test online California preparation with 20 questions and detailed explanations for DMV Class C practice test success.",
+      "description": "California DMV practice test 2026 focused on parking & vehicle control. Perfect for targeted DMV written test online California preparation with 18 questions and detailed explanations for DMV Class C practice test success.",
       "category": "Practice Tests",
       "slug": "practice-test-parking-and-vehicle-control",
       "passingScore": 80,
@@ -2475,7 +2475,7 @@
         },
         {
           "id": 3,
-          "question": "When can you use only parking lights?",
+          "question": "When can you drive using only your parking lights?",
           "options": [
             "After sunset or before sunrise",
             "Never",
@@ -2501,14 +2501,14 @@
         },
         {
           "id": 5,
-          "question": "Rear-ended someone - you were probably:",
+          "question": "You just rear-ended the car in front of you. You were probably:",
           "options": [
-            "Weaving in traffic",
+            "Weaving in and out of traffic",
             "Following too closely",
-            "Looking in mirror"
+            "Looking in your mirror too often"
           ],
           "correctAnswer": 1,
-          "explanation": "Rear-ends usually result from tailgating.",
+          "explanation": "Rear-end collisions usually result from following too closely.",
           "category": "Safe Driving",
           "difficulty": "easy"
         },
@@ -2640,7 +2640,7 @@
             "400"
           ],
           "correctAnswer": 0,
-          "explanation": "Dim your high beams to low beams when within 300 feet of an oncoming vehicle or when following within 300 feet of another vehicle.",
+          "explanation": "Dim your high beams within 300 feet of a vehicle you are following and within 500 feet of an oncoming vehicle.",
           "category": "Night Driving",
           "difficulty": "medium"
         },
@@ -2689,7 +2689,7 @@
     {
       "id": "practice-test-4",
       "title": "Speed Limits & Traffic Laws Practice Test",
-      "description": "California DMV practice test 2025 focused on speed limits & traffic laws. Perfect for targeted DMV written test online California preparation with 15 questions and detailed explanations for DMV Class C practice test success.",
+      "description": "California DMV practice test 2026 focused on speed limits & traffic laws. Perfect for targeted DMV written test online California preparation with 15 questions and detailed explanations for DMV Class C practice test success.",
       "category": "Practice Tests",
       "slug": "practice-test-speed-limits-and-traffic-laws",
       "passingScore": 80,
@@ -2701,7 +2701,7 @@
           "options": [
             "Stop and give the pedestrian the right-of-way",
             "Slow down as you pass him or her",
-            "You have the right-of-way, but must take care for his/her safety"
+            "You have the right-of-way, so keep driving at the same speed"
           ],
           "correctAnswer": 0,
           "explanation": "Pedestrians always have the right-of-way, even outside of marked crosswalks. You must stop and let them cross safely.",
@@ -2769,7 +2769,7 @@
             "Against the law"
           ],
           "correctAnswer": 2,
-          "explanation": "Coasting in neutral is illegal as it reduces vehicle control.",
+          "explanation": "It is illegal to coast downhill with the gears in neutral, because it reduces your control of the vehicle.",
           "category": "Safe Driving",
           "difficulty": "medium",
           "id": 6
@@ -2819,10 +2819,10 @@
           "options": [
             "A convertible with an adult and two children",
             "A carpool van containing only the driver",
-            "A sport utility vehicle containing an adult, child, and family pet"
+            "A sport utility vehicle containing one adult and a family pet"
           ],
           "correctAnswer": 0,
-          "explanation": "Carpool lanes (HOV lanes) can only be used if you have the minimum number of occupants shown on the posted signs. Pets do not count as passengers.",
+          "explanation": "This sign means the lane is for vehicles with 2 or more people, including the driver. Pets do not count.",
           "category": "Lane Usage",
           "difficulty": "medium",
           "image": "/images/traffic-signs/sign-9.webp",
@@ -2899,7 +2899,7 @@
     {
       "id": "practice-test-5",
       "title": "Safe Driving & Defensive Techniques Practice Test",
-      "description": "California DMV practice test 2025 focused on safe driving & defensive techniques. Perfect for targeted DMV written test online California preparation with 20 questions and detailed explanations for DMV Class C practice test success.",
+      "description": "California DMV practice test 2026 focused on safe driving & defensive techniques. Perfect for targeted DMV written test online California preparation with 19 questions and detailed explanations for DMV Class C practice test success.",
       "category": "Practice Tests",
       "slug": "practice-test-safe-driving-and-defensive-techniques",
       "passingScore": 80,
@@ -3164,7 +3164,7 @@
     {
       "id": "practice-test-6",
       "title": "DUI Laws & Safety Requirements Practice Test",
-      "description": "California DMV practice test 2025 focused on dui laws & safety requirements. Perfect for targeted DMV written test online California preparation with 15 questions and detailed explanations for DMV Class C practice test success.",
+      "description": "California DMV practice test 2026 focused on dui laws & safety requirements. Perfect for targeted DMV written test online California preparation with 13 questions and detailed explanations for DMV Class C practice test success.",
       "category": "Practice Tests",
       "slug": "practice-test-dui-laws-and-safety-requirements",
       "passingScore": 80,
@@ -3349,7 +3349,7 @@
     {
       "id": "practice-test-7",
       "title": "Sharing the Road Practice Test",
-      "description": "California DMV practice test 2025 focused on sharing the road. Perfect for targeted DMV written test online California preparation with 15 questions and detailed explanations for DMV Class C practice test success.",
+      "description": "California DMV practice test 2026 focused on sharing the road. Perfect for targeted DMV written test online California preparation with 15 questions and detailed explanations for DMV Class C practice test success.",
       "category": "Practice Tests",
       "slug": "practice-test-sharing-the-road",
       "passingScore": 80,
@@ -3450,14 +3450,14 @@
         },
         {
           "id": 8,
-          "question": "This lane is used to:",
+          "question": "The lane in the middle of a two-way street, marked on both sides with a solid yellow line and a broken yellow line, is used to:",
           "options": [
             "Pass other vehicles",
             "Make right turns",
             "Begin or end left turns"
           ],
           "correctAnswer": 2,
-          "explanation": "Center lanes are for left turns only.",
+          "explanation": "Use a center left turn lane only to begin or end a left turn or to make a permitted U-turn. It is not a regular or passing lane, and you may drive in it for only 200 feet.",
           "category": "Lane Usage",
           "difficulty": "medium"
         },
@@ -3558,7 +3558,7 @@
     {
       "id": "practice-test-8",
       "title": "Turning & Lane Changes Practice Test",
-      "description": "California DMV practice test 2025 focused on turning & lane changes. Perfect for targeted DMV written test online California preparation with 15 questions and detailed explanations for DMV Class C practice test success.",
+      "description": "California DMV practice test 2026 focused on turning & lane changes. Perfect for targeted DMV written test online California preparation with 12 questions and detailed explanations for DMV Class C practice test success.",
       "category": "Practice Tests",
       "slug": "practice-test-turning-and-lane-changes",
       "passingScore": 80,
@@ -3581,14 +3581,14 @@
         },
         {
           "id": 2,
-          "question": "Park downhill, no curb - turn wheels:",
+          "question": "You want to park downhill and there is no curb. Which way do you turn your front wheels?",
           "options": [
-            "Toward center",
-            "Toward side of road",
-            "Parallel"
+            "Towards the center of the road",
+            "Towards the side of the road",
+            "Parallel to the road"
           ],
           "correctAnswer": 1,
-          "explanation": "Turn wheels toward the roadside.",
+          "explanation": "Turn your wheels toward the side of the road so the vehicle rolls away from traffic if the brakes fail.",
           "category": "Parking",
           "difficulty": "medium"
         },
@@ -3728,7 +3728,7 @@
     {
       "id": "practice-test-9",
       "title": "Freeway Driving & Merging Practice Test",
-      "description": "California DMV practice test 2025 focused on freeway driving & merging. Perfect for targeted DMV written test online California preparation with 15 questions and detailed explanations for DMV Class C practice test success.",
+      "description": "California DMV practice test 2026 focused on freeway driving & merging. Perfect for targeted DMV written test online California preparation with 14 questions and detailed explanations for DMV Class C practice test success.",
       "category": "Practice Tests",
       "slug": "practice-test-freeway-driving-and-merging",
       "passingScore": 80,
@@ -3875,7 +3875,7 @@
             "75"
           ],
           "correctAnswer": 1,
-          "explanation": "Signal at least 100 feet before turning in residential/business areas.",
+          "explanation": "Signal at least 100 feet before you turn.",
           "category": "Turning",
           "difficulty": "easy"
         },
@@ -3924,7 +3924,7 @@
     {
       "id": "practice-test-10",
       "title": "Weather & Night Driving Practice Test",
-      "description": "California DMV practice test 2025 focused on weather & night driving. Perfect for targeted DMV written test online California preparation with 15 questions and detailed explanations for DMV Class C practice test success.",
+      "description": "California DMV practice test 2026 focused on weather & night driving. Perfect for targeted DMV written test online California preparation with 14 questions and detailed explanations for DMV Class C practice test success.",
       "category": "Practice Tests",
       "slug": "practice-test-weather-and-night-driving",
       "passingScore": 80,
@@ -3945,7 +3945,7 @@
         },
         {
           "id": 2,
-          "question": "Drivers are required to obey instruction from:",
+          "question": "Drivers are required to obey instructions from:",
           "options": [
             "Security guards patrolling parking lots",
             "Other drivers whose vehicles are broken down on the roadway",
@@ -4049,14 +4049,14 @@
         },
         {
           "id": 10,
-          "question": "This lane is used to:",
+          "question": "The lane in the middle of a two-way street, marked on both sides with a solid yellow line and a broken yellow line, is used to:",
           "options": [
             "Pass other vehicles when traffic permits",
             "Make right turns when traffic permits",
             "Begin or end left turns when traffic permits"
           ],
           "correctAnswer": 2,
-          "explanation": "Center left-turn lanes are for beginning or ending left turns only, not for passing.",
+          "explanation": "Use a center left turn lane only to begin or end a left turn or to make a permitted U-turn. It is not a regular or passing lane, and you may drive in it for only 200 feet.",
           "category": "Lane Usage",
           "difficulty": "medium"
         },
@@ -4101,14 +4101,14 @@
         },
         {
           "id": 14,
-          "question": "You want to turn left from a driveway. The road you want to turn onto has a lane marked as shown in the picture. You:",
+          "question": "You want to turn left from a driveway onto a road that has a center left turn lane. The lane is marked on both sides with a solid yellow line and a broken yellow line. You:",
           "options": [
             "May turn into this lane before merging into regular traffic",
             "Must use this lane before merging into regular traffic",
             "May not turn into this lane while making your left turn"
           ],
-          "correctAnswer": 1,
-          "explanation": "Center left-turn lanes must be used when turning left from a driveway. Enter the lane, then merge when safe.",
+          "correctAnswer": 0,
+          "explanation": "You may turn into the center left turn lane first, then merge into regular traffic when it is safe. Do not drive more than 200 feet in this lane.",
           "category": "Turning",
           "difficulty": "medium"
         }
@@ -4118,7 +4118,7 @@
     {
       "id": "practice-test-11",
       "title": "Emergency Procedures & Accidents Practice Test",
-      "description": "California DMV practice test 2025 focused on emergency procedures & accidents. Perfect for targeted DMV written test online California preparation with 15 questions and detailed explanations for DMV Class C practice test success.",
+      "description": "California DMV practice test 2026 focused on emergency procedures & accidents. Perfect for targeted DMV written test online California preparation with 11 questions and detailed explanations for DMV Class C practice test success.",
       "category": "Practice Tests",
       "slug": "practice-test-emergency-procedures-and-accidents",
       "passingScore": 80,
@@ -4197,7 +4197,7 @@
           "options": [
             "Will help you know if you are being followed by a tailgater",
             "Is not a good idea. You should pay attention to traffic in front of you",
-            "Only when you are slowing down"
+            "Is needed only when you are slowing down"
           ],
           "correctAnswer": 0,
           "explanation": "Check mirrors regularly to be aware of tailgaters and traffic behind you.",
@@ -4252,7 +4252,7 @@
             "75"
           ],
           "correctAnswer": 0,
-          "explanation": "You must signal for at least 100 feet before making a turn in a residential or business district, and at least 200 feet on a highway or freeway.",
+          "explanation": "Signal at least 100 feet before you turn.",
           "category": "Turning",
           "difficulty": "easy"
         },
@@ -4262,7 +4262,7 @@
           "options": [
             "Slow to a safe speed before the curve",
             "Wait until you have entered the curve to begin braking",
-            "Slow down as you approach curves and intersections"
+            "Slow to the speed limit posted for the freeway"
           ],
           "correctAnswer": 0,
           "explanation": "Slow down before entering a curve, especially on a downhill off-ramp. Braking in a curve can cause loss of control.",
@@ -4275,7 +4275,7 @@
     {
       "id": "practice-test-12",
       "title": "Vehicle Equipment & Registration Practice Test",
-      "description": "California DMV practice test 2025 focused on vehicle equipment & registration. Perfect for targeted DMV written test online California preparation with 15 questions and detailed explanations for DMV Class C practice test success.",
+      "description": "California DMV practice test 2026 focused on vehicle equipment & registration. Perfect for targeted DMV written test online California preparation with 14 questions and detailed explanations for DMV Class C practice test success.",
       "category": "Practice Tests",
       "slug": "practice-test-vehicle-equipment-and-registration",
       "passingScore": 80,
@@ -4322,14 +4322,14 @@
         },
         {
           "id": 4,
-          "question": "Legal U-turn:",
+          "question": "Which of these is a legal U-turn?",
           "options": [
-            "Highway at designated opening",
-            "150 feet before curve",
-            "In front of fire station"
+            "On a highway at a designated opening",
+            "150 feet before a curve",
+            "In front of a fire station"
           ],
           "correctAnswer": 0,
-          "explanation": "U-turns legal at designated openings.",
+          "explanation": "U-turns are legal on a divided highway only at an opening in the center divider.",
           "category": "Turning",
           "difficulty": "medium"
         },
@@ -4380,7 +4380,7 @@
             "Traffic on the street moves to the left"
           ],
           "correctAnswer": 2,
-          "explanation": "Can only turn left onto one-way if traffic moves left.",
+          "explanation": "You may turn left onto a one-way street only if traffic on that street moves to the left.",
           "category": "Turning",
           "difficulty": "medium",
           "id": 8
@@ -4469,7 +4469,7 @@
     {
       "id": "practice-test-13",
       "title": "Railroad Crossings & School Zones Practice Test",
-      "description": "California DMV practice test 2025 focused on railroad crossings & school zones. Perfect for targeted DMV written test online California preparation with 15 questions and detailed explanations for DMV Class C practice test success.",
+      "description": "California DMV practice test 2026 focused on railroad crossings & school zones. Perfect for targeted DMV written test online California preparation with 15 questions and detailed explanations for DMV Class C practice test success.",
       "category": "Practice Tests",
       "slug": "practice-test-railroad-crossings-and-school-zones",
       "passingScore": 80,
@@ -4609,14 +4609,14 @@
         },
         {
           "id": 11,
-          "question": "This lane is used to:",
+          "question": "The lane in the middle of a two-way street, marked on both sides with a solid yellow line and a broken yellow line, is used to:",
           "options": [
             "Pass other vehicles when traffic permits",
             "Make right turns when traffic permits",
             "Begin or end left turns when traffic permits"
           ],
           "correctAnswer": 2,
-          "explanation": "Center left-turn lanes are for beginning or ending left turns only.",
+          "explanation": "Use a center left turn lane only to begin or end a left turn or to make a permitted U-turn. It is not a regular or passing lane, and you may drive in it for only 200 feet.",
           "category": "Lane Usage",
           "difficulty": "medium"
         },
@@ -4678,7 +4678,7 @@
     {
       "id": "practice-test-14",
       "title": "Pedestrians & Bicycles Practice Test",
-      "description": "California DMV practice test 2025 focused on pedestrians & bicycles. Perfect for targeted DMV written test online California preparation with 15 questions and detailed explanations for DMV Class C practice test success.",
+      "description": "California DMV practice test 2026 focused on pedestrians & bicycles. Perfect for targeted DMV written test online California preparation with 14 questions and detailed explanations for DMV Class C practice test success.",
       "category": "Practice Tests",
       "slug": "practice-test-pedestrians-and-bicycles",
       "passingScore": 80,
@@ -4805,14 +4805,14 @@
         },
         {
           "id": 10,
-          "question": "Illegal to enter intersection when:",
+          "question": "It is against the law to enter an intersection when:",
           "options": [
-            "Light is yellow",
-            "Light flashing yellow",
-            "Can't clear before red"
+            "The light is yellow",
+            "The light is flashing yellow",
+            "You can't get all the way across before the light turns red"
           ],
           "correctAnswer": 2,
-          "explanation": "Don't enter if you can't clear it.",
+          "explanation": "Do not enter an intersection unless you can get completely across before the light turns red.",
           "category": "Intersections",
           "difficulty": "easy"
         },
@@ -4876,7 +4876,7 @@
     {
       "id": "practice-test-15",
       "title": "Special Driving Situations Practice Test",
-      "description": "California DMV practice test 2025 focused on special driving situations. Perfect for targeted DMV written test online California preparation with 15 questions and detailed explanations for DMV Class C practice test success.",
+      "description": "California DMV practice test 2026 focused on special driving situations. Perfect for targeted DMV written test online California preparation with 15 questions and detailed explanations for DMV Class C practice test success.",
       "category": "Practice Tests",
       "slug": "practice-test-special-driving-situations",
       "passingScore": 80,
@@ -4916,7 +4916,7 @@
           "question": "When you hear the siren or see the red emergency light of a closely approaching ambulance, police vehicle, or fire truck, you must",
           "options": [
             "Drive to the right edge of the road and stop",
-            "Move in to the right lane and drive slowly until has passed",
+            "Move into the right lane and drive slowly until it has passed",
             "Speed up to clear traffic"
           ],
           "correctAnswer": 0,
@@ -5027,7 +5027,7 @@
             "Leave a note on the other car"
           ],
           "correctAnswer": 2,
-          "explanation": "If you hit a parked car, you must leave a note with your contact information.",
+          "explanation": "If you hit a parked car and cannot find the owner, leave a note with your name, phone number, and address, and report the collision to law enforcement.",
           "category": "Accidents",
           "difficulty": "easy"
         },
@@ -5089,7 +5089,7 @@
     {
       "id": "practice-test-16",
       "title": "Road Signs & Markings Practice Test",
-      "description": "California DMV practice test 2025 focused on road signs & markings. Perfect for targeted DMV written test online California preparation with 20 questions and detailed explanations for DMV Class C practice test success.",
+      "description": "California DMV practice test 2026 focused on road signs & markings. Perfect for targeted DMV written test online California preparation with 20 questions and detailed explanations for DMV Class C practice test success.",
       "category": "Practice Tests",
       "slug": "practice-test-road-signs-and-markings",
       "passingScore": 80,
@@ -5186,7 +5186,7 @@
             "Children playing area"
           ],
           "correctAnswer": 0,
-          "explanation": "A pentagon-shaped fluorescent yellow-green sign with children figures means a school zone is ahead. Reduce speed to 25 mph (CVC §22352) when school is in session.",
+          "explanation": "A five-sided (pentagon-shaped) yellow or fluorescent yellow-green sign with figures of children means a school zone is ahead. The speed limit is 25 mph when children are present, unless a different limit is posted.",
           "category": "Warning Signs",
           "difficulty": "easy",
           "image": "/images/traffic-signs-2/school-zone.jpeg"
@@ -5292,7 +5292,7 @@
           "options": [
             "No left turn",
             "Left turn yield on green",
-            "One way only — no left turn"
+            "One way only, no left turn"
           ],
           "correctAnswer": 0,
           "explanation": "A circular sign with a left-turn arrow crossed out by a red diagonal line means left turns are prohibited at this intersection.",
@@ -5375,7 +5375,7 @@
     {
       "id": "practice-test-mixed-review",
       "title": "Mixed Review Practice Test",
-      "description": "California DMV practice test 2025 with 68 mixed questions covering all topics. Essential DMV written test online California preparation for comprehensive DMV Class C practice test review.",
+      "description": "California DMV practice test 2026 with 63 mixed questions covering all topics. Essential DMV written test online California preparation for comprehensive DMV Class C practice test review.",
       "category": "Practice Tests",
       "slug": "practice-test-mixed-review",
       "passingScore": 80,
@@ -5422,14 +5422,14 @@
         },
         {
           "id": 20,
-          "question": "A yellow diamond-shaped sign with a black 'X' and two R's indicates:",
+          "question": "A round yellow sign with a black 'X' and two R's indicates:",
           "options": [
             "Railroad crossing ahead",
             "Rest area ahead",
             "Road closed"
           ],
           "correctAnswer": 0,
-          "explanation": "A yellow diamond with an X and two R's warns of a railroad crossing ahead.",
+          "explanation": "A round yellow sign with an X and two R's warns of a railroad crossing ahead. Look, listen, slow down, and prepare to stop.",
           "category": "Traffic Signs",
           "difficulty": "easy",
           "image": "/images/traffic-signs/sign-27.webp",
@@ -5470,7 +5470,7 @@
             "On foggy days when visibility is low"
           ],
           "correctAnswer": 1,
-          "explanation": "Parking lights are not sufficient for driving. You must use headlights from sunset to sunrise and in poor visibility.",
+          "explanation": "It is illegal to drive using only parking lights. Use headlights from 30 minutes after sunset until 30 minutes before sunrise, and whenever visibility is poor.",
           "category": "Night Driving",
           "difficulty": "easy"
         },
@@ -5592,7 +5592,7 @@
           "difficulty": "medium"
         },
         {
-          "question": "If traffic light is red, but a police officer or fire fighter on duty tells you to go ahead, you should",
+          "question": "If a traffic light is red, but a police officer or fire fighter on duty tells you to go ahead, you should",
           "options": [
             "Wait for the green light",
             "Do as he or she tells you",
@@ -5635,7 +5635,7 @@
           "question": "Backing your vehicle is:",
           "options": [
             "Always dangerous to do",
-            "Dangerous if you have a helper",
+            "Not dangerous if you have a helper",
             "Only dangerous in large vehicles"
           ],
           "correctAnswer": 0,
@@ -5651,7 +5651,7 @@
             "Neither side of the road has a broken line"
           ],
           "correctAnswer": 1,
-          "explanation": "Can cross if the line on YOUR side is broken.",
+          "explanation": "You may cross to pass only if the yellow line on your side of the road is broken.",
           "category": "Lane Markings",
           "difficulty": "medium",
           "id": 21
@@ -5771,7 +5771,7 @@
             "Stop, then proceed when safe"
           ],
           "correctAnswer": 2,
-          "explanation": "Stop when signals flash, proceed only when safe.",
+          "explanation": "Stop when the red lights flash. Do not cross until the lights stop flashing and it is safe.",
           "category": "Railroad Crossings",
           "difficulty": "easy"
         },
@@ -5856,7 +5856,7 @@
         {
           "question": "If you drive faster than other vehicles on a road with one lane in each direction and continually pass the other cars, you will:",
           "options": [
-            "Get you to your destination much faster and safer",
+            "Get to your destination much faster and safer",
             "Increase your chances of an accident",
             "Help prevent traffic congestion"
           ],
@@ -5868,14 +5868,14 @@
         },
         {
           "id": 38,
-          "question": "Implied consent law means:",
+          "question": "The 'implied consent law' means you have given consent:",
           "options": [
-            "Vehicle inspection consent",
-            "Blood alcohol test consent",
-            "Field sobriety test consent"
+            "To a vehicle inspection for alcohol",
+            "To be tested for alcohol in your blood",
+            "To a field sobriety test"
           ],
           "correctAnswer": 1,
-          "explanation": "Consent to BAC testing when driving.",
+          "explanation": "When you drive in California, you consent to a breath, blood, or urine test if an officer suspects you of DUI.",
           "category": "DUI Laws",
           "difficulty": "medium"
         },
@@ -5893,7 +5893,7 @@
           "difficulty": "easy"
         },
         {
-          "question": "At an intersection with stop signs at all four (or more) corners, when two cars arrive at the same time you must yield the right-of way to the driver",
+          "question": "At an intersection with stop signs at all four (or more) corners, when two cars arrive at the same time you must yield the right-of-way to the driver",
           "options": [
             "On your right",
             "On your left",
@@ -6023,14 +6023,14 @@
         },
         {
           "id": 50,
-          "question": "If you have an accident and there is an injury, death, or more than $500 in damages, you must notify law enforcement and make a written report (SR 1) to:",
+          "question": "If you have an accident and there is an injury, death, or more than $1,000 in damages, you must make a written report (SR 1) to:",
           "options": [
             "Your insurance company",
             "The CHP",
             "The DMV"
           ],
           "correctAnswer": 2,
-          "explanation": "If an accident involves injury, death, or over $500 in damage, you must file an SR-1 report with the DMV within 10 days.",
+          "explanation": "If an accident involves injury, death, or more than $1,000 in property damage, you must file an SR 1 report with the DMV within 10 days.",
           "category": "Accidents",
           "difficulty": "medium"
         },
@@ -6159,8 +6159,8 @@
             "Don't pass unless it seems safe to do so",
             "Don't pass other vehicles for any reason"
           ],
-          "correctAnswer": 1,
-          "explanation": "A 'Do Not Pass' sign indicates it's unsafe to pass in that area. Only pass when it's clearly safe and legal.",
+          "correctAnswer": 2,
+          "explanation": "A DO NOT PASS sign means passing is not allowed in that area, even if the road ahead looks clear.",
           "category": "Traffic Signs",
           "difficulty": "easy",
           "image": "/images/traffic-signs/sign-29.webp",
@@ -6211,7 +6211,7 @@
     {
       "id": "dmv-simulation-test-3",
       "title": "California DMV Simulation Test #3",
-      "description": "Full-length California DMV practice test 2025 with 46 questions. This simulation mimics the real DMV written test online California format. Pass with 83% (38/46 correct) to prepare for your official DMV Class C practice test.",
+      "description": "Full-length California DMV practice test 2026 with 46 questions. This simulation mimics the real DMV written test online California format. Pass with 83% (38/46 correct) to prepare for your official DMV Class C practice test.",
       "category": "Full Simulation Tests",
       "slug": "dmv-simulation-test-3",
       "passingScore": 83,
@@ -6377,11 +6377,11 @@
           "options": [
             "Leave a note with your contact information",
             "Drive away",
-            "Call the police",
+            "Call only your insurance company",
             "Wait by the car until the owner returns"
           ],
           "correctAnswer": 0,
-          "explanation": "You must leave a note with your name, address, and contact information securely attached to the vehicle.",
+          "explanation": "You must leave a note with your name, phone number, and address securely attached to the vehicle, and report the collision to law enforcement.",
           "category": "Accidents",
           "difficulty": "easy"
         },
@@ -6431,8 +6431,8 @@
           "id": 16,
           "question": "You should use your horn:",
           "options": [
-            "To alert other drivers of your presence",
-            "Only in emergency situations",
+            "To tell the driver ahead to go faster",
+            "Only when needed to avoid a collision or warn others of a hazard",
             "When passing another vehicle",
             "To greet other drivers"
           ],
@@ -6602,10 +6602,10 @@
             "You should drive ahead of or behind the other vehicles",
             "It is safest to drive in the lane next to the center line",
             "You should drive in the lane with the least traffic",
-            "It is safest to drive in the right lane"
+            "You should drive alongside the other vehicles so the drivers can see you"
           ],
-          "correctAnswer": 3,
-          "explanation": "The right lane is generally the safest on multilane streets with two-way traffic.",
+          "correctAnswer": 0,
+          "explanation": "Do not drive directly alongside other vehicles or stay in another driver's blind spot. Drive ahead of or behind them so that you can be seen and have room to react.",
           "category": "Lane Usage",
           "difficulty": "medium"
         },
@@ -6615,8 +6615,8 @@
           "options": [
             "Yellow line next to your side of the road is broken",
             "Yellow line next to the other side of the road is broken",
-            "The lines are solid and there is no oncoming traffic",
-            "There is no sign prohibiting passing"
+            "Lines are solid and there is no oncoming traffic",
+            "Road has no sign prohibiting passing"
           ],
           "correctAnswer": 0,
           "explanation": "You may pass when the broken yellow line is on your side of the road.",
@@ -6642,7 +6642,7 @@
           "question": "You must notify law enforcement and file a Report of Traffic Accident Occurring in California (SR1) with DMV if:",
           "options": [
             "You are involved in a collision and there is an injury",
-            "You are involved in a collision and there is property damage",
+            "You are involved in a collision with $200 in property damage and no injuries",
             "Your vehicle breaks down on the side of the road",
             "You change your insurance company"
           ],
@@ -6716,7 +6716,7 @@
             "Only during rush hour"
           ],
           "correctAnswer": 1,
-          "explanation": "Center left turn lanes are only for making left turns, not for passing or regular driving.",
+          "explanation": "Use a center left turn lane only to begin or end a left turn or to make a permitted U-turn. It is not a regular or passing lane, and you may drive in it for only 200 feet.",
           "category": "Lane Usage",
           "difficulty": "easy"
         },
@@ -6867,12 +6867,12 @@
           "question": "What should you do if you are approaching a railroad crossing with no warning devices and are unable to see 400 feet down the tracks?",
           "options": [
             "Drive faster to cross the tracks quickly",
-            "Stop before crossing and proceed when safe",
+            "Slow to 15 mph or less, look and listen, and be ready to stop",
             "Proceed without stopping if you don't see a train",
             "Honk to alert any nearby trains"
           ],
           "correctAnswer": 1,
-          "explanation": "If you cannot see 400 feet down the tracks in both directions, you must stop and proceed only when it is safe.",
+          "explanation": "Within 100 feet of an uncontrolled railroad crossing where you cannot see the tracks for 400 feet in both directions, the speed limit is 15 mph. Look, listen, and stop if a train is coming.",
           "category": "Railroad Crossings",
           "difficulty": "medium"
         },
@@ -6956,7 +6956,7 @@
             "Only during rush hour"
           ],
           "correctAnswer": 1,
-          "explanation": "Center left turn lanes are only for making left turns, not for passing or regular driving.",
+          "explanation": "Use a center left turn lane only to begin or end a left turn or to make a permitted U-turn. It is not a regular or passing lane, and you may drive in it for only 200 feet.",
           "category": "Lane Usage",
           "difficulty": "easy"
         },
@@ -7079,10 +7079,10 @@
             "You should drive ahead of or behind the other vehicles",
             "It is safest to drive in the lane next to the center line",
             "You should drive in the lane with the least traffic",
-            "It is safest to drive in the right lane"
+            "You should drive alongside the other vehicles so the drivers can see you"
           ],
-          "correctAnswer": 3,
-          "explanation": "The right lane is generally the safest on multilane streets with two-way traffic.",
+          "correctAnswer": 0,
+          "explanation": "Do not drive directly alongside other vehicles or stay in another driver's blind spot. Drive ahead of or behind them so that you can be seen and have room to react.",
           "category": "Lane Usage",
           "difficulty": "medium"
         },
@@ -7092,8 +7092,8 @@
           "options": [
             "Yellow line next to your side of the road is broken",
             "Yellow line next to the other side of the road is broken",
-            "The lines are solid and there is no oncoming traffic",
-            "There is no sign prohibiting passing"
+            "Lines are solid and there is no oncoming traffic",
+            "Road has no sign prohibiting passing"
           ],
           "correctAnswer": 0,
           "explanation": "You may pass when the broken yellow line is on your side of the road.",
@@ -7117,12 +7117,12 @@
           "id": 19,
           "question": "You are approaching a school bus that has stopped with its red lights flashing and stop arm extended. What must you do?",
           "options": [
-            "Stop at least 25 feet away and wait until the lights stop flashing",
+            "Stop, whichever direction you are coming from, until the red lights stop flashing",
             "Slow down and pass carefully if no children are visible",
             "Stop only if you are directly behind the bus, not if you are approaching from the front"
           ],
           "correctAnswer": 0,
-          "explanation": "You must stop at least 25 feet from a school bus with flashing red lights, from both directions, unless the roadway is divided by a physical barrier.",
+          "explanation": "You must stop from either direction and stay stopped while the red lights are flashing. You do not need to stop if the bus is on the other side of a divided or multilane highway (two or more lanes in each direction).",
           "category": "School Zones",
           "difficulty": "medium"
         },
@@ -7504,11 +7504,11 @@
         },
         {
           "id": 8,
-          "question": "Si un semáforo está en verde, pero el tráfico está bloqueando la intersección ¿qué debe hacer?",
+          "question": "Si un semáforo está en verde, pero el tráfico está bloqueando la intersección, ¿qué debe hacer?",
           "options": [
             "Entrar a la intersección parcialmente, como lo permita el tráfico",
             "Esperar y no entrar en la intersección hasta que su vehículo pueda cruzar por completo",
-            "Manejar al rededor del tráfico por el acotamiento para ayudar a reducir el congestionamiento de tráfico"
+            "Manejar alrededor del tráfico por el acotamiento para ayudar a reducir el congestionamiento de tráfico"
           ],
           "correctAnswer": 1,
           "explanation": "No entre a una intersección a menos que haya espacio para cruzar completamente, incluso si la luz está en verde.",
@@ -7584,7 +7584,7 @@
           "id": 14,
           "question": "¿A qué velocidad debe manejar al incorporarse a la carretera?",
           "options": [
-            "A la velocidad o casi a la misma velocidad del tráfico",
+            "A la misma velocidad del tráfico o casi a la misma velocidad",
             "Más lento que la velocidad del tráfico",
             "Más rápido que la velocidad del tráfico"
           ],
@@ -7685,11 +7685,11 @@
       "questions": [
         {
           "id": 21,
-          "question": "¿Cuál de los siguientes es cierto sobre los camiones grandes?",
+          "question": "¿Cuál de las siguientes afirmaciones sobre los camiones grandes es cierta?",
           "options": [
             "Tienen frenos de emergencia grandes y potentes, lo que les da la capacidad de parar rápidamente",
             "Tienen puntos ciegos grandes, lo que le dificulta al camionero poder ver a otros vehículos",
-            "Están compuestos por varios remolques, lo que los hace más fácil de manejar que los vehículos de pasajeros"
+            "Están compuestos por varios remolques, lo que los hace más fáciles de manejar que los vehículos de pasajeros"
           ],
           "correctAnswer": 1,
           "explanation": "Los camiones grandes tienen puntos ciegos extensos donde no pueden ver otros vehículos.",
@@ -7698,10 +7698,10 @@
         },
         {
           "id": 22,
-          "question": "¿Cuál de los siguientes es contra la ley hacer mientras maneja?",
+          "question": "¿Cuál de las siguientes acciones es ilegal mientras maneja?",
           "options": [
             "Usar audífonos o tapones que cubran ambos oídos",
-            "Usar el piloto automático en calles residenciales",
+            "Usar el control de crucero en calles residenciales",
             "Usar audífonos o tapones que cubran un oído"
           ],
           "correctAnswer": 0,
@@ -7711,11 +7711,11 @@
         },
         {
           "id": 23,
-          "question": "¿Qué debe hacer cuando hay congestionamiento de tráfico y va lento y necesita cruzar las vías del tren antes de llegar a la intersección que se aproxima?",
+          "question": "¿Qué debe hacer cuando el tráfico está congestionado y avanza despacio, y usted necesita cruzar las vías del tren antes de llegar a la intersección que se aproxima?",
           "options": [
             "Empezar a cruzar cuando el vehículo en frente de usted está cruzando las vías",
             "Esperar en las vías hasta que la luz de alto en la intersección cambie a verde",
-            "Esperar hasta que pueda cruzar las vías del tren antes de proseguir"
+            "Esperar hasta que pueda cruzar las vías del tren por completo antes de proseguir"
           ],
           "correctAnswer": 2,
           "explanation": "Nunca entre a un cruce de tren a menos que esté seguro de que puede cruzar completamente sin detenerse.",
@@ -7724,10 +7724,10 @@
         },
         {
           "id": 24,
-          "question": "¿Cuál de los siguientes debe hacer si alguien lo sigue demasiado cerca?",
+          "question": "¿Qué debe hacer si alguien lo sigue demasiado cerca?",
           "options": [
-            "Cambiar de carril y dejar que el que lo siga demasiado cerca lo rebase",
-            "Pisar el freno para señalizar que va a ir a una velocidad más baja",
+            "Cambiar de carril y dejar que lo rebase el conductor que lo sigue demasiado cerca",
+            "Pisar el freno para indicar que va a ir a una velocidad más baja",
             "Aumentar la velocidad para igualar la velocidad del vehículo"
           ],
           "correctAnswer": 0,
@@ -7789,10 +7789,10 @@
         },
         {
           "id": 29,
-          "question": "¿Qué debe hacer si un peatón aún está en el cruce peatonal después que el semáforo cambia a 'DON'T WALK' (no caminar) y el semáforo cambia a verde a su favor?",
+          "question": "¿Qué debe hacer si un peatón aún está en el cruce peatonal después de que la señal para peatones cambia a 'DON'T WALK' (no caminar) y el semáforo cambia a verde a su favor?",
           "options": [
             "Esperar hasta que el peatón se quite de su camino antes de proseguir",
-            "Esperar hasta que el peatón le señalice que usted puede proseguir",
+            "Esperar hasta que el peatón le indique que usted puede proseguir",
             "Esperar hasta que el peatón cruce la calle por completo antes de proseguir"
           ],
           "correctAnswer": 2,
@@ -7819,7 +7819,7 @@
           "options": [
             "Permanecer detrás de la línea del cruce peatonal hasta que la silla de ruedas motorizada haya cruzado de forma segura",
             "Asumir el derecho de paso si la silla de ruedas motorizada se detiene en el cruce",
-            "Permanecer inmóvil detrás de la línea de cruce peatonal más cercana hasta que la silla de ruedas motorizada esté fuera del alcance de su vehículo"
+            "Avanzar en cuanto la silla de ruedas motorizada esté fuera del alcance de su vehículo"
           ],
           "correctAnswer": 0,
           "explanation": "Debe permanecer detrás de la línea del cruce peatonal hasta que la silla de ruedas complete el cruce de forma segura.",
@@ -7828,7 +7828,7 @@
         },
         {
           "id": 32,
-          "question": "¿Cuál de las siguientes es verdad sobre los camiones grandes?",
+          "question": "¿Cuál de las siguientes afirmaciones sobre los camiones grandes es verdadera?",
           "options": [
             "Están compuestos por varios remolques, lo que los hace más fáciles de maniobrar que los vehículos de pasajeros",
             "Tienen puntos ciegos grandes, lo que dificulta que el conductor del camión vea otros vehículos",
@@ -7861,7 +7861,7 @@
             "Una multa de menos de $1,000"
           ],
           "correctAnswer": 0,
-          "explanation": "Huir de la policía con lesiones graves puede resultar en hasta 7 años de prisión.",
+          "explanation": "Huir de la policía y causar lesiones graves a otra persona puede resultar en hasta 7 años de prisión.",
           "category": "Traffic Laws",
           "difficulty": "medium"
         },
@@ -7869,7 +7869,7 @@
           "id": 35,
           "question": "¿Qué debe hacer un conductor que está detenido en una intersección y quiere girar a la izquierda?",
           "options": [
-            "Tomar su turno en el derecho de paso antes que el tráfico que viene en sentido contrario",
+            "Tomar el derecho de paso antes que el tráfico que viene en sentido contrario",
             "Girar inmediatamente si no hay peatones",
             "Ceder el derecho de paso a cualquier vehículo que esté lo suficientemente cerca como para representar un peligro"
           ],
@@ -7884,10 +7884,10 @@
           "options": [
             "Asegurarse de que las ruedas delanteras estén paralelas al camino",
             "Asegurarse de dejar el vehículo en neutral",
-            "Asegurarse de que su vehículo esté en park o en cambio"
+            "Asegurarse de que su vehículo esté en 'park' o con una velocidad puesta"
           ],
           "correctAnswer": 2,
-          "explanation": "Además del freno de estacionamiento, debe dejar el vehículo en park (automático) o en cambio (manual).",
+          "explanation": "Además del freno de estacionamiento, debe dejar el vehículo en 'park' (automático) o con una velocidad puesta (manual).",
           "category": "Parking",
           "difficulty": "medium"
         },
@@ -7926,13 +7926,13 @@
             "Permitió que una persona de otro estado condujera su vehículo"
           ],
           "correctAnswer": 1,
-          "explanation": "Debe reportar al DMV con un formulario SR-1 si hay más de $1,000 en daños o lesiones.",
+          "explanation": "Debe reportar al DMV con un formulario SR-1 si hay más de $1,000 en daños, o si hay heridos o muertos.",
           "category": "Accidents",
           "difficulty": "medium"
         },
         {
           "id": 40,
-          "question": "¿Cuándo son las carreteras resbaladizas en un día caluroso durante una tormenta?",
+          "question": "¿Cuándo son más resbaladizas las carreteras durante una tormenta en un día caluroso?",
           "options": [
             "Cuando ha estado lloviendo durante algunas horas",
             "Durante los primeros minutos",
@@ -7950,7 +7950,7 @@
       "id": "dmv-spanish-simulation-test-1",
       "title": "California DMV Practice Test in Spanish / Examen de Práctica del DMV en Español",
       "metaTitle": "Examen de práctica del DMV de California en español",
-      "description": "Examen de práctica DMV en español California 2025. DMV practice test in Spanish California with 40 questions. Complete DMV Spanish written test with answers.",
+      "description": "Examen de práctica del DMV de California en español con 40 preguntas, respuestas y explicaciones.",
       "category": "Spanish Tests / Pruebas en Español",
       "slug": "dmv-spanish-practice-test-1",
       "passingScore": 83,
@@ -8049,11 +8049,11 @@
         },
         {
           "id": 8,
-          "question": "Si un semáforo está en verde, pero el tráfico está bloqueando la intersección ¿qué debe hacer?",
+          "question": "Si un semáforo está en verde, pero el tráfico está bloqueando la intersección, ¿qué debe hacer?",
           "options": [
             "Entrar a la intersección parcialmente, como lo permita el tráfico",
             "Esperar y no entrar en la intersección hasta que su vehículo pueda cruzar por completo",
-            "Manejar al rededor del tráfico por el acotamiento para ayudar a reducir el congestionamiento de tráfico"
+            "Manejar alrededor del tráfico por el acotamiento para ayudar a reducir el congestionamiento de tráfico"
           ],
           "correctAnswer": 1,
           "explanation": "No entre a una intersección a menos que haya espacio para cruzar completamente, incluso si la luz está en verde.",
@@ -8129,7 +8129,7 @@
           "id": 14,
           "question": "¿A qué velocidad debe manejar al incorporarse a la carretera?",
           "options": [
-            "A la velocidad o casi a la misma velocidad del tráfico",
+            "A la misma velocidad del tráfico o casi a la misma velocidad",
             "Más lento que la velocidad del tráfico",
             "Más rápido que la velocidad del tráfico"
           ],
@@ -8218,11 +8218,11 @@
         },
         {
           "id": 21,
-          "question": "¿Cuál de los siguientes es cierto sobre los camiones grandes?",
+          "question": "¿Cuál de las siguientes afirmaciones sobre los camiones grandes es cierta?",
           "options": [
             "Tienen frenos de emergencia grandes y potentes, lo que les da la capacidad de parar rápidamente",
             "Tienen puntos ciegos grandes, lo que le dificulta al camionero poder ver a otros vehículos",
-            "Están compuestos por varios remolques, lo que los hace más fácil de manejar que los vehículos de pasajeros"
+            "Están compuestos por varios remolques, lo que los hace más fáciles de manejar que los vehículos de pasajeros"
           ],
           "correctAnswer": 1,
           "explanation": "Los camiones grandes tienen puntos ciegos extensos donde no pueden ver otros vehículos.",
@@ -8231,10 +8231,10 @@
         },
         {
           "id": 22,
-          "question": "¿Cuál de los siguientes es contra la ley hacer mientras maneja?",
+          "question": "¿Cuál de las siguientes acciones es ilegal mientras maneja?",
           "options": [
             "Usar audífonos o tapones que cubran ambos oídos",
-            "Usar el piloto automático en calles residenciales",
+            "Usar el control de crucero en calles residenciales",
             "Usar audífonos o tapones que cubran un oído"
           ],
           "correctAnswer": 0,
@@ -8244,11 +8244,11 @@
         },
         {
           "id": 23,
-          "question": "¿Qué debe hacer cuando hay congestionamiento de tráfico y va lento y necesita cruzar las vías del tren antes de llegar a la intersección que se aproxima?",
+          "question": "¿Qué debe hacer cuando el tráfico está congestionado y avanza despacio, y usted necesita cruzar las vías del tren antes de llegar a la intersección que se aproxima?",
           "options": [
             "Empezar a cruzar cuando el vehículo en frente de usted está cruzando las vías",
             "Esperar en las vías hasta que la luz de alto en la intersección cambie a verde",
-            "Esperar hasta que pueda cruzar las vías del tren antes de proseguir"
+            "Esperar hasta que pueda cruzar las vías del tren por completo antes de proseguir"
           ],
           "correctAnswer": 2,
           "explanation": "Nunca entre a un cruce de tren a menos que esté seguro de que puede cruzar completamente sin detenerse.",
@@ -8257,10 +8257,10 @@
         },
         {
           "id": 24,
-          "question": "¿Cuál de los siguientes debe hacer si alguien lo sigue demasiado cerca?",
+          "question": "¿Qué debe hacer si alguien lo sigue demasiado cerca?",
           "options": [
-            "Cambiar de carril y dejar que el que lo siga demasiado cerca lo rebase",
-            "Pisar el freno para señalizar que va a ir a una velocidad más baja",
+            "Cambiar de carril y dejar que lo rebase el conductor que lo sigue demasiado cerca",
+            "Pisar el freno para indicar que va a ir a una velocidad más baja",
             "Aumentar la velocidad para igualar la velocidad del vehículo"
           ],
           "correctAnswer": 0,
@@ -8322,10 +8322,10 @@
         },
         {
           "id": 29,
-          "question": "¿Qué debe hacer si un peatón aún está en el cruce peatonal después que el semáforo cambia a 'DON'T WALK' (no caminar) y el semáforo cambia a verde a su favor?",
+          "question": "¿Qué debe hacer si un peatón aún está en el cruce peatonal después de que la señal para peatones cambia a 'DON'T WALK' (no caminar) y el semáforo cambia a verde a su favor?",
           "options": [
             "Esperar hasta que el peatón se quite de su camino antes de proseguir",
-            "Esperar hasta que el peatón le señalice que usted puede proseguir",
+            "Esperar hasta que el peatón le indique que usted puede proseguir",
             "Esperar hasta que el peatón cruce la calle por completo antes de proseguir"
           ],
           "correctAnswer": 2,
@@ -8352,7 +8352,7 @@
           "options": [
             "Permanecer detrás de la línea del cruce peatonal hasta que la silla de ruedas motorizada haya cruzado de forma segura",
             "Asumir el derecho de paso si la silla de ruedas motorizada se detiene en el cruce",
-            "Permanecer inmóvil detrás de la línea de cruce peatonal más cercana hasta que la silla de ruedas motorizada esté fuera del alcance de su vehículo"
+            "Avanzar en cuanto la silla de ruedas motorizada esté fuera del alcance de su vehículo"
           ],
           "correctAnswer": 0,
           "explanation": "Debe permanecer detrás de la línea del cruce peatonal hasta que la silla de ruedas complete el cruce de forma segura.",
@@ -8361,7 +8361,7 @@
         },
         {
           "id": 32,
-          "question": "¿Cuál de las siguientes es verdad sobre los camiones grandes?",
+          "question": "¿Cuál de las siguientes afirmaciones sobre los camiones grandes es verdadera?",
           "options": [
             "Están compuestos por varios remolques, lo que los hace más fáciles de maniobrar que los vehículos de pasajeros",
             "Tienen puntos ciegos grandes, lo que dificulta que el conductor del camión vea otros vehículos",
@@ -8394,7 +8394,7 @@
             "Una multa de menos de $1,000"
           ],
           "correctAnswer": 0,
-          "explanation": "Huir de la policía con lesiones graves puede resultar en hasta 7 años de prisión.",
+          "explanation": "Huir de la policía y causar lesiones graves a otra persona puede resultar en hasta 7 años de prisión.",
           "category": "Traffic Laws",
           "difficulty": "medium"
         },
@@ -8402,7 +8402,7 @@
           "id": 35,
           "question": "¿Qué debe hacer un conductor que está detenido en una intersección y quiere girar a la izquierda?",
           "options": [
-            "Tomar su turno en el derecho de paso antes que el tráfico que viene en sentido contrario",
+            "Tomar el derecho de paso antes que el tráfico que viene en sentido contrario",
             "Girar inmediatamente si no hay peatones",
             "Ceder el derecho de paso a cualquier vehículo que esté lo suficientemente cerca como para representar un peligro"
           ],
@@ -8417,10 +8417,10 @@
           "options": [
             "Asegurarse de que las ruedas delanteras estén paralelas al camino",
             "Asegurarse de dejar el vehículo en neutral",
-            "Asegurarse de que su vehículo esté en park o en cambio"
+            "Asegurarse de que su vehículo esté en 'park' o con una velocidad puesta"
           ],
           "correctAnswer": 2,
-          "explanation": "Además del freno de estacionamiento, debe dejar el vehículo en park (automático) o en cambio (manual).",
+          "explanation": "Además del freno de estacionamiento, debe dejar el vehículo en 'park' (automático) o con una velocidad puesta (manual).",
           "category": "Parking",
           "difficulty": "medium"
         },
@@ -8459,13 +8459,13 @@
             "Permitió que una persona de otro estado condujera su vehículo"
           ],
           "correctAnswer": 1,
-          "explanation": "Debe reportar al DMV con un formulario SR-1 si hay más de $1,000 en daños o lesiones.",
+          "explanation": "Debe reportar al DMV con un formulario SR-1 si hay más de $1,000 en daños, o si hay heridos o muertos.",
           "category": "Accidents",
           "difficulty": "medium"
         },
         {
           "id": 40,
-          "question": "¿Cuándo son las carreteras resbaladizas en un día caluroso durante una tormenta?",
+          "question": "¿Cuándo son más resbaladizas las carreteras durante una tormenta en un día caluroso?",
           "options": [
             "Cuando ha estado lloviendo durante algunas horas",
             "Durante los primeros minutos",
@@ -8498,7 +8498,7 @@
             "Si hay dos o más carriles en un sentido"
           ],
           "correctAnswer": 1,
-          "explanation": "Salirse del camino pavimentado para rebasar nunca es legal en California. Debe rebasar solo por la izquierda dentro de los carriles de tráfico.",
+          "explanation": "Salirse del camino pavimentado para rebasar nunca es legal en California. Solo puede rebasar dentro de los carriles de tráfico.",
           "category": "Passing",
           "difficulty": "medium"
         },
@@ -8517,7 +8517,7 @@
         },
         {
           "id": 3,
-          "question": "¿Cuál describe el estacionamiento paralelo correcto en una calle?",
+          "question": "¿Cuál de las opciones describe el estacionamiento paralelo correcto en una calle?",
           "options": [
             "El vehículo está al menos a dos pies de otros vehículos",
             "Las ruedas delanteras y traseras tocan el borde de la acera",
@@ -8582,7 +8582,7 @@
         },
         {
           "id": 8,
-          "question": "¿Cuál refleja la ley de velocidad básica de California?",
+          "question": "¿Cuál de las opciones refleja la ley de velocidad básica de California?",
           "options": [
             "Siempre manejar al límite publicado sin importar las condiciones",
             "Igualar la velocidad del tráfico que le rodea",
@@ -8647,7 +8647,7 @@
         },
         {
           "id": 13,
-          "question": "¿Cuál es el nivel máximo de alcohol en la sangre (BAC) permitido para conductores de 21 años o mayores?",
+          "question": "¿A partir de qué nivel de alcohol en la sangre (BAC) es ilegal manejar para conductores de 21 años o mayores?",
           "options": [
             "0.06%",
             "0.08%",
@@ -8676,7 +8676,7 @@
           "question": "¿Qué significa un borde de acera amarillo?",
           "options": [
             "Solo pueden estacionar personas con discapacidades",
-            "Estacionamiento limitado para cargar o descargar pasajeros o mercancías",
+            "Parada limitada para que suban o bajen pasajeros o para cargar o descargar mercancías",
             "No está permitido parar ni estacionar en ningún momento"
           ],
           "correctAnswer": 1,
@@ -8686,14 +8686,14 @@
         },
         {
           "id": 16,
-          "question": "¿Cuántos pies antes del carril de ferrocarril más cercano debe detenerse al cruzar las vías?",
+          "question": "¿A qué distancia del riel más cercano debe detenerse cuando tenga que parar antes de cruzar las vías del tren?",
           "options": [
             "Entre 15 y 50 pies",
             "Entre 5 y 10 pies",
             "Entre 50 y 100 pies"
           ],
           "correctAnswer": 0,
-          "explanation": "Debe detenerse entre 15 y 50 pies del carril de ferrocarril más cercano cuando sea necesario parar antes de cruzar las vías.",
+          "explanation": "Debe detenerse entre 15 y 50 pies del riel más cercano cuando sea necesario parar antes de cruzar las vías.",
           "category": "Railroad Crossings",
           "difficulty": "medium"
         },
@@ -8763,7 +8763,7 @@
       "questions": [
         {
           "id": 1,
-          "question": "¿Cuál de los siguientes es contra la ley hacer mientras maneja?",
+          "question": "¿Cuál de las siguientes acciones es ilegal mientras maneja?",
           "options": [
             "Usar audífonos que cubran ambos oídos",
             "Usar un auricular solo en un oído para llamadas",
@@ -8830,9 +8830,9 @@
           "id": 6,
           "question": "¿Qué debe hacer un conductor que está detenido en una intersección y quiere girar a la izquierda?",
           "options": [
-            "Tomar el turno antes del tráfico que se aproxima",
+            "Pasar antes que el tráfico que se aproxima",
             "Girar inmediatamente si no hay peatones",
-            "Ceder el paso a los vehículos que se aproximan lo suficientemente cerca"
+            "Ceder el paso a los vehículos que se aproximan y están lo suficientemente cerca como para representar un peligro"
           ],
           "correctAnswer": 2,
           "explanation": "Al girar a la izquierda debe ceder el paso a todos los vehículos que vienen en sentido contrario y a los peatones en el cruce.",
@@ -8871,7 +8871,7 @@
           "options": [
             "Si el conductor no ha bebido nada",
             "Si el contenedor está en la cajuela o en un área inaccesible para el conductor y los pasajeros",
-            "Si el contenedor está en el asiento trasero bien cerrado"
+            "Si el contenedor está bien tapado en el asiento trasero"
           ],
           "correctAnswer": 1,
           "explanation": "Los contenedores abiertos de alcohol deben guardarse en la cajuela o en un área donde el conductor y los pasajeros no tengan acceso mientras el vehículo está en movimiento.",
@@ -8880,7 +8880,7 @@
         },
         {
           "id": 10,
-          "question": "¿A qué distancia de una boca de incendios (hidrante) no puede estacionar?",
+          "question": "¿Cuál es la distancia mínima a la que debe estacionarse de una boca de incendios (hidrante)?",
           "options": [
             "10 pies",
             "15 pies",
@@ -8908,12 +8908,12 @@
           "id": 12,
           "question": "Si ve un vehículo de emergencia con luces y sirenas acercándose desde atrás, ¿qué debe hacer?",
           "options": [
-            "Acelerar para despejarse del camino rápidamente",
-            "Jalar hacia la derecha y detenerse lo más pronto posible de manera segura",
+            "Acelerar para despejar el camino rápidamente",
+            "Hacerse a la orilla derecha del camino y detenerse lo más pronto posible de manera segura",
             "Continuar manejando en la misma dirección y velocidad"
           ],
           "correctAnswer": 1,
-          "explanation": "Cuando un vehículo de emergencia se aproxima, jale hacia la derecha del camino y deténgase hasta que pase. Aplica en cualquier tipo de vía.",
+          "explanation": "Cuando un vehículo de emergencia se aproxima, hágase a la orilla derecha del camino y deténgase hasta que pase. Esto se aplica en cualquier tipo de vía.",
           "category": "Emergency Vehicles",
           "difficulty": "easy"
         },
@@ -8952,7 +8952,7 @@
             "30 mph"
           ],
           "correctAnswer": 1,
-          "explanation": "El límite de velocidad en zonas residenciales y áreas comerciales con poco tráfico en California es de 25 mph, a menos que haya señales que indiquen otra velocidad.",
+          "explanation": "El límite de velocidad en zonas residenciales y comerciales en California es de 25 mph, a menos que haya señales que indiquen otra velocidad.",
           "category": "Speed Laws",
           "difficulty": "easy"
         },
@@ -8965,7 +8965,7 @@
             "Solo durante las horas pico de la mañana"
           ],
           "correctAnswer": 1,
-          "explanation": "El carril HOV está reservado para vehículos con el número mínimo de ocupantes indicado. Los vehículos eléctricos con calcomanía especial pueden usarlo con un solo ocupante.",
+          "explanation": "El carril HOV está reservado para vehículos con el número mínimo de ocupantes indicado en la señal. Las motocicletas también pueden usarlo, a menos que haya una señal que lo prohíba.",
           "category": "Lane Markings",
           "difficulty": "easy"
         },
@@ -8973,12 +8973,12 @@
           "id": 17,
           "question": "Bajo la ley Move Over de California, ¿qué debe hacer al pasar un vehículo de emergencia parado con luces encendidas?",
           "options": [
-            "Solo reducir velocidad si está en el carril derecho",
-            "Cambiar al carril del lado o reducir la velocidad si no puede cambiar de carril",
+            "Solo reducir la velocidad si está en el carril derecho",
+            "Cambiar a un carril que no esté junto al vehículo parado o, si no puede, reducir la velocidad",
             "Esta ley solo aplica en autopistas, no en calles de la ciudad"
           ],
           "correctAnswer": 1,
-          "explanation": "La ley exige cambiar al carril adyacente o reducir la velocidad si no puede cambiar. Aplica para vehículos de emergencia, mantenimiento y remolque en el hombro.",
+          "explanation": "La ley exige cambiar a un carril que no esté junto al vehículo parado o, si no puede hacerlo, reducir la velocidad. Se aplica a vehículos de emergencia, vehículos de mantenimiento de carreteras y grúas parados en el acotamiento.",
           "category": "Safe Driving",
           "difficulty": "medium"
         },
@@ -9178,7 +9178,7 @@
         },
         {
           "id": 12,
-          "question": "¿Cuál de los siguientes es contra la ley hacer mientras maneja?",
+          "question": "¿Cuál de las siguientes acciones es ilegal mientras maneja?",
           "options": [
             "Usar audífonos que cubran ambos oídos",
             "Usar un auricular solo en un oído",
@@ -9243,7 +9243,7 @@
         },
         {
           "id": 17,
-          "question": "¿Cuál es el BAC máximo legal para conductores de 21 años o más?",
+          "question": "¿A partir de qué BAC es ilegal manejar para conductores de 21 años o más?",
           "options": [
             "0.06%",
             "0.08%",
@@ -9272,7 +9272,7 @@
           "question": "¿Qué significa un semáforo con luz roja intermitente?",
           "options": [
             "Reduzca la velocidad y pase con precaución",
-            "Deténgase completamente y proceda cuando sea seguro, como en señal de ALTO",
+            "Deténgase completamente y proceda cuando sea seguro, como en una señal de ALTO",
             "El semáforo está averiado, puede continuar sin detenerse"
           ],
           "correctAnswer": 1,
@@ -9289,20 +9289,20 @@
             "Siempre que no haya peatones"
           ],
           "correctAnswer": 1,
-          "explanation": "Puede girar a la derecha con rojo después de detenerse completamente, a menos que haya señal que lo prohíba. Ceda el paso a peatones y vehículos con el verde.",
+          "explanation": "Puede girar a la derecha con rojo después de detenerse completamente, a menos que haya señal que lo prohíba. Ceda el paso a peatones y vehículos que tengan luz verde.",
           "category": "Traffic Signals",
           "difficulty": "medium"
         },
         {
           "id": 21,
-          "question": "¿Cuántos pies antes del carril de ferrocarril más cercano debe detenerse?",
+          "question": "¿A qué distancia del riel más cercano debe detenerse cuando tenga que parar antes de cruzar las vías del tren?",
           "options": [
             "Entre 15 y 50 pies",
             "Entre 5 y 10 pies",
             "Entre 50 y 100 pies"
           ],
           "correctAnswer": 0,
-          "explanation": "Debe detenerse entre 15 y 50 pies del carril más cercano al cruzar vías de ferrocarril.",
+          "explanation": "Debe detenerse entre 15 y 50 pies del riel más cercano cuando sea necesario parar antes de cruzar las vías del tren.",
           "category": "Railroad Crossings",
           "difficulty": "medium"
         },
@@ -9311,7 +9311,7 @@
           "question": "¿Qué significa un borde de acera amarillo?",
           "options": [
             "Solo personas con discapacidades pueden estacionar ahí",
-            "Estacionamiento limitado para cargar y descargar pasajeros o mercancías",
+            "Parada limitada para que suban o bajen pasajeros o para cargar o descargar mercancías",
             "No puede parar ni estacionar en ningún momento"
           ],
           "correctAnswer": 1,
@@ -9328,7 +9328,7 @@
             "Para estacionarse brevemente"
           ],
           "correctAnswer": 1,
-          "explanation": "El carril del centro de doble sentido solo puede usarse para prepararse y ejecutar un giro a la izquierda. No es un carril de circulación ni de rebase.",
+          "explanation": "El carril del centro de doble sentido solo puede usarse para prepararse para girar a la izquierda y para hacer el giro. No es un carril de circulación ni de rebase.",
           "category": "Lane Markings",
           "difficulty": "medium"
         },
@@ -9347,7 +9347,7 @@
         },
         {
           "id": 25,
-          "question": "¿A qué distancia de una boca de incendios no puede estacionar?",
+          "question": "¿Cuál es la distancia mínima a la que debe estacionarse de una boca de incendios (hidrante)?",
           "options": [
             "10 pies",
             "15 pies",
@@ -9362,12 +9362,12 @@
           "id": 26,
           "question": "Si ve un vehículo de emergencia con luces y sirenas encendidas acercándose, debe:",
           "options": [
-            "Acelerar para despejarse del camino",
-            "Jalar hacia la derecha y detenerse de manera segura",
+            "Acelerar para despejar el camino",
+            "Hacerse a la orilla derecha del camino y detenerse de manera segura",
             "Mantener la velocidad y el carril"
           ],
           "correctAnswer": 1,
-          "explanation": "Debe jalar a la derecha del camino y detenerse hasta que el vehículo de emergencia pase. Aplica en cualquier tipo de vía.",
+          "explanation": "Debe hacerse a la orilla derecha del camino y detenerse hasta que el vehículo de emergencia pase. Esto se aplica en cualquier tipo de vía.",
           "category": "Emergency Vehicles",
           "difficulty": "easy"
         },
@@ -9455,10 +9455,10 @@
           "options": [
             "Cuando el tráfico esté muy congestionado",
             "Cuando lleva el número mínimo de ocupantes indicado en la señal",
-            "Solo en horarios de pico"
+            "Solo en horas pico"
           ],
           "correctAnswer": 1,
-          "explanation": "El carril HOV está reservado para vehículos con el número mínimo de ocupantes indicado. Los vehículos eléctricos con calcomanía especial pueden usarlo solos.",
+          "explanation": "El carril HOV está reservado para vehículos con el número mínimo de ocupantes indicado en la señal. Las motocicletas también pueden usarlo, a menos que haya una señal que lo prohíba.",
           "category": "Lane Markings",
           "difficulty": "easy"
         },
@@ -9466,12 +9466,12 @@
           "id": 34,
           "question": "Bajo la ley Slow Down, Move Over de California, ¿qué debe hacer al pasar un vehículo de emergencia parado con luces encendidas?",
           "options": [
-            "Solo reducir velocidad si está en el carril derecho",
-            "Cambiar al carril del lado o reducir la velocidad si no puede cambiar",
+            "Solo reducir la velocidad si está en el carril derecho",
+            "Cambiar a un carril que no esté junto al vehículo parado o, si no puede, reducir la velocidad",
             "Esta ley solo aplica en autopistas"
           ],
           "correctAnswer": 1,
-          "explanation": "La ley exige cambiar al carril adyacente o reducir la velocidad si no puede cambiar. Aplica para vehículos de emergencia, mantenimiento y remolque en el hombro.",
+          "explanation": "La ley exige cambiar a un carril que no esté junto al vehículo parado o, si no puede hacerlo, reducir la velocidad. Se aplica a vehículos de emergencia, vehículos de mantenimiento de carreteras y grúas parados en el acotamiento.",
           "category": "Safe Driving",
           "difficulty": "medium"
         },
@@ -9490,7 +9490,7 @@
         },
         {
           "id": 36,
-          "question": "¿Cuál refleja la ley de velocidad básica de California?",
+          "question": "¿Cuál de las opciones refleja la ley de velocidad básica de California?",
           "options": [
             "Siempre manejar al límite publicado sin importar las condiciones",
             "Igualar la velocidad del tráfico que le rodea",

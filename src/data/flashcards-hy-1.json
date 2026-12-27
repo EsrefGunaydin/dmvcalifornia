@@ -31,14 +31,14 @@
       {
         "id": 4,
         "question": "Հետևյալ լուսացույցներից ո՞ր դեպքում պետք է միշտ կանգնեցնեք ձեր ավտոմեքենան։",
-        "answer": "կարմիր անշարժ լույսեր, թարթող կարմիր լույսեր և ամբողջովին հանգած լուսացույցներ",
+        "answer": "անընդհատ վառվող կարմիր լույսեր, թարթող կարմիր լույսեր և ամբողջովին հանգած լուսացույցներ",
         "questionEn": "For which of the following traffic lights must you always stop your vehicle?",
         "answerEn": "solid red lights, flashing red lights, and blacked-out traffic signals"
       },
       {
         "id": 5,
         "question": "Ե՞րբ է օրինական վարելու ընթացքում բջջային հեռախոս օգտագործել առանց ձեռքերն ազատ թողնող սարքի։",
-        "answer": "երբ զանգ եք կատարում շտապ օգնության համար",
+        "answer": "երբ զանգում եք արտակարգ օգնություն կանչելու համար",
         "questionEn": "When is it legal to use a cell phone without a hands-free device while driving?",
         "answerEn": "when making a call for emergency assistance"
       },
@@ -52,7 +52,7 @@
       {
         "id": 7,
         "question": "Դուք պետք է կարգավորեք ձեր հետևի և կողային հայելիները՝",
-        "answer": "նախքան վարելը սկսելը",
+        "answer": "նախքան վարել սկսելը",
         "questionEn": "You should adjust your rear view and side view mirrors:",
         "answerEn": "before you start driving"
       },
@@ -80,16 +80,16 @@
       {
         "id": 11,
         "question": "Թեթև ռելսային տրանսպորտի հետ ճանապարհը կիսելիս՝",
-        "answer": "երբեք մի՛ թեքվեք մոտեցող թեթև ռելսային տրանսպորտի դիմացից",
+        "answer": "երբեք մի՛ թեքվեք մոտեցող թեթև ռելսային տրանսպորտի առջևով",
         "questionEn": "When sharing the road with a light rail vehicle:",
         "answerEn": "never turn in front of an approaching light rail vehicle"
       },
       {
         "id": 12,
-        "question": "Գիշերը վատ լուսավորված փողոցում վարում եք՝ օգտագործելով հեռահար լույսերը։ Դուք պետք է նվազեցնեք ձեր լույսերը, երբ 500 ֆուտի սահմաններում եք՝",
-        "answer": "ձեր հետևից մոտեցող ավտոմեքենայից",
+        "question": "Գիշերը վարում եք վատ լուսավորված փողոցով՝ օգտագործելով հեռարձակ լույսերը։ Դուք պետք է անցնեք մոտարձակ լույսի, երբ 500 ֆուտի սահմաններում եք՝",
+        "answer": "դիմացից եկող ավտոմեքենայից",
         "questionEn": "You are driving at night on a dimly lit street and using high beams. You should dim your lights when you are within 500 feet of:",
-        "answerEn": "a vehicle approaching you from behind"
+        "answerEn": "an oncoming vehicle"
       },
       {
         "id": 13,

@@ -12,7 +12,7 @@
       "questions": [
         {
           "id": 1,
-          "question": "Caddenin trafiğe açık kısmına park edilmiş araçtan çıkmadan önce ne yapmalısınız?",
+          "question": "Park ettiğiniz araçtan trafiğin aktığı taraftan inmeden önce ne yapmalısınız?",
           "options": [
             "Çıktığınızı belirtmek için kol işareti yapmalısınız",
             "Sola dönüş sinyalinizi yakmalısınız",
@@ -51,11 +51,11 @@
         },
         {
           "id": 4,
-          "question": "Yaklaşan araç önünüzden sola dönmeye başlarsa ne yapmalısınız?",
+          "question": "Karşıdan gelen bir araç önünüzden sola dönmeye başlarsa ne yapmalısınız?",
           "options": [
             "Sürücüyü uyarmak için kornaya basıp hızınızı korursunuz",
             "Hızınızı korursunuz ve geçiş hakkınızı kullanırsınız",
-            "Kaza engellemek için yavaşlatır veya durdurursunuz"
+            "Kazayı engellemek için yavaşlar veya durursunuz"
           ],
           "correctAnswer": 2,
           "explanation": "Kazayı önlemek her zaman en önemli önceliktir - yavaşlayın veya durun.",
@@ -66,7 +66,7 @@
           "id": 5,
           "question": "Açılı park alanından geri çıkarken her zaman yavaş olmalı ve:",
           "options": [
-            "Arka aynasına bakmalısınız",
+            "Dikiz aynasına bakmalısınız",
             "Yan aynalara bakmalısınız",
             "Sağ omzunuzdan arkaya bakmalısınız"
           ],
@@ -80,8 +80,8 @@
           "question": "Diğer sürücüler için hangisi geçerlidir?",
           "options": [
             "Her zaman trafik işaretlerine uyarlar",
-            "Dönüş sinyali verenleri her zaman dönerler",
-            "Hiçbir zaman diğer sürücülerin size yol vereceği varsayılmamalıdır"
+            "Dönüş sinyali verenler her zaman o yöne dönerler",
+            "Diğer sürücülerin size yol vereceği hiçbir zaman varsayılmamalıdır"
           ],
           "correctAnswer": 2,
           "explanation": "Asla diğer sürücülerin ne yapacağını varsaymayın - her zaman dikkatli olun.",
@@ -90,11 +90,11 @@
         },
         {
           "id": 7,
-          "question": "Aracınızı daha dikkatli kullanmanız gereken yer hangisidir?",
+          "question": "Aracınızı hangi durumda daha dikkatli kullanmanız gerekir?",
           "options": [
             "Okul, çocuk bahçesi ve konut alanlarında",
             "Çevre yolunda büyük kamyonları geçerken",
-            "Kaza yerini bakmak istediğinizde"
+            "Kaza yerine bakmak istediğinizde"
           ],
           "correctAnswer": 0,
           "explanation": "Okul, çocuk bahçesi ve konut alanlarında çocuklar olabileceği için ekstra dikkat gerekir.",
@@ -106,7 +106,7 @@
           "question": "1000$ para cezası ve altı ay hapis hangisini yapmanız halinde verilebilir?",
           "options": [
             "Otoyolda çöp boşaltma veya hayvan terk etme",
-            "Ortadaki şerittten U dönüşü yapma",
+            "Ortadaki sola dönüş şeridinden U dönüşü yapma",
             "Bisiklet şeridine park etme"
           ],
           "correctAnswer": 0,
@@ -116,7 +116,7 @@
         },
         {
           "id": 9,
-          "question": "Çiftli kesintisiz sarı çizgilerden hangisi için geçilmez?",
+          "question": "Çift ve kesintisiz sarı çizgiler hangisini yapmak için geçilemez?",
           "options": [
             "Diğer araçları geçmek",
             "Sola dönmek",
@@ -142,14 +142,14 @@
         },
         {
           "id": 11,
-          "question": "Acil araçlara geçiş hakkı verirken ne yapmalısınız?",
+          "question": "Acil durum araçlarına geçiş hakkı verirken ne yapmalısınız?",
           "options": [
-            "Yolun sağ kenarına yakın durmalısınız",
-            "Sağ şerite geçip yavaş sürmeli",
+            "Yolun sağ kenarına çekilip durmalısınız",
+            "Sağ şeride geçip yavaş sürmelisiniz",
             "Kavşakta bile derhal durmalısınız"
           ],
           "correctAnswer": 0,
-          "explanation": "Acil araçlar için yolun sağ kenarına çekilip durmalısınız.",
+          "explanation": "Acil durum araçları için yolun sağ kenarına çekilip durmalısınız.",
           "category": "Acil Durumlar",
           "difficulty": "easy"
         },
@@ -158,7 +158,7 @@
           "question": "Araç kullanırken bakışınız nasıl olmalıdır?",
           "options": [
             "Her zaman tam karşıya bakmalısınız",
-            "Sadece önümdeki arabalara bakmalısınız",
+            "Sadece önünüzdeki arabalara bakmalısınız",
             "Arkaya ve öne, yakına ve uzağa bakmalısınız"
           ],
           "correctAnswer": 2,
@@ -168,14 +168,14 @@
         },
         {
           "id": 13,
-          "question": "Dönüş yapmadan motosikleti dikkatlice izlemeli çünkü:",
+          "question": "Dönüş yapmadan önce motosikletlere dikkatle bakmalısınız, çünkü:",
           "options": [
-            "Tam trafik şeritleri olmalıdır",
+            "Tam bir trafik şeridini kullanma hakları vardır",
             "Kavşaklarda her zaman geçiş hakları vardır",
-            "Boyutları küçük olduğu için görülmesi zordur"
+            "Boyutları küçük olduğu için görülmeleri zordur"
           ],
-          "correctAnswer": 0,
-          "explanation": "Motosikletlerin tam şerit hakları vardır ve dikkatli olunmalıdır.",
+          "correctAnswer": 2,
+          "explanation": "Motosikletler küçük olduğu için görülmeleri zordur. Dönmeden önce dikkatle kontrol edin.",
           "category": "Yolu Paylaşma",
           "difficulty": "medium"
         },
@@ -184,19 +184,19 @@
           "question": "Dört şeritli çevre yolunda hızlı şeritte yavaş gidiyorsanız:",
           "options": [
             "Hız sınırındaysanız şerit değiştirmemelisiniz",
-            "Güvenli olduğunda sağ şerite geçmelisiniz",
-            "Sadece beş araç arkada olursa değiştirmelisiniz"
+            "Güvenli olduğunda sağ şeride geçmelisiniz",
+            "Sadece arkanızda beş araç olursa şerit değiştirmelisiniz"
           ],
           "correctAnswer": 1,
-          "explanation": "Yavaş gidiyorsanız, daha hızlı trafiğe izin vermek için sağ şeride geçmelisiniz.",
+          "explanation": "Yavaş gidiyorsanız, daha hızlı giden trafiğin geçmesi için sağ şeride geçmelisiniz.",
           "category": "Otoyol Sürüşü",
           "difficulty": "easy"
         },
         {
           "id": 15,
-          "question": "BAC yasal sınırda yakalanırsanız ne olur?",
+          "question": "Kandaki alkol oranınız (BAC) yasal sınırda veya üzerindeyken yakalanırsanız ne olur?",
           "options": [
-            "Sürücü hakkınız süresiz askıya alınır",
+            "Sürücü belgeniz askıya alınabilir",
             "Nefes testi tek başına yeterli değildir",
             "Arabanıza hemen el konur ve satılır"
           ],
@@ -207,23 +207,23 @@
         },
         {
           "id": 16,
-          "question": "Toplu taşıma şeridini kullanma yasaldır:",
+          "question": "Araç paylaşım şeridini (carpool) kullanmak hangi durumda yasaldır?",
           "options": [
             "Diğer şeritlerdeki trafik yoğunsa",
             "Arabada işarette belirtilen kişi sayısı varsa",
             "Akşam 7 ile sabah 7 arasında"
           ],
           "correctAnswer": 1,
-          "explanation": "Toplu taşıma şeridini sadece işarette belirtilen minimum yolcu sayısı varsa kullanabilirsiniz.",
+          "explanation": "Araç paylaşım şeridini, araçta işarette belirtilen en az kişi sayısı varsa kullanabilirsiniz.",
           "category": "Şerit Kullanımı",
           "difficulty": "easy"
         },
         {
           "id": 17,
-          "question": "Demiryolu geçidinde ne zaman karşıya geçmelisiniz?",
+          "question": "Birden fazla ray hattı olan bir demiryolu geçidinde durduktan sonra ne zaman karşıya geçmelisiniz?",
           "options": [
-            "İki yönü de görebildiğinizde",
-            "Tren geçtikten sonra",
+            "Sadece iki yönü de açıkça görebildiğinizde",
+            "Tren geçer geçmez",
             "Diğer araçlar geçmeye başladığında"
           ],
           "correctAnswer": 0,
@@ -246,11 +246,11 @@
         },
         {
           "id": 19,
-          "question": "Yokuş aşağı dururken ön tekerlekleri nereye çevirmeli?",
+          "question": "Yokuş aşağı park ederken ön tekerlekleri nereye çevirmelisiniz?",
           "options": [
             "Kaldırıma doğru",
-            "Yokuş yukarı dururken",
-            "Düz yolda dururken"
+            "Kaldırımın aksi yönüne",
+            "Düz ileriye"
           ],
           "correctAnswer": 0,
           "explanation": "Yokuş aşağı park ederken tekerlekleri kaldırıma doğru çevirin.",
@@ -259,7 +259,7 @@
         },
         {
           "id": 20,
-          "question": "DMV'ye 5 gün içinde hangisi bildirmelisiniz?",
+          "question": "Hangi durumda 5 gün içinde DMV'ye bildirimde bulunmalısınız?",
           "options": [
             "Aracınızı sattıysanız",
             "Aracınızı boyadıysanız",
@@ -272,24 +272,24 @@
         },
         {
           "id": 21,
-          "question": "21 yaş+ sürücünün BAC ____ veya daha yüksek olduğunda yasaya aykırıdır:",
+          "question": "21 yaş ve üzeri bir sürücünün kandaki alkol oranı (BAC) ____ veya daha yüksekken araç kullanması yasaya aykırıdır:",
           "options": [
             "%0,08",
             "%0,10",
             "%0,05"
           ],
           "correctAnswer": 0,
-          "explanation": "21 yaş ve üzeri sürücüler için yasal BAC sınırı %0.08'dir.",
+          "explanation": "21 yaş ve üzeri sürücüler için yasal BAC sınırı %0,08'dir.",
           "category": "Alkol Kuralları",
           "difficulty": "easy"
         },
         {
           "id": 22,
-          "question": "Trafik ışığında sola işaret eden yeşil ışık yanıyorsa:",
+          "question": "Trafik ışığında sola işaret eden yeşil ok yanıyorsa:",
           "options": [
             "Gösterilen yöne doğru emniyetli dönüş yapabilirsiniz",
             "Sola dönersiniz veya düz gidersiniz",
-            "Durur sonra dönüşünü yaparsınız"
+            "Durur, sonra dönüşünüzü yaparsınız"
           ],
           "correctAnswer": 0,
           "explanation": "Yeşil ok, gösterilen yöne güvenli bir şekilde dönebileceğiniz anlamına gelir.",
@@ -298,7 +298,7 @@
         },
         {
           "id": 23,
-          "question": "Tek şerit yolda önündeki araç sık yavaşlarsa ne yapmalı?",
+          "question": "Tek şeritli yolda önünüzdeki araç sık sık yavaşlarsa ne yapmalısınız?",
           "options": [
             "En kısa zamanda geçmek için hızlanmalısınız",
             "Mesafeyi arttırmalısınız",
@@ -311,7 +311,7 @@
         },
         {
           "id": 24,
-          "question": "Beş şeritli çevre yolda sağ çıkışa çıkmak için ne yapmalı?",
+          "question": "Beş şeritli bir çevre yolunda sağdaki çıkıştan çıkmak için ne yapmalısınız?",
           "options": [
             "Tüm şeritleri bir defada geçmelisiniz",
             "Şeritleri birer birer değiştirmelisiniz",
@@ -324,11 +324,11 @@
         },
         {
           "id": 25,
-          "question": "Büyük kamyonu geçmek istiyorsanız en uygun şekil:",
+          "question": "Büyük bir kamyonu geçmek istiyorsanız en uygun şekilde nasıl geçersiniz?",
           "options": [
-            "Hızlı soldan geçersiniz",
-            "Çok yavaş soldan geçersiniz",
-            "Çok hızlı sağdan geçersiniz"
+            "Soldan hızlıca geçersiniz",
+            "Soldan çok yavaş geçersiniz",
+            "Sağdan çok hızlı geçersiniz"
           ],
           "correctAnswer": 0,
           "explanation": "Büyük kamyonları geçerken hızlı ve soldan geçin.",
@@ -339,12 +339,12 @@
           "id": 26,
           "question": "Gece uzun farlarınızı:",
           "options": [
-            "Mümkün olduğunca az kullanırsınız",
-            "Sadece ışıksız sokaklarda",
-            "Sadece yasalara uygun ve güvenliyse"
+            "Mümkün olduğunca az kullanmalısınız",
+            "Sadece ışıksız sokaklarda kullanmalısınız",
+            "Yasal ve güvenli olduğu her zaman kullanmalısınız"
           ],
           "correctAnswer": 2,
-          "explanation": "Uzun farları sadece yasalara uygun olduğunda ve güvenli olduğunda kullanın.",
+          "explanation": "Uzun farları yasal ve güvenli olduğu her zaman kullanın.",
           "category": "Gece Sürüşü",
           "difficulty": "easy"
         },
@@ -353,7 +353,7 @@
           "question": "Islak yolda arabanız kayarsa ne yapmalı?",
           "options": [
             "Ayağınızı yavaşça gaz pedalından çekmelisiniz",
-            "Daha düşük vites geçmelisiniz",
+            "Daha düşük vitese geçmelisiniz",
             "Frenlere sert basmalısınız"
           ],
           "correctAnswer": 0,
@@ -363,20 +363,20 @@
         },
         {
           "id": 28,
-          "question": "Beyaz baston tutan yaya geçmeye hazırsa:",
+          "question": "Köşede bekleyen beyaz bastonlu bir yaya bir adım geri gider ve bastonunu geri çekerse ne yapmalısınız?",
           "options": [
             "Yaya geçmeye hazır olmadığı için devam etmelisiniz",
-            "1,8m kala durup geçmesini beklemelisiniz",
+            "Yaya geçidine 1,8 m (altı fit) kala durup geçmesini beklemelisiniz",
             "Ne zaman geçeceğini belirtmek için kornaya basmalısınız"
           ],
           "correctAnswer": 0,
-          "explanation": "Beyaz baston taşıyan yayalar (görme engelli) her zaman geçiş hakkına sahiptir.",
+          "explanation": "Beyaz bastonlu yaya geri adım atıp bastonunu geri çekerse geçmeye hazır değildir, devam edebilirsiniz.",
           "category": "Yayalar",
           "difficulty": "easy"
         },
         {
           "id": 29,
-          "question": "Kazada hangi bilgileri almalısınız?",
+          "question": "Kazaya karıştığınızda sürücü belgesi bilgilerinin yanı sıra hangi bilgileri alıp vermelisiniz?",
           "options": [
             "Sadece sigorta belgesi",
             "Sigorta ve kayıt belgesi",
@@ -389,11 +389,11 @@
         },
         {
           "id": 30,
-          "question": "Okul otobüsü yanıp sönen kırmızı ışıklar gösteriyor ise:",
+          "question": "Okul otobüsünün kırmızı ışıkları yanıp sönüyorsa:",
           "options": [
-            "Önce durup sonra ilerlemeliysiniz",
+            "Önce durup sonra ilerlemelisiniz",
             "Işıklar yanıp söndüğü sürece durmalısınız",
-            "Tüm çocuklar geçinceye kadar beklemeliysiniz"
+            "Tüm çocuklar geçinceye kadar beklemelisiniz"
           ],
           "correctAnswer": 1,
           "explanation": "Okul otobüsünün kırmızı ışıkları yanıp sönerken durmalısınız.",
@@ -402,14 +402,14 @@
         },
         {
           "id": 31,
-          "question": "Altı yaşında veya daha küçük çocuğu yalnız bırakma yasaldır:",
+          "question": "Altı yaşında veya daha küçük bir çocuğu araçta yalnız bırakmak hangi durumda yasalara aykırıdır?",
           "options": [
-            "Anahtarlar marşa takılıysa",
-            "12 yaşında kardeş varsa",
-            "Sadece motor çalışıyorsa"
+            "Anahtarlar kontağa takılıysa",
+            "Yanında 12 yaşında kardeşi varsa",
+            "Soğuk, yağmurlu bir günde bütün camlar kapalıyken"
           ],
           "correctAnswer": 0,
-          "explanation": "Altı yaş veya altındaki çocukları anahtarlar kontak yerindeyken yalnız bırakmak yasadışıdır.",
+          "explanation": "Altı yaşında veya daha küçük çocukları anahtarlar kontaktayken araçta yalnız bırakmak yasa dışıdır.",
           "category": "Çocuk Güvenliği",
           "difficulty": "medium"
         },
@@ -430,7 +430,7 @@
           "id": 33,
           "question": "U dönüşü yapmak istiyorsanız nereden başlamalı?",
           "options": [
-            "Ortadan",
+            "Orta refüjden",
             "Banketten",
             "Sol şeritten"
           ],
@@ -505,20 +505,20 @@
         },
         {
           "id": 2,
-          "question": "21 yaş veya daha üstü bir yaşta olan bir sürücünün kan alkol derecesi (BAC) — – veya daha yüksek olduğunda araba kullanması yasaya aykırıdır.",
+          "question": "21 yaş veya daha üstü bir yaşta olan bir sürücünün kan alkol derecesi (BAC) ____ veya daha yüksek olduğunda araba kullanması yasaya aykırıdır.",
           "options": [
-            "% 0,08-On binde sekiz",
-            "% 0,10-Binde bir",
-            "% 0,05-On binde beş"
+            "%0,08 (on binde sekiz)",
+            "%0,10 (binde bir)",
+            "%0,05 (on binde beş)"
           ],
           "correctAnswer": 0,
-          "explanation": "21 yaş ve üzeri sürücüler için yasal BAC sınırı %0.08'dir.",
+          "explanation": "21 yaş ve üzeri sürücüler için yasal BAC sınırı %0,08'dir.",
           "category": "Alkol Kuralları",
           "difficulty": "easy"
         },
         {
           "id": 3,
-          "question": "Çok hatlı bir demiryolu geçidinde durduktan sonra ne zaman karşıya geçmeli.",
+          "question": "Çok hatlı bir demiryolu geçidinde durduktan sonra ne zaman karşıya geçmelisiniz?",
           "options": [
             "Sadece her iki yönü de rahatça görebildiğinizde",
             "Tren sizin tarafınızdan geçtikten hemen sonra",
@@ -535,18 +535,18 @@
           "image": "/images/traffic-signs/divided-highway.png",
           "options": [
             "İleride şeritler birleşiyor",
-            "İleride yol çift yönlü bölünmüş otoyol oluyor",
+            "İleride yol iki yönlü trafiğe dönüşüyor",
             "İleride yol tıkalı"
           ],
           "correctAnswer": 1,
-          "explanation": "Bu işaret yolun ileride çift yönlü bölünmüş otoyola dönüştüğünü gösterir.",
+          "explanation": "Bu işaret ileride iki yönlü trafik olduğunu gösterir. Karşı yönden araç gelecektir, sağda kalın.",
           "category": "Trafik İşaretleri",
           "difficulty": "easy"
         },
         {
           "id": 5,
           "question": "Bu işaret kimin park edebileceğini göstermektedir?",
-          "image": "/images/traffic-signs/handicap-parking.png",
+          "image": "/images/traffic-signs/handicap-parking.webp",
           "options": [
             "Yalnız tekerlekli sandalye kullanan kişilerin",
             "Özel levhası ya da plakası olmayan engellilerin",
@@ -559,7 +559,7 @@
         },
         {
           "id": 6,
-          "question": "Beş şeritli bir çevreyolunda, ortadaki bölücüye en yakın olan şeritten gidiyorsunuz. Çevreyolunun sağ tarafındaki çıkışından çıkmak için ne yapmalısınız?",
+          "question": "Beş şeritli bir çevre yolunda, ortadaki bölücüye en yakın olan şeritten gidiyorsunuz. Çevre yolunun sağ tarafındaki çıkışından çıkmak için ne yapmalısınız?",
           "options": [
             "Tüm şeritleri bir defada dikkatli bir şekilde geçmelisiniz",
             "Doğru şeride girene kadar şeritleri birer birer değiştirmelisiniz",
@@ -575,7 +575,7 @@
           "question": "Gittiğiniz yönde sadece tek şerit var ve önünüzdeki araç da anlayamadığınız bir nedenden dolayı sık sık yavaşlıyor. Bu durumda ne yapmalısınız?",
           "options": [
             "Önünüzdeki aracı en kısa zamanda geçmek için hızlanmalısınız",
-            "Önündeki araca olan uzaklığınızı arttırmalısınız",
+            "Önünüzdeki araca olan uzaklığınızı arttırmalısınız",
             "Diğer aracın sürücüsünü uyarmak için farlarınızı hızlı bir şekilde açıp kapamalısınız"
           ],
           "correctAnswer": 1,
@@ -598,7 +598,7 @@
         },
         {
           "id": 9,
-          "question": "Köşede yolun karşısına geçmeye hazır beyaz bastonlu bir yaya gördünüz. Yaya bir adım geri der ve bastonunu geri çeker. Ne yapmalısınız?",
+          "question": "Köşede yolun karşısına geçmeye hazır beyaz bastonlu bir yaya gördünüz. Yaya bir adım geri gider ve bastonunu geri çeker. Ne yapmalısınız?",
           "options": [
             "Yola devam etmelisiniz, çünkü yaya geçmeye hazır değildir",
             "Arabanızı yaya geçidine en az 1,8 m (altı fit) kala durdurmalısınız ve yayanın caddenin karşısına geçmesini beklemelisiniz",
@@ -618,7 +618,7 @@
             "Bir kaza olmasını engellemek için arabanızı yavaşlatır veya durdurursunuz"
           ],
           "correctAnswer": 2,
-          "explanation": "Kaza engellemek her zaman en önemli önceliktir - yavaşlayın veya durun.",
+          "explanation": "Kazayı engellemek her zaman en önemli önceliktir - yavaşlayın veya durun.",
           "category": "Güvenli Sürüş",
           "difficulty": "easy"
         },
@@ -676,14 +676,14 @@
         },
         {
           "id": 15,
-          "question": "Gece uzun farlarınızı;",
+          "question": "Gece uzun farlarınızı:",
           "options": [
             "Mümkün olduğunca az kullanmalısınız",
             "Sadece ışıklandırmanın olmadığı yollarda kullanmalısınız",
             "Yasal ve güvenli olduğu her zaman kullanmalısınız"
           ],
-          "correctAnswer": 1,
-          "explanation": "Uzun farları sadece ışıklandırmanın olmadığı yollarda kullanmalısınız.",
+          "correctAnswer": 2,
+          "explanation": "Gece uzun farları yasal ve güvenli olduğu her zaman kullanmalısınız.",
           "category": "Gece Sürüşü",
           "difficulty": "easy"
         },
@@ -715,23 +715,23 @@
         },
         {
           "id": 18,
-          "question": "Dört şeritli bir çevreyolunda hızlı şeritte yavaş gidiyorsunuz. Bulunduğunuz şeritte arkanızda trafik oluşmuş durumda. Arkanızdaki araç sürücüsü daha hızlı gitmek istiyor. Ne yapmalısınız?",
+          "question": "Dört şeritli bir çevre yolunda hızlı şeritte yavaş gidiyorsunuz. Bulunduğunuz şeritte arkanızda trafik oluşmuş durumda. Arkanızdaki araç sürücüsü daha hızlı gitmek istiyor. Ne yapmalısınız?",
           "options": [
             "Hız sınırında ilerliyorsanız, şerit değiştirmemelisiniz",
             "Güvenli olduğunda sağ şeride geçmelisiniz",
             "Sadece arkanızda beş veya daha fazla araç varsa şerit değiştirmelisiniz"
           ],
           "correctAnswer": 1,
-          "explanation": "Yavaş gidiyorsanız, daha hızlı trafiğe izin vermek için sağ şeride geçmelisiniz.",
+          "explanation": "Yavaş gidiyorsanız, daha hızlı giden trafiğin geçmesi için sağ şeride geçmelisiniz.",
           "category": "Otoyol Sürüşü",
           "difficulty": "easy"
         },
         {
           "id": 19,
-          "question": "Bölünmüş ve sizin yönünüzde birden fazla şeridin olduğu bir yolda araba kullanıyorsunuz U dönüşü yapmak isterseniz, nereden başlamanız gereklidir?",
+          "question": "Bölünmüş ve sizin yönünüzde birden fazla şeridin olduğu bir yolda araba kullanıyorsunuz. U dönüşü yapmak isterseniz, nereden başlamanız gereklidir?",
           "options": [
             "Sol şeritten",
-            "Orta refüjdan",
+            "Orta refüjden",
             "Banketten"
           ],
           "correctAnswer": 0,
@@ -774,44 +774,44 @@
             "Soğuk, yağmurlu bir günde bütün camlar kapalıyken"
           ],
           "correctAnswer": 0,
-          "explanation": "Altı yaş veya altındaki çocukları anahtarlar kontak yerindeyken yalnız bırakmak yasadışıdır.",
+          "explanation": "Altı yaşında veya daha küçük çocukları anahtarlar kontaktayken araçta yalnız bırakmak yasa dışıdır.",
           "category": "Çocuk Güvenliği",
           "difficulty": "medium"
         },
         {
           "id": 23,
           "question": "Bu işaret hangi anlama gelir?",
-          "image": "/images/traffic-signs/one-way-right.png",
+          "image": "/images/traffic-signs/one-way-right.webp",
           "options": [
-            "Tek yönlü sokak – trafik sağa doğru gider",
+            "Yoldaki adanın veya refüjün sağından gidin",
             "Tek şeritli yol",
             "İleride tüm trafik sağa dönmelidir"
           ],
           "correctAnswer": 0,
-          "explanation": "Bu işaret tek yönlü sokağı ve trafik yönünü gösterir.",
+          "explanation": "KEEP RIGHT işareti, yoldaki adanın veya refüjün sağından gitmeniz gerektiğini gösterir.",
           "category": "Trafik İşaretleri",
           "difficulty": "easy"
         },
         {
           "id": 24,
-          "question": "Acil servis araçlarına yol vermek için;",
+          "question": "Acil servis araçlarına yol vermek için:",
           "options": [
             "Aracınızı mümkün olduğu kadar yolun sağ tarafına çekmeli ve durmalısınız",
             "Sağ şeride doğru ilerlemeli ve araç sizi geçene kadar yavaş ilerlemelisiniz",
             "Kavşakta bile olsanız, derhal durmalısınız"
           ],
           "correctAnswer": 0,
-          "explanation": "Acil araçlar için yolun sağ kenarına çekilip durmalısınız.",
+          "explanation": "Acil durum araçları için yolun sağ kenarına çekilip durmalısınız.",
           "category": "Acil Durumlar",
           "difficulty": "easy"
         },
         {
           "id": 25,
-          "question": "Dönüş yapmadan önce motorsikletlere karşı her zaman dikkatli olmalısınız, çünkü;",
+          "question": "Dönüş yapmadan önce motosikletlere karşı her zaman dikkatli olmalısınız, çünkü:",
           "options": [
             "Bir trafik şeridinin tamamını kullanmalıdırlar",
             "Kavşaklarda her zaman geçiş hakkı üstünlüğü vardır",
-            "Küçük olmaları, görülebilirliklerini zorlaştırır"
+            "Küçük olmaları, görülmelerini zorlaştırır"
           ],
           "correctAnswer": 2,
           "explanation": "Motosikletler küçük olduğu için görülmeleri zor olabilir, ekstra dikkat gerektirir.",
@@ -837,7 +837,7 @@
           "question": "Aracınızı aşağıdakilerden hangisinde genellikle daha dikkatli kullanmanız gereklidir?",
           "options": [
             "Okul, çocuk bahçesi yakınlarında ve yerleşim alanlarında",
-            "Çevreyolunda büyük kamyonları geçerken",
+            "Çevre yolunda büyük kamyonları geçerken",
             "Kontrol altına alınmış kaza yerine bakmak istediğinizde"
           ],
           "correctAnswer": 0,
@@ -847,7 +847,7 @@
         },
         {
           "id": 28,
-          "question": "Aracı trafik akışından daha yavaş kullanmak;",
+          "question": "Aracı trafik akışından daha yavaş kullanmak:",
           "options": [
             "Kaza yapma olasılığını azaltır",
             "Kaza yapma olasılığını arttırır",
@@ -860,20 +860,20 @@
         },
         {
           "id": 29,
-          "question": "$ para cezası ve altı aylık hapis cezası aşağıdakilerden hangisini yapmanız durumunda verilebilir?",
+          "question": "1.000 dolar para cezası ve altı aylık hapis cezası aşağıdakilerden hangisini yapmanız durumunda verilebilir?",
           "options": [
             "Otoyolda çöp boşaltma veya bir hayvanı terk etme",
             "Ortadaki bir sola dönüş şeridinden U dönüşü yapma",
             "Bisiklet şeridine park etme"
           ],
           "correctAnswer": 0,
-          "explanation": "Otoyolda çöp atmak veya hayvan terk etmek ciddi bir suçtur ve ağır ceza alabilir.",
+          "explanation": "Otoyolda çöp atmak veya hayvan terk etmek ciddi bir suçtur ve ağır cezası olabilir.",
           "category": "Trafik Kuralları",
           "difficulty": "medium"
         },
         {
           "id": 30,
-          "question": "Aksi belirtilmedikçe, işyeri alanı olan bir bölgedeki hız sınırı:",
+          "question": "Aksi belirtilmedikçe, iş yeri alanı olan bir bölgedeki hız sınırı:",
           "options": [
             "25 mph (Saatte 25 mil)",
             "35 mph (Saatte 35 mil)",
@@ -890,7 +890,7 @@
           "options": [
             "Geri giderken arka dikiz aynanıza bakmalısınız",
             "Geri giderken yan aynalarınıza bakmalısınız",
-            "Geri geri giderken sağ omuzunuzdan geriye bakmalısınız"
+            "Geri geri giderken sağ omzunuzdan geriye bakmalısınız"
           ],
           "correctAnswer": 2,
           "explanation": "Geri giderken sağ omzunuzdan arkaya bakarak kör noktaları kontrol etmelisiniz.",
@@ -925,14 +925,14 @@
         },
         {
           "id": 34,
-          "question": "Kan alkol dereceniz (BAC) yasal sınırda veya bu sınırın üzerindeyken yakalanırsanız;",
+          "question": "Kan alkol dereceniz (BAC) yasal sınırda veya bu sınırın üzerindeyken yakalanırsanız:",
           "options": [
             "Mahkeme para cezası verebilir",
             "Sadece nefes testinin sonucu tek başına suçlu bulunmanız için yeterli değildir",
             "Sürücü belgenizin durumuna bakılmaksızın, sürücü belgeniz otomatik olarak iptal edilir"
           ],
           "correctAnswer": 0,
-          "explanation": "BAC yasal sınırda yakalanırsanız mahkeme para cezası ve diğer cezalar verebilir.",
+          "explanation": "Kan alkol dereceniz (BAC) yasal sınırda veya bu sınırın üzerindeyken yakalanırsanız mahkeme para cezası ve diğer cezalar verebilir.",
           "category": "Alkol Kuralları",
           "difficulty": "medium"
         },
@@ -951,7 +951,7 @@
         },
         {
           "id": 36,
-          "question": "Yolun ortasındaki çift ve kesintisiz sarı çizgilerden aşağıdakilerden hangisini yapmak için geçilmez?",
+          "question": "Yolun ortasındaki çift ve kesintisiz sarı çizgiler aşağıdakilerden hangisini yapmak için geçilemez?",
           "options": [
             "Diğer araçları geçmek",
             "Sola dönüş yapmak",

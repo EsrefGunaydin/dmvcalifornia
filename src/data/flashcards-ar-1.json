@@ -37,7 +37,7 @@
       },
       {
         "id": 5,
-        "question": "متى يكون من القانوني استخدام الهاتف المحمول دون جهاز يدوي حر أثناء القيادة؟",
+        "question": "متى يكون من القانوني استخدام الهاتف المحمول من دون سماعة أو نظام للتحدث الحر (hands-free) أثناء القيادة؟",
         "answer": "عند إجراء مكالمة لطلب المساعدة في حالة الطوارئ",
         "questionEn": "When is it legal to use a cell phone without a hands-free device while driving?",
         "answerEn": "when making a call for emergency assistance"
@@ -66,7 +66,7 @@
       {
         "id": 9,
         "question": "يجب عليك تقديم تقرير مكتوب عن حادث مروري وقع في كاليفورنيا (SR 1) إلى DMV إذا:",
-        "answer": "كنت طرفاً في تصادم وكانت الأضرار تتجاوز 1,000 دولاراً",
+        "answer": "كنت طرفاً في تصادم وكانت الأضرار تتجاوز 1,000 دولار",
         "questionEn": "You must make a written report of traffic accident occurring in California (SR 1) to DMV if you:",
         "answerEn": "are involved in a collision and there is more than $1,000 in damages"
       },
@@ -87,9 +87,9 @@
       {
         "id": 12,
         "question": "تقود ليلاً في شارع خافت الإضاءة وتستخدم الأضواء العالية. يجب عليك خفض أضوائك عندما تكون على بعد 500 قدم من:",
-        "answer": "مركبة تقترب منك من الخلف",
+        "answer": "مركبة قادمة من الاتجاه المقابل",
         "questionEn": "You are driving at night on a dimly lit street and using high beams. You should dim your lights when you are within 500 feet of:",
-        "answerEn": "a vehicle approaching you from behind"
+        "answerEn": "an oncoming vehicle"
       },
       {
         "id": 13,
@@ -108,7 +108,7 @@
       {
         "id": 15,
         "question": "توقف سيارتك بجانب الرصيف في شارع مستوٍ ذي اتجاهين. قبل النزول من سيارتك، يجب عليك:",
-        "answer": "البحث عن السيارات أو الدراجات على جانب المرور من مركبتك",
+        "answer": "التأكد من عدم اقتراب سيارات أو دراجات من جهة حركة المرور",
         "questionEn": "You park your car at the curb on a level two-way street. Before getting out of your car, you should:",
         "answerEn": "look for cars or bicycles on the traffic side of your vehicle"
       }

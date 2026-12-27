@@ -44,9 +44,9 @@
       },
       {
         "id": 21,
-        "question": "Esta señal roja y blanca significa:",
+        "question": "Una señal roja y blanca de DO NOT ENTER (No Entre) significa:",
         "answer": "no puede entrar al camino desde su dirección",
-        "questionEn": "This red and white sign means:",
+        "questionEn": "A red and white DO NOT ENTER sign means:",
         "answerEn": "you may not enter the road from your direction"
       },
       {
@@ -59,9 +59,9 @@
       {
         "id": 23,
         "question": "Está cruzando una intersección y un vehículo de emergencia se aproxima con sirena y luces intermitentes. Debe:",
-        "answer": "hacerse a la derecha en la intersección y detenerse",
+        "answer": "continuar a través de la intersección, moverse a la derecha y detenerse",
         "questionEn": "You are crossing an intersection and an emergency vehicle is approaching with a siren and flashing lights. You should:",
-        "answerEn": "pull to the right in the intersection and stop"
+        "answerEn": "continue through the intersection, pull to the right, and stop"
       },
       {
         "id": 24,
@@ -79,9 +79,9 @@
       },
       {
         "id": 26,
-        "question": "Esta señal blanca significa:",
+        "question": "Una señal blanca en forma de X que dice RAILROAD CROSSING (cruce de ferrocarril) significa:",
         "answer": "mire, escuche y prepárese para detenerse en el cruce, si es necesario",
-        "questionEn": "This white sign means:",
+        "questionEn": "A white X-shaped RAILROAD CROSSING sign means:",
         "answerEn": "look, listen, and prepare to stop at the crossing, if necessary"
       },
       {

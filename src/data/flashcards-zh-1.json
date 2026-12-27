@@ -86,10 +86,10 @@
       },
       {
         "id": 12,
-        "question": "您在夜间一条光线昏暗的街道上使用远光灯驾驶。当您距离以下情况 500 英尺以内时，应将灯光调暗：",
-        "answer": "从后方驶近您的车辆",
+        "question": "您在夜间一条光线昏暗的街道上使用远光灯驾驶。当您与以下车辆的距离在 500 英尺以内时，应将灯光调暗：",
+        "answer": "迎面驶来的车辆",
         "questionEn": "You are driving at night on a dimly lit street and using high beams. You should dim your lights when you are within 500 feet of:",
-        "answerEn": "a vehicle approaching you from behind"
+        "answerEn": "an oncoming vehicle"
       },
       {
         "id": 13,

@@ -10,28 +10,28 @@
       {
         "id": 1,
         "question": "Iligal para sa isang taong 21 taong gulang o mas matanda na magmaneho na may konsentrasyon ng alkohol sa dugo (BAC) na ____ o mas mataas.",
-        "answer": "0.08% - walong sandaanin ng isang porsiyento",
+        "answer": "0.08% - walong ikasandaang bahagi ng isang porsiyento",
         "questionEn": "It is illegal for a person 21 years of age or older to drive with a blood alcohol concentration (BAC) that is ____ or higher.",
         "answerEn": "0.08% - eight hundredths of one percent"
       },
       {
         "id": 2,
         "question": "Dapat mong ipaalam sa DMV sa loob ng 5 araw kung ikaw ay:",
-        "answer": "nagbenta o naglipat ng iyong sasakyan",
+        "answer": "nagbenta o naglipat ng pagmamay-ari ng iyong sasakyan",
         "questionEn": "You must notify DMV within 5 days if you:",
         "answerEn": "sell or transfer your vehicle"
       },
       {
         "id": 3,
         "question": "Naghahanda kang lumiko pakanan. Dapat kang:",
-        "answer": "mag-senyas sa huling 100 talampakan bago ka lumiko",
+        "answer": "magsenyas sa huling 100 talampakan bago ka lumiko",
         "questionEn": "You are getting ready to make a right turn. You should:",
         "answerEn": "signal during the last 100 feet before you turn"
       },
       {
         "id": 4,
         "question": "Sa alin sa mga sumusunod na ilaw-trapiko ka dapat laging huminto?",
-        "answer": "matatag na pulang ilaw, kumukurap na pulang ilaw, at mga patay na ilaw-trapiko",
+        "answer": "steady na pulang ilaw, kumukurap na pulang ilaw, at mga patay na ilaw-trapiko",
         "questionEn": "For which of the following traffic lights must you always stop your vehicle?",
         "answerEn": "solid red lights, flashing red lights, and blacked-out traffic signals"
       },
@@ -72,7 +72,7 @@
       },
       {
         "id": 10,
-        "question": "Magandang ugali na patuloy na mag-senyas sa huling 100 talampakan bago ka lumiko sa isang interseksyon:",
+        "question": "Magandang ugali na patuloy na magsenyas sa huling 100 talampakan bago ka lumiko sa isang interseksyon:",
         "answer": "kahit na wala kang nakikitang ibang sasakyan sa paligid",
         "questionEn": "It is a good habit to signal continuously during the last 100 feet before you turn at an intersection:",
         "answerEn": "even if you do not see any other vehicles around"
@@ -87,9 +87,9 @@
       {
         "id": 12,
         "question": "Nagmamaneho ka sa gabi sa madilim na kalsada gamit ang high beams. Dapat mong babaan ang iyong ilaw kapag ikaw ay nasa loob ng 500 talampakan mula sa:",
-        "answer": "isang sasakyang papalapit sa iyo mula sa likuran",
+        "answer": "isang sasakyang pasalubong sa iyo",
         "questionEn": "You are driving at night on a dimly lit street and using high beams. You should dim your lights when you are within 500 feet of:",
-        "answerEn": "a vehicle approaching you from behind"
+        "answerEn": "an oncoming vehicle"
       },
       {
         "id": 13,
@@ -100,7 +100,7 @@
       },
       {
         "id": 14,
-        "question": "Kahit alam mong kaya ng iyong sasakyan na liko sa matalim na kurba sa legal na limitasyon ng bilis, dapat ka pa ring magpabagal dahil:",
+        "question": "Kahit alam mong kayang lumiko ng iyong sasakyan sa matalim na kurba sa legal na limitasyon ng bilis, dapat ka pa ring magpabagal dahil:",
         "answer": "maaaring may nasirang kotse o banggaan sa unahan na hindi mo nakikita",
         "questionEn": "Even if you know your vehicle can maneuver a sharp curve at the legal speed limit, you should still slow down because:",
         "answerEn": "there may be a stalled car or collision ahead that you can't see"
@@ -108,7 +108,7 @@
       {
         "id": 15,
         "question": "Iniparada mo ang iyong kotse sa gilid ng isang patag na two-way na kalsada. Bago ka bumaba ng kotse, dapat kang:",
-        "answer": "tumingin ng mga kotse o bisikleta sa gilid ng trapiko ng iyong sasakyan",
+        "answer": "tumingin kung may paparating na mga kotse o bisikleta sa gilid ng iyong sasakyan na katabi ng trapiko",
         "questionEn": "You park your car at the curb on a level two-way street. Before getting out of your car, you should:",
         "answerEn": "look for cars or bicycles on the traffic side of your vehicle"
       }

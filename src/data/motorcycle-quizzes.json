@@ -129,14 +129,14 @@
         },
         {
           "id": 10,
-          "question": "Which class of driver license is required to operate a moped?",
+          "question": "To operate a moped, you must have at least which class of license?",
           "options": [
             "Class M1",
             "Class M2",
             "Class C"
           ],
           "correctAnswer": 1,
-          "explanation": "A Class M2 license is required to operate a moped or motorized bicycle. A Class M1 license is required for a regular motorcycle.",
+          "explanation": "You need at least a Class M2 license to operate a moped or motorized bicycle. A Class M1 license covers mopeds and is required for a regular motorcycle.",
           "category": "Licensing",
           "difficulty": "easy"
         },
@@ -263,7 +263,7 @@
           "options": [
             "Lean the motorcycle in the direction of the curve or turn.",
             "Slow down in the turn.",
-            "Turn using the handle bars only."
+            "Turn using the handlebars only."
           ],
           "correctAnswer": 0,
           "explanation": "To turn, the motorcycle must lean in the direction of the turn. Slow down before entering the turn, then lean and look through the turn to where you want to go.",

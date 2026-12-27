@@ -30,7 +30,7 @@
       },
       {
         "id": 4,
-        "question": "При каких из следующих светофоров вы всегда должны останавливать автомобиль?",
+        "question": "При каких из следующих сигналов светофора вы всегда должны останавливать автомобиль?",
         "answer": "постоянный красный свет, мигающий красный свет и полностью погасшие светофоры",
         "questionEn": "For which of the following traffic lights must you always stop your vehicle?",
         "answerEn": "solid red lights, flashing red lights, and blacked-out traffic signals"
@@ -66,7 +66,7 @@
       {
         "id": 9,
         "question": "Вы должны подать в DMV письменный отчёт о дорожно-транспортном происшествии в Калифорнии (SR 1), если вы:",
-        "answer": "стали участником столкновения, и ущерб превышает 1,000 долларов",
+        "answer": "стали участником столкновения, и ущерб превышает 1000 долларов",
         "questionEn": "You must make a written report of traffic accident occurring in California (SR 1) to DMV if you:",
         "answerEn": "are involved in a collision and there is more than $1,000 in damages"
       },
@@ -87,9 +87,9 @@
       {
         "id": 12,
         "question": "Вы едете ночью по плохо освещённой улице с включённым дальним светом. Вы должны переключить свет на ближний, когда находитесь в пределах 500 футов от:",
-        "answer": "транспортного средства, приближающегося к вам сзади",
+        "answer": "встречного автомобиля",
         "questionEn": "You are driving at night on a dimly lit street and using high beams. You should dim your lights when you are within 500 feet of:",
-        "answerEn": "a vehicle approaching you from behind"
+        "answerEn": "an oncoming vehicle"
       },
       {
         "id": 13,
@@ -108,7 +108,7 @@
       {
         "id": 15,
         "question": "Вы паркуете машину у обочины на ровной двусторонней улице. Прежде чем выйти из машины, вы должны:",
-        "answer": "посмотреть, нет ли машин или велосипедов со стороны проезжей части вашего автомобиля",
+        "answer": "посмотреть, не приближаются ли машины или велосипеды со стороны проезжей части",
         "questionEn": "You park your car at the curb on a level two-way street. Before getting out of your car, you should:",
         "answerEn": "look for cars or bicycles on the traffic side of your vehicle"
       }

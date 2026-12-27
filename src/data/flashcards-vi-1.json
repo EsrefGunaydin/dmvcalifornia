@@ -10,7 +10,7 @@
       {
         "id": 1,
         "question": "Người từ 21 tuổi trở lên lái xe với nồng độ cồn trong máu (BAC) bằng ____ hoặc cao hơn là bất hợp pháp.",
-        "answer": "0,08% - tám phần trăm của một phần trăm",
+        "answer": "0.08% - tám phần một trăm của một phần trăm",
         "questionEn": "It is illegal for a person 21 years of age or older to drive with a blood alcohol concentration (BAC) that is ____ or higher.",
         "answerEn": "0.08% - eight hundredths of one percent"
       },
@@ -72,7 +72,7 @@
       },
       {
         "id": 10,
-        "question": "Đó là thói quen tốt khi bật xi-nhan liên tục trong 100 feet cuối cùng trước khi rẽ tại giao lộ:",
+        "question": "Một thói quen tốt là bật xi-nhan liên tục trong 100 feet cuối cùng trước khi rẽ tại giao lộ:",
         "answer": "ngay cả khi bạn không thấy bất kỳ xe nào khác xung quanh",
         "questionEn": "It is a good habit to signal continuously during the last 100 feet before you turn at an intersection:",
         "answerEn": "even if you do not see any other vehicles around"
@@ -87,9 +87,9 @@
       {
         "id": 12,
         "question": "Bạn đang lái xe ban đêm trên con đường thiếu ánh sáng và dùng đèn pha. Bạn nên hạ đèn khi ở trong phạm vi 500 feet của:",
-        "answer": "một xe đang đến gần bạn từ phía sau",
+        "answer": "một xe đang chạy ngược chiều về phía bạn",
         "questionEn": "You are driving at night on a dimly lit street and using high beams. You should dim your lights when you are within 500 feet of:",
-        "answerEn": "a vehicle approaching you from behind"
+        "answerEn": "an oncoming vehicle"
       },
       {
         "id": 13,
@@ -108,7 +108,7 @@
       {
         "id": 15,
         "question": "Bạn đậu xe sát lề trên một con đường hai chiều bằng phẳng. Trước khi ra khỏi xe, bạn nên:",
-        "answer": "quan sát xem có xe hơi hoặc xe đạp ở phía giao thông của xe bạn không",
+        "answer": "quan sát xem có xe hơi hoặc xe đạp đang đến ở phía làn xe chạy không",
         "questionEn": "You park your car at the curb on a level two-way street. Before getting out of your car, you should:",
         "answerEn": "look for cars or bicycles on the traffic side of your vehicle"
       }
