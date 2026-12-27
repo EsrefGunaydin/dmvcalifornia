@@ -60,7 +60,7 @@
           "No dar vuelta en U"
         ],
         "correctAnswer": 1,
-        "explanation": "Una señal rectangular roja de WRONG WAY (Dirección Equivocada) indica que está conduciendo en dirección contraria al tráfico. Debe girar y salir inmediatamente.",
+        "explanation": "Una señal rectangular roja de WRONG WAY (Dirección Equivocada) indica que está conduciendo en dirección contraria al tráfico. Cuando sea seguro, retroceda o dé la vuelta.",
         "category": "Regulatory Signs",
         "difficulty": "easy"
       },
@@ -153,12 +153,12 @@
         "question": "¿Qué significa esta señal?",
         "image": "/images/traffic-signs-2/maximum-speed-limit.jpeg",
         "options": [
-          "Velocidad mínima 55 mph",
-          "Velocidad máxima 55 mph",
-          "Velocidad recomendada 55 mph"
+          "Velocidad mínima 65 mph",
+          "Velocidad máxima 65 mph",
+          "Velocidad recomendada 65 mph"
         ],
         "correctAnswer": 1,
-        "explanation": "Esta señal blanca rectangular indica el límite máximo de velocidad legal en esa carretera. No debe exceder 55 mph.",
+        "explanation": "Esta señal blanca rectangular indica el límite máximo de velocidad legal en esa carretera. No debe exceder 65 mph.",
         "category": "Regulatory Signs",
         "difficulty": "easy"
       },
@@ -181,7 +181,7 @@
         "question": "¿Qué significa esta señal?",
         "image": "/images/traffic-signs-2/school-zone.jpeg",
         "options": [
-          "Zona escolar - reduzca velocidad cuando los niños estén presentes",
+          "Zona escolar - reduzca la velocidad cuando los niños estén presentes",
           "Parque infantil adelante",
           "Guardería cercana"
         ],
@@ -280,11 +280,11 @@
         "image": "/images/traffic-signs-2/divided-highway-ends.jpeg",
         "options": [
           "Carretera dividida comienza",
-          "Carretera dividida termina - tráfico en ambos sentidos adelante",
+          "Debe girar a la derecha o a la izquierda adelante",
           "Puente adelante"
         ],
         "correctAnswer": 1,
-        "explanation": "Esta señal indica que la carretera dividida termina adelante. Pronto habrá tráfico en ambas direcciones en el mismo camino.",
+        "explanation": "Esta señal amarilla con una flecha doble indica que el camino termina adelante en una intersección en T. Debe reducir la velocidad y girar a la derecha o a la izquierda.",
         "category": "Warning Signs",
         "difficulty": "medium"
       },
@@ -326,7 +326,7 @@
           "Puente bajo adelante"
         ],
         "correctAnswer": 1,
-        "explanation": "Esta señal advierte sobre un puente angosto o sección estrecha del camino adelante. Debe reducir la velocidad y estar preparado para encontrar el ancho reducido.",
+        "explanation": "Esta señal advierte sobre un puente angosto o sección estrecha del camino adelante. Debe reducir la velocidad y estar preparado para un camino más angosto.",
         "category": "Warning Signs",
         "difficulty": "medium"
       },
@@ -335,7 +335,7 @@
         "question": "¿Qué significa esta señal?",
         "image": "/images/traffic-signs-2/low-clearance.jpeg",
         "options": [
-          "Túnel bajo adelante - verifique altura del vehículo",
+          "Altura limitada adelante - verifique la altura del vehículo",
           "Puente angosto",
           "Zona de inundaciones"
         ],
@@ -378,11 +378,11 @@
         "image": "/images/traffic-signs-2/flagger-ahead.jpeg",
         "options": [
           "Trabajadores en la carretera",
-          "Persona señalizando el tráfico adelante - siga sus instrucciones",
+          "Persona dirigiendo el tráfico adelante - siga sus instrucciones",
           "Zona escolar"
         ],
         "correctAnswer": 1,
-        "explanation": "Esta señal indica que hay una persona señalizando el tráfico adelante, generalmente en zonas de construcción. Debe seguir sus señales manuales.",
+        "explanation": "Esta señal indica que hay una persona dirigiendo el tráfico adelante, generalmente en zonas de construcción. Debe seguir sus señales manuales.",
         "category": "Warning Signs",
         "difficulty": "medium"
       },
@@ -391,12 +391,12 @@
         "question": "¿Qué significa esta señal?",
         "image": "/images/traffic-signs-2/hospital-ahead.jpeg",
         "options": [
-          "Hospital adelante - mantenga el ruido al mínimo",
+          "Hospital cerca",
           "Zona de primeros auxilios",
           "Clínica médica"
         ],
         "correctAnswer": 0,
-        "explanation": "Esta señal indica que hay un hospital adelante. Debe reducir el ruido (no tocar bocina innecesariamente) y conducir con cuidado especial.",
+        "explanation": "Esta señal azul con una H indica que hay un hospital cerca. Es una señal informativa que guía a los conductores hacia los servicios médicos.",
         "category": "Guide Signs",
         "difficulty": "medium"
       },
@@ -406,11 +406,11 @@
         "image": "/images/traffic-signs-2/railroad-crossing-cross.jpeg",
         "options": [
           "Intersección adelante",
-          "Cruce de ferrocarril - detenga si se acerca un tren",
+          "Cruce de ferrocarril - deténgase si se acerca un tren",
           "Camino cerrado"
         ],
         "correctAnswer": 1,
-        "explanation": "Esta es la señal estándar de cruce de ferrocarril (cruzada). Debe detenerse cuando las luces parpadeen o la barrera baje, y esperar hasta que sea seguro cruzar.",
+        "explanation": "Esta es la señal estándar de cruce de ferrocarril (en forma de X). Debe detenerse cuando las luces parpadeen o la barrera baje, y esperar hasta que sea seguro cruzar.",
         "category": "Warning Signs",
         "difficulty": "easy"
       },
@@ -430,15 +430,15 @@
       },
       {
         "id": 31,
-        "question": "Esta señal de advertencia amarilla en blanco se usa para:",
+        "question": "Esta señal de advertencia amarilla en forma de diamante, sin texto, se usa para:",
         "image": "/images/traffic-signs-2/warning-yellow-blank.png",
         "options": [
-          "Señales de advertencia de construcción temporal",
+          "Señales que advierten sobre peligros o condiciones del camino adelante",
           "Señales de límite de velocidad",
           "Señales direccionales"
         ],
         "correctAnswer": 0,
-        "explanation": "Las señales amarillas en forma de diamante se usan para advertencias. Este formato en blanco se puede usar para advertencias temporales o de construcción con texto añadido.",
+        "explanation": "Las señales amarillas en forma de diamante advierten sobre peligros o condiciones del camino adelante. Las señales de construcción temporal son anaranjadas.",
         "category": "Warning Signs",
         "difficulty": "hard"
       },
@@ -447,7 +447,7 @@
         "question": "Esta señal de cruce de ferrocarril circular amarilla indica:",
         "image": "/images/traffic-signs-2/railroad-crossing-blank-yellow.png",
         "options": [
-          "Cruce de ferrocarril adelante - reduzca velocidad y esté alerta",
+          "Cruce de ferrocarril adelante - reduzca la velocidad y esté alerta",
           "Área de construcción",
           "Camino cerrado"
         ],

@@ -1,0 +1,515 @@
+[
+ {
+  "id": 1,
+  "image": "/images/traffic-signs-2/keep-to-the-right.jpeg",
+  "meanings": {
+   "en": "Drive to the right",
+   "es": "Conduzca por la derecha",
+   "tr": "Sağdan gidin",
+   "zh": "靠右行驶",
+   "ar": "سِر على اليمين",
+   "hy": "Շարժվեք աջ կողմով",
+   "fa": "از سمت راست برانید",
+   "pa": "ਸੱਜੇ ਪਾਸੇ ਚੱਲੋ",
+   "ru": "Держитесь правее",
+   "tl": "Magmaneho pakanan",
+   "vi": "Đi về bên phải",
+   "ko": "오른쪽으로 운전하시오",
+   "hi": "दाईं ओर चलें"
+  }
+ },
+ {
+  "id": 2,
+  "image": "/images/traffic-signs/left-turn-yield-on-green.webp",
+  "meanings": {
+   "en": "You may turn left on a green light when it is safe",
+   "es": "Puede girar a la izquierda con luz verde cuando sea seguro",
+   "tr": "Güvenli olduğunda yeşil ışıkta sola dönebilirsiniz",
+   "zh": "绿灯且安全时可以左转",
+   "ar": "يمكنك الانعطاف يساراً عند الضوء الأخضر حين يكون آمناً",
+   "hy": "Կարող եք ձախ թեքվել կանաչ լույսի դեպքում, երբ ապահով է",
+   "fa": "وقتی چراغ سبز است و ایمن باشد می‌توانید به چپ بپیچید",
+   "pa": "ਹਰੀ ਬੱਤੀ 'ਤੇ ਜਦੋਂ ਸੁਰੱਖਿਅਤ ਹੋਵੇ ਤਾਂ ਖੱਬੇ ਮੁੜ ਸਕਦੇ ਹੋ",
+   "ru": "Можно повернуть налево на зелёный свет, когда это безопасно",
+   "tl": "Maaari kang kumaliwa sa berdeng ilaw kapag ligtas",
+   "vi": "Bạn có thể rẽ trái khi đèn xanh và khi an toàn",
+   "ko": "녹색 신호에서 안전할 때 좌회전할 수 있습니다",
+   "hi": "हरी बत्ती पर सुरक्षित होने पर आप बाएं मुड़ सकते हैं"
+  }
+ },
+ {
+  "id": 32,
+  "image": "/images/traffic-signs-2/no-left-turn.jpeg",
+  "meanings": {
+   "en": "No left turn",
+   "es": "Prohibido girar a la izquierda",
+   "tr": "Sola dönüş yasak",
+   "zh": "禁止左转",
+   "ar": "ممنوع الانعطاف يساراً",
+   "hy": "Ձախ թեքումն արգելված է",
+   "fa": "گردش به چپ ممنوع",
+   "pa": "ਖੱਬੇ ਮੁੜਨਾ ਮਨ੍ਹਾ ਹੈ",
+   "ru": "Поворот налево запрещён",
+   "tl": "Bawal kumaliwa",
+   "vi": "Cấm rẽ trái",
+   "ko": "좌회전 금지",
+   "hi": "बाएं मुड़ना निषेध"
+  }
+ },
+ {
+  "id": 20,
+  "image": "/images/traffic-signs-2/do-not-enter.jpeg",
+  "meanings": {
+   "en": "Do not enter the road from your direction",
+   "es": "No entre al camino desde su dirección",
+   "tr": "Yola sizin yönünüzden girmeyin",
+   "zh": "不要从您的方向驶入该道路",
+   "ar": "لا تدخل الطريق من اتجاهك",
+   "hy": "Մի՛ մտեք ճանապարհ ձեր ուղղությունից",
+   "fa": "از جهت خود وارد جاده نشوید",
+   "pa": "ਆਪਣੀ ਦਿਸ਼ਾ ਤੋਂ ਸੜਕ ਵਿੱਚ ਨਾ ਵੜੋ",
+   "ru": "Не въезжайте на дорогу со своего направления",
+   "tl": "Huwag pumasok sa kalsada mula sa iyong direksyon",
+   "vi": "Không vào đường từ hướng của mình",
+   "ko": "당신 방향에서 도로에 진입하지 마시오",
+   "hi": "अपनी दिशा से सड़क में प्रवेश न करें"
+  }
+ },
+ {
+  "id": 9,
+  "image": "/images/traffic-signs/sign-7.webp",
+  "meanings": {
+   "en": "Right lane ends ahead",
+   "es": "El carril derecho termina más adelante",
+   "tr": "İleride sağ şerit bitiyor",
+   "zh": "前方右车道结束",
+   "ar": "المسار الأيمن ينتهي أمامك",
+   "hy": "Աջ գոտին ավարտվում է առջևում",
+   "fa": "خط سمت راست پیش رو تمام می‌شود",
+   "pa": "ਅੱਗੇ ਸੱਜੀ ਲੇਨ ਖਤਮ ਹੁੰਦੀ ਹੈ",
+   "ru": "Правая полоса заканчивается впереди",
+   "tl": "Matatapos ang kanang linya sa unahan",
+   "vi": "Làn phải kết thúc phía trước",
+   "ko": "전방에서 오른쪽 차선이 끝남",
+   "hi": "आगे दाईं लेन समाप्त होती है"
+  }
+ },
+ {
+  "id": 10,
+  "image": "/images/traffic-signs-2/no-uturn.jpeg",
+  "meanings": {
+   "en": "No U-turn",
+   "es": "Prohibida la vuelta en U",
+   "tr": "U dönüşü yapılmaz",
+   "zh": "禁止掉头",
+   "ar": "ممنوع الالتفاف للخلف",
+   "hy": "U-աձև շրջադարձն արգելված է",
+   "fa": "دور زدن ممنوع",
+   "pa": "U-ਟਰਨ ਮਨ੍ਹਾ ਹੈ",
+   "ru": "Разворот запрещён",
+   "tl": "Bawal mag-U-turn",
+   "vi": "Cấm quay đầu xe",
+   "ko": "유턴 금지",
+   "hi": "यू-टर्न निषेध"
+  }
+ },
+ {
+  "id": 8,
+  "image": "/images/traffic-signs-2/stop.jpeg",
+  "meanings": {
+   "en": "Stop",
+   "es": "Alto",
+   "tr": "Dur",
+   "zh": "停车",
+   "ar": "قف",
+   "hy": "Կանգ",
+   "fa": "توقف",
+   "pa": "ਰੁਕੋ",
+   "ru": "Стоп",
+   "tl": "Huminto",
+   "vi": "Dừng",
+   "ko": "정지",
+   "hi": "रुकें"
+  }
+ },
+ {
+  "id": 12,
+  "image": "/images/traffic-signs-2/yield.jpeg",
+  "meanings": {
+   "en": "Give the right-of-way to cross traffic",
+   "es": "Ceda el derecho de paso al tránsito que cruza",
+   "tr": "Kesişen trafiğe yol verin",
+   "zh": "让行交叉车流",
+   "ar": "أفسح الطريق للمرور المتقاطع",
+   "hy": "Զիջեք հատող երթևեկությանը",
+   "fa": "به ترافیک متقاطع حق تقدم بدهید",
+   "pa": "ਪਾਰ ਕਰਨ ਵਾਲੇ ਟ੍ਰੈਫਿਕ ਨੂੰ ਰਾਹ ਦਿਓ",
+   "ru": "Уступите дорогу транспорту на пересекающей дороге",
+   "tl": "Magbigay-daan sa tumatawid na trapiko",
+   "vi": "Nhường đường cho dòng xe cắt ngang",
+   "ko": "교차 차량에 우선 통행권을 양보하시오",
+   "hi": "क्रॉस यातायात को रास्ता दें"
+  }
+ },
+ {
+  "id": 11,
+  "image": "/images/traffic-signs/cross-road-sign.webp",
+  "meanings": {
+   "en": "Another road crosses yours",
+   "es": "Otro camino cruza el suyo",
+   "tr": "Başka bir yol sizinkini kesiyor",
+   "zh": "另一条道路与您的道路交叉",
+   "ar": "طريق آخر يتقاطع مع طريقك",
+   "hy": "Մեկ այլ ճանապարհ հատում է ձերը",
+   "fa": "جاده دیگری جاده شما را قطع می‌کند",
+   "pa": "ਇੱਕ ਹੋਰ ਸੜਕ ਤੁਹਾਡੀ ਸੜਕ ਨੂੰ ਕੱਟਦੀ ਹੈ",
+   "ru": "Другая дорога пересекает вашу",
+   "tl": "May ibang kalsada na tumatawid sa iyong kalsada",
+   "vi": "Một con đường khác cắt ngang đường của bạn",
+   "ko": "다른 도로가 당신의 도로와 교차함",
+   "hi": "दूसरी सड़क आपकी सड़क को काटती है"
+  }
+ },
+ {
+  "id": 13,
+  "image": "/images/traffic-signs/right-curve-sign.webp",
+  "meanings": {
+   "en": "Right curve ahead",
+   "es": "Curva a la derecha más adelante",
+   "tr": "İleride sağa viraj",
+   "zh": "前方右弯",
+   "ar": "منعطف يميني أمامك",
+   "hy": "Առջևում աջ շրջադարձ",
+   "fa": "پیچ به راست پیش رو",
+   "pa": "ਅੱਗੇ ਸੱਜਾ ਮੋੜ",
+   "ru": "Впереди дорога изгибается вправо",
+   "tl": "May kurba pakanan sa unahan",
+   "vi": "Khúc cua phải phía trước",
+   "ko": "전방에 우측 커브",
+   "hi": "आगे दायां मोड़"
+  }
+ },
+ {
+  "id": 14,
+  "image": "/images/traffic-signs/sign-26.webp",
+  "meanings": {
+   "en": "There is a traffic signal ahead",
+   "es": "Hay un semáforo más adelante",
+   "tr": "İleride bir trafik ışığı var",
+   "zh": "前方有交通信号灯",
+   "ar": "توجد إشارة مرور أمامك",
+   "hy": "Առջևում լուսացույց կա",
+   "fa": "پیش رو یک چراغ راهنمایی وجود دارد",
+   "pa": "ਅੱਗੇ ਟ੍ਰੈਫਿਕ ਸਿਗਨਲ ਹੈ",
+   "ru": "Впереди светофор",
+   "tl": "May ilaw-trapiko sa unahan",
+   "vi": "Phía trước có đèn giao thông",
+   "ko": "전방에 신호등이 있음",
+   "hi": "आगे एक ट्रैफिक सिग्नल है"
+  }
+ },
+ {
+  "id": 33,
+  "image": "/images/traffic-signs-2/pedestrian-crossing.jpeg",
+  "meanings": {
+   "en": "Pedestrian crossing ahead",
+   "es": "Cruce peatonal más adelante",
+   "tr": "İleride yaya geçidi",
+   "zh": "前方有人行横道",
+   "ar": "ممر مشاة أمامك",
+   "hy": "Առջևում հետիոտնային անցում",
+   "fa": "گذرگاه عابر پیاده پیش رو",
+   "pa": "ਅੱਗੇ ਪੈਦਲ ਕਰਾਸਿੰਗ",
+   "ru": "Впереди пешеходный переход",
+   "tl": "Pedestrian crossing sa unahan",
+   "vi": "Phía trước có vạch qua đường cho người đi bộ",
+   "ko": "전방에 보행자 횡단",
+   "hi": "आगे पैदल यात्री क्रॉसिंग"
+  }
+ },
+ {
+  "id": 17,
+  "image": "/images/traffic-signs/slower-traffic-keep-right-sign.webp",
+  "meanings": {
+   "en": "Drive in the right lane if you are driving slower than traffic",
+   "es": "Conduzca por el carril derecho si va más lento que el tránsito",
+   "tr": "Trafikten yavaş gidiyorsanız sağ şeritte sürün",
+   "zh": "如果您比车流慢就在右车道行驶",
+   "ar": "سِر في المسار الأيمن إذا كنت أبطأ من المرور",
+   "hy": "Վարեք աջ գոտում, եթե ավելի դանդաղ եք վարում, քան մյուս մեքենաները",
+   "fa": "اگر کندتر از ترافیک می‌روید در خط سمت راست برانید",
+   "pa": "ਜੇ ਤੁਸੀਂ ਟ੍ਰੈਫਿਕ ਤੋਂ ਹੌਲੀ ਚੱਲ ਰਹੇ ਹੋ ਤਾਂ ਸੱਜੀ ਲੇਨ ਵਿੱਚ ਚੱਲੋ",
+   "ru": "Двигайтесь по правой полосе, если едете медленнее потока",
+   "tl": "Magmaneho sa kanang linya kung mas mabagal ka kaysa sa trapiko",
+   "vi": "Lái ở làn phải nếu bạn đi chậm hơn dòng xe",
+   "ko": "교통 흐름보다 느리게 운전하면 오른쪽 차선으로 운전하시오",
+   "hi": "यदि आप यातायात से धीमे चल रहे हैं तो दाईं लेन में चलें"
+  }
+ },
+ {
+  "id": 18,
+  "image": "/images/traffic-signs/sign-15.webp",
+  "meanings": {
+   "en": "Another lane is merging with yours",
+   "es": "Otro carril se incorpora al suyo",
+   "tr": "Başka bir şerit sizinkine katılıyor",
+   "zh": "另一条车道正在并入您的车道",
+   "ar": "مسار آخر يندمج مع مسارك",
+   "hy": "Մեկ այլ գոտի միանում է ձերին",
+   "fa": "خط دیگری در حال ادغام با خط شماست",
+   "pa": "ਇੱਕ ਹੋਰ ਲੇਨ ਤੁਹਾਡੀ ਲੇਨ ਨਾਲ ਰਲ਼ ਰਹੀ ਹੈ",
+   "ru": "Другая полоса вливается в вашу",
+   "tl": "May ibang linya na sumasanib sa iyong linya",
+   "vi": "Một làn khác đang nhập vào làn của bạn",
+   "ko": "다른 차선이 당신 차선과 합류함",
+   "hi": "दूसरी लेन आपकी लेन में मिल रही है"
+  }
+ },
+ {
+  "id": 21,
+  "image": "/images/traffic-signs/no-right-turn-sign.webp",
+  "meanings": {
+   "en": "No right turn",
+   "es": "Prohibido girar a la derecha",
+   "tr": "Sağa dönülmez",
+   "zh": "禁止右转",
+   "ar": "ممنوع الانعطاف يميناً",
+   "hy": "Աջ թեքումն արգելված է",
+   "fa": "گردش به راست ممنوع",
+   "pa": "ਸੱਜੇ ਮੁੜਨਾ ਮਨ੍ਹਾ ਹੈ",
+   "ru": "Поворот направо запрещён",
+   "tl": "Bawal kumanan",
+   "vi": "Cấm rẽ phải",
+   "ko": "우회전 금지",
+   "hi": "दाएं मुड़ना निषेध"
+  }
+ },
+ {
+  "id": 22,
+  "image": "/images/traffic-signs/rest-area-1-mile-sign.webp",
+  "meanings": {
+   "en": "A rest area is ahead",
+   "es": "Hay un área de descanso más adelante",
+   "tr": "İleride bir dinlenme alanı var",
+   "zh": "前方有休息区",
+   "ar": "توجد منطقة استراحة أمامك",
+   "hy": "Առջևում հանգստի գոտի կա",
+   "fa": "پیش رو یک محل استراحت وجود دارد",
+   "pa": "ਅੱਗੇ ਆਰਾਮ ਖੇਤਰ ਹੈ",
+   "ru": "Впереди зона отдыха",
+   "tl": "May rest area sa unahan",
+   "vi": "Phía trước có khu nghỉ",
+   "ko": "전방에 휴게소가 있음",
+   "hi": "आगे एक विश्राम क्षेत्र है"
+  }
+ },
+ {
+  "id": 23,
+  "image": "/images/traffic-signs/sign-25.webp",
+  "meanings": {
+   "en": "Divided highway ahead",
+   "es": "Carretera dividida más adelante",
+   "tr": "İleride bölünmüş yol",
+   "zh": "前方有分隔式公路",
+   "ar": "طريق سريع مقسوم أمامك",
+   "hy": "Առջևում բաժանված մայրուղի",
+   "fa": "بزرگراه با جداکننده میانی پیش رو",
+   "pa": "ਅੱਗੇ ਵੰਡਿਆ ਹੋਇਆ ਹਾਈਵੇ",
+   "ru": "Впереди разделённое шоссе",
+   "tl": "Divided highway sa unahan",
+   "vi": "Phía trước có đường có dải phân cách",
+   "ko": "전방에 중앙분리대가 있는 도로",
+   "hi": "आगे विभाजित राजमार्ग"
+  }
+ },
+ {
+  "id": 26,
+  "image": "/images/traffic-signs-2/wrong-way.jpeg",
+  "meanings": {
+   "en": "You are going the wrong way",
+   "es": "Va en la dirección equivocada en un camino de un solo sentido",
+   "tr": "Tek yönlü bir yolda yanlış yöne gidiyorsunuz",
+   "zh": "您在单行道上逆行",
+   "ar": "أنت تسير في الاتجاه الخاطئ على طريق باتجاه واحد",
+   "hy": "Միակողմանի ճանապարհով գնում եք սխալ ուղղությամբ",
+   "fa": "در یک جاده یک‌طرفه در جهت اشتباه می‌روید",
+   "pa": "ਤੁਸੀਂ ਇੱਕ-ਪਾਸੀ ਸੜਕ 'ਤੇ ਗਲਤ ਦਿਸ਼ਾ ਵਿੱਚ ਜਾ ਰਹੇ ਹੋ",
+   "ru": "Вы едете в неправильном направлении по дороге с односторонним движением",
+   "tl": "Mali ang iyong direksyon sa isang one-way na kalsada",
+   "vi": "Bạn đang đi sai chiều trên đường một chiều",
+   "ko": "일방통행로에서 잘못된 방향으로 가고 있습니다",
+   "hi": "आप एकतरफा सड़क पर गलत दिशा में जा रहे हैं"
+  }
+ },
+ {
+  "id": 27,
+  "image": "/images/traffic-signs-2/school-zone.jpeg",
+  "meanings": {
+   "en": "School zone ahead",
+   "es": "Zona escolar más adelante",
+   "tr": "İleride okul bölgesi",
+   "zh": "前方有学校区",
+   "ar": "منطقة مدرسة أمامك",
+   "hy": "Առջևում դպրոցական գոտի",
+   "fa": "منطقه مدرسه پیش رو",
+   "pa": "ਅੱਗੇ ਸਕੂਲ ਜ਼ੋਨ",
+   "ru": "Впереди школьная зона",
+   "tl": "May school zone sa unahan",
+   "vi": "Phía trước có khu vực trường học",
+   "ko": "전방에 어린이 보호구역",
+   "hi": "आगे स्कूल क्षेत्र"
+  }
+ },
+ {
+  "id": 28,
+  "image": "/images/traffic-signs-2/railroad-crossing.jpeg",
+  "meanings": {
+   "en": "Railroad crossing ahead",
+   "es": "Cruce de ferrocarril más adelante",
+   "tr": "İleride demiryolu geçidi",
+   "zh": "前方有铁路道口",
+   "ar": "معبر سكة حديد أمامك",
+   "hy": "Առջևում երկաթուղային անցում",
+   "fa": "گذرگاه راه‌آهن پیش رو",
+   "pa": "ਅੱਗੇ ਰੇਲਵੇ ਕਰਾਸਿੰਗ",
+   "ru": "Впереди железнодорожный переезд",
+   "tl": "May railroad crossing sa unahan",
+   "vi": "Phía trước có đường ray xe lửa",
+   "ko": "전방에 철도 건널목",
+   "hi": "आगे रेलवे क्रॉसिंग"
+  }
+ },
+ {
+  "id": 29,
+  "image": "/images/traffic-signs-2/slippery-when-wet.jpeg",
+  "meanings": {
+   "en": "Slippery when wet",
+   "es": "Resbaloso cuando está mojado",
+   "tr": "Islakken kaygan",
+   "zh": "潮湿时打滑",
+   "ar": "زلق عند البلل",
+   "hy": "Սայթաքուն է, երբ թաց է",
+   "fa": "لغزنده هنگام خیسی",
+   "pa": "ਗਿੱਲੇ ਹੋਣ 'ਤੇ ਤਿਲਕਣ",
+   "ru": "Скользко во время дождя",
+   "tl": "Madulas kapag basa",
+   "vi": "Trơn trượt khi ướt",
+   "ko": "젖으면 미끄러움",
+   "hi": "गीला होने पर फिसलन"
+  }
+ },
+ {
+  "id": 30,
+  "image": "/images/traffic-signs-2/hospital-ahead.jpeg",
+  "meanings": {
+   "en": "Hospital ahead",
+   "es": "Hospital más adelante",
+   "tr": "İleride hastane",
+   "zh": "前方有医院",
+   "ar": "مستشفى أمامك",
+   "hy": "Առջևում հիվանդանոց",
+   "fa": "بیمارستان پیش رو",
+   "pa": "ਅੱਗੇ ਹਸਪਤਾਲ",
+   "ru": "Впереди больница",
+   "tl": "May ospital sa unahan",
+   "vi": "Phía trước có bệnh viện",
+   "ko": "전방에 병원",
+   "hi": "आगे अस्पताल"
+  }
+ },
+ {
+  "id": 34,
+  "image": "/images/traffic-signs-2/steep-hill-ahead.jpeg",
+  "meanings": {
+   "en": "Steep hill ahead",
+   "es": "Pendiente pronunciada más adelante",
+   "tr": "İleride dik iniş",
+   "zh": "前方有陡坡",
+   "ar": "منحدر شديد أمامك",
+   "hy": "Առջևում զառիթափ բլուր",
+   "fa": "سراشیبی تند پیش رو",
+   "pa": "ਅੱਗੇ ਤਿੱਖੀ ਢਲਾਣ",
+   "ru": "Впереди крутой спуск",
+   "tl": "May matarik na burol sa unahan",
+   "vi": "Phía trước có dốc đứng",
+   "ko": "전방에 가파른 언덕",
+   "hi": "आगे तीव्र ढलान"
+  }
+ },
+ {
+  "id": 35,
+  "image": "/images/traffic-signs/winding-road.webp",
+  "meanings": {
+   "en": "Winding road ahead",
+   "es": "Camino sinuoso más adelante",
+   "tr": "İleride dolambaçlı yol",
+   "zh": "前方有蜿蜒道路",
+   "ar": "طريق متعرّج أمامك",
+   "hy": "Առջևում ոլորապտույտ ճանապարհ",
+   "fa": "جاده پرپیچ‌وخم پیش رو",
+   "pa": "ਅੱਗੇ ਘੁਮਾਅਦਾਰ ਸੜਕ",
+   "ru": "Впереди извилистая дорога",
+   "tl": "Paliko-likong kalsada sa unahan",
+   "vi": "Đường quanh co phía trước",
+   "ko": "전방에 구불구불한 도로",
+   "hi": "आगे घुमावदार सड़क"
+  }
+ },
+ {
+  "id": 36,
+  "image": "/images/traffic-signs-2/flagger-ahead.jpeg",
+  "meanings": {
+   "en": "Worker directing traffic ahead",
+   "es": "Señalero (trabajador dirigiendo el tránsito) más adelante",
+   "tr": "İleride işaretçi (trafiği yöneten görevli)",
+   "zh": "前方有旗手（指挥交通的工作人员）",
+   "ar": "مُوجِّه مرور (عامل ينظّم المرور) أمامك",
+   "hy": "Առջևում դրոշակակիր (երթևեկությունը կարգավորող աշխատող)",
+   "fa": "پرچم‌دار (کارگر هدایت‌کننده ترافیک) پیش رو",
+   "pa": "ਅੱਗੇ ਫਲੈਗਰ (ਟ੍ਰੈਫਿਕ ਨਿਰਦੇਸ਼ਿਤ ਕਰਨ ਵਾਲਾ ਕਾਮਾ)",
+   "ru": "Впереди регулировщик (рабочий, направляющий движение)",
+   "tl": "May flagger (manggagawang nagdidirekta ng trapiko) sa unahan",
+   "vi": "Phía trước có người cầm cờ điều khiển giao thông",
+   "ko": "전방에 수신호원(교통 정리 작업자)",
+   "hi": "आगे झंडा दिखाने वाला (यातायात निर्देशित करने वाला कर्मचारी)"
+  }
+ },
+ {
+  "id": 38,
+  "image": "/images/traffic-signs/sign-29.webp",
+  "meanings": {
+   "en": "Do not pass other vehicles",
+   "es": "No rebase a otros vehículos por ningún motivo",
+   "tr": "Hiçbir nedenle başka araçları geçmeyin",
+   "zh": "无论任何原因都不要超越其他车辆",
+   "ar": "لا تتجاوز المركبات الأخرى لأي سبب",
+   "hy": "Ոչ մի պատճառով մի՛ վազանցեք այլ մեքենաներին",
+   "fa": "به هیچ دلیلی از خودروهای دیگر سبقت نگیرید",
+   "pa": "ਕਿਸੇ ਵੀ ਕਾਰਨ ਹੋਰ ਵਾਹਨਾਂ ਨੂੰ ਓਵਰਟੇਕ ਨਾ ਕਰੋ",
+   "ru": "Не обгоняйте другие машины ни по какой причине",
+   "tl": "Huwag lumampas sa ibang sasakyan sa anumang dahilan",
+   "vi": "Không vượt xe khác vì bất kỳ lý do gì",
+   "ko": "어떤 이유로도 다른 차량을 추월하지 마시오",
+   "hi": "किसी भी कारण से अन्य वाहनों को ओवरटेक न करें"
+  }
+ },
+ {
+  "id": 7,
+  "image": "/images/traffic-signs/sign-9.webp",
+  "meanings": {
+   "en": "Lane for cars with 2 or more people (HOV)",
+   "es": "Carril para vehículos con 2 o más personas (HOV)",
+   "tr": "2 veya daha fazla kişi taşıyan araçlar için şerit (HOV)",
+   "zh": "2人或以上共乘车道 (HOV)",
+   "ar": "مسار للمركبات التي تقل شخصين أو أكثر (HOV)",
+   "hy": "Գոտի 2 կամ ավելի մարդ տեղափոխող մեքենաների համար (HOV)",
+   "fa": "خط ویژه خودروهای دارای ۲ سرنشین یا بیشتر (HOV)",
+   "pa": "2 ਜਾਂ ਵੱਧ ਲੋਕਾਂ ਵਾਲੇ ਵਾਹਨਾਂ ਲਈ ਲੇਨ (HOV)",
+   "ru": "Полоса для машин с 2 и более людьми (HOV)",
+   "tl": "Lane para sa sasakyang may 2 o higit pang tao (HOV)",
+   "vi": "Làn dành cho xe chở từ 2 người trở lên (HOV)",
+   "ko": "2명 이상 탑승 차량 전용 차선 (HOV)",
+   "hi": "2 या अधिक लोगों वाले वाहनों की लेन (HOV)"
+  }
+ }
+]

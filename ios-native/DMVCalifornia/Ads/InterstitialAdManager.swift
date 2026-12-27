@@ -14,28 +14,26 @@ final class InterstitialAdManager: NSObject, ObservableObject {
     /// Set when enough questions were answered; the ad shows on the next
     /// move to another question.
     private var isAdDue = false
+    private var lastShownAt: Date?
+    private var settings: AdSettings { AdSettingsStore.shared.current }
     private var failedLoadCount = 0
     private var retryTask: Task<Void, Never>?
 
     static let shared = InterstitialAdManager()
     private static let maxLoadRetries = 6
 
-    override init() {
-        super.init()
-        loadAd()
-    }
-
     // MARK: - Load Ad
 
     func loadAd() {
-        guard !isLoading else { return }
+        // AdConsent calls this again as soon as ads may load.
+        guard AdConsent.shared.canLoadAds, settings.showsFullScreen, !isLoading else { return }
 
         retryTask?.cancel()
         retryTask = nil
         isLoading = true
         isAdReady = false
 
-        let request = GADRequest()
+        let request = AdConsent.shared.makeRequest()
 
         GADInterstitialAd.load(
             withAdUnitID: Constants.AdMob.interstitialAdUnitID,
@@ -70,9 +68,26 @@ final class InterstitialAdManager: NSObject, ObservableObject {
         }
     }
 
+    func loadAdIfNeeded() {
+        if !isAdReady { loadAd() }
+    }
+
     // MARK: - Show Ad
 
-    func showAd() {
+    /// False while the last full-screen ad was too recent.
+    private var gapHasPassed: Bool {
+        guard let lastShownAt else { return true }
+        return Date().timeIntervalSince(lastShownAt) >= TimeInterval(settings.minSecondsBetweenAds)
+    }
+
+    /// After a score was sent to the leaderboard.
+    func showAdAfterScore() {
+        guard settings.fullScreenAfterScore else { return }
+        showAd()
+    }
+
+    private func showAd() {
+        guard settings.showsFullScreen, gapHasPassed else { return }
         guard let ad = interstitialAd, isAdReady else {
             print("[InterstitialAd] Ad not ready, loading new ad")
             failedLoadCount = 0
@@ -85,6 +100,7 @@ final class InterstitialAdManager: NSObject, ObservableObject {
             return
         }
 
+        lastShownAt = Date()
         ad.present(fromRootViewController: rootViewController)
     }
 
@@ -95,7 +111,7 @@ final class InterstitialAdManager: NSObject, ObservableObject {
 
         // An ad is due every N answers. It is shown by showAdIfDue(), when the
         // user moves on, not on top of the answer they just checked.
-        if questionCount >= Constants.Quiz.interstitialAdInterval {
+        if questionCount >= settings.answersBetweenAds(at: Date()) {
             questionCount = 0
             isAdDue = true
         }
@@ -103,7 +119,8 @@ final class InterstitialAdManager: NSObject, ObservableObject {
 
     /// Shows the interstitial if one is due. Call when moving to another question.
     func showAdIfDue() {
-        guard isAdDue else { return }
+        // Too soon after the last one: it stays due for the next question.
+        guard isAdDue, gapHasPassed else { return }
         isAdDue = false
         showAd()
     }

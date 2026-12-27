@@ -5,6 +5,8 @@ import Combine
 
 enum QuestionStatus {
     case unanswered
+    /// Answered in an exam, where right or wrong stays hidden.
+    case answered
     case current
     case correct
     case incorrect
@@ -12,6 +14,7 @@ enum QuestionStatus {
     var backgroundColor: String {
         switch self {
         case .unanswered: return "FEE2E2" // Light red/pink
+        case .answered: return "13203B"   // Navy
         case .current: return "EE3918"     // Orange (solid)
         case .correct: return "22C55E"     // Green
         case .incorrect: return "EF4444"   // Red
@@ -21,6 +24,7 @@ enum QuestionStatus {
     var textColor: String {
         switch self {
         case .unanswered: return "EE3918"  // Orange text
+        case .answered: return "FFFFFF"   // White text
         case .current: return "FFFFFF"     // White text
         case .correct: return "FFFFFF"     // White text
         case .incorrect: return "FFFFFF"   // White text
@@ -36,7 +40,8 @@ final class QuizDetailViewModel: ObservableObject {
     @Published var isAnswerLocked = false  // True after "Check Answer" is pressed
     @Published var userAnswers: [Int?] = []
     @Published var answeredCorrectly: [Bool?] = []  // Track if each answer was correct
-    @Published var bookmarkedQuestions: Set<Int> = []
+    /// "quiz id#question id", because a mixed set can repeat question ids.
+    @Published var bookmarkedQuestions: Set<String> = []
     @Published var isLoading = false
     @Published var error: Error?
     @Published var nativeAdRefreshKey = 0
@@ -50,7 +55,8 @@ final class QuizDetailViewModel: ObservableObject {
     // Quiz metadata
     @Published var timeLimit: Double?
     @Published var passingScore: Int?
-    @Published var isRTL: Bool = false
+    /// Where each question comes from, in the same order as `questions`.
+    private var sources: [SourcedQuestion] = []
 
     // Timer
     @Published var remainingSeconds: Int = 0
@@ -60,14 +66,22 @@ final class QuizDetailViewModel: ObservableObject {
     @Published var isShowingAd = false
     /// True from Finish (or time running out) until the quiz is reset.
     @Published private(set) var isFinished = false
+    @Published private(set) var hasLoaded = false
     private var timerTask: Task<Void, Never>?
     private var quizStartTime: Date?
+    private var wasRestored = false
     private var totalTimeLimitSeconds: Int?
     private var pausedTimeRemaining: Int = 0
     private var adNotificationObservers: [Any] = []
 
     let quizId: String
     let quizTitle: String
+    let kind: SessionKind
+    /// The mistakes in this session, to count the ones that get cleared.
+    private var mistakesAtStart: [Question] = []
+    /// Every question of the topic being practiced, not only this session's.
+    private var topicQuestions: [SourcedQuestion] = []
+    private var bestRunAtStart = 0
 
     private let quizDataService: QuizDataServiceProtocol
     private let storageService: StorageServiceProtocol
@@ -84,6 +98,7 @@ final class QuizDetailViewModel: ObservableObject {
     ) {
         self.quizId = quizId
         self.quizTitle = quizTitle
+        self.kind = SessionKind(quizId: quizId)
         self.quizDataService = quizDataService
         self.storageService = storageService
         self.apiClient = apiClient
@@ -149,6 +164,20 @@ final class QuizDetailViewModel: ObservableObject {
         return questions[currentQuestionIndex]
     }
 
+    /// The quiz the question on screen comes from.
+    private var currentQuizId: String {
+        sources.indices.contains(currentQuestionIndex) ? sources[currentQuestionIndex].quizId : quizId
+    }
+
+    /// Right-to-left for Arabic and Farsi questions.
+    var isRTL: Bool {
+        sources.indices.contains(currentQuestionIndex) && sources[currentQuestionIndex].isRTL
+    }
+
+    var unansweredCount: Int {
+        userAnswers.filter { $0 == nil }.count
+    }
+
     var totalQuestions: Int {
         questions.count
     }
@@ -176,7 +205,7 @@ final class QuizDetailViewModel: ObservableObject {
 
     var isCurrentQuestionBookmarked: Bool {
         guard let question = currentQuestion else { return false }
-        return bookmarkedQuestions.contains(question.id)
+        return bookmarkedQuestions.contains("\(currentQuizId)#\(question.id)")
     }
 
     var canCheckAnswer: Bool {
@@ -213,6 +242,17 @@ final class QuizDetailViewModel: ObservableObject {
         return limit > 0
     }
 
+    /// Right answers so far. In survival mode that is the length of the run.
+    var correctCount: Int {
+        answeredCorrectly.filter { $0 == true }.count
+    }
+
+    /// The question on screen ends the session: it is the last one, or the
+    /// mistake that ends a survival run.
+    var endsHere: Bool {
+        isLastQuestion || (kind == .survival && isAnswerLocked && !isCorrect)
+    }
+
     // MARK: - Question Status
 
     func questionStatus(at index: Int) -> QuestionStatus {
@@ -221,7 +261,7 @@ final class QuizDetailViewModel: ObservableObject {
         }
 
         guard let wasCorrect = answeredCorrectly[index] else {
-            return .unanswered
+            return userAnswers[index] == nil ? .unanswered : .answered
         }
 
         return wasCorrect ? .correct : .incorrect
@@ -233,22 +273,41 @@ final class QuizDetailViewModel: ObservableObject {
     /// attempt: it is applied before the first question is shown, so the user
     /// never sees (or answers) a fresh question 1 that is about to be replaced.
     func loadQuestions(restoring saved: QuizProgress? = nil) async {
+        guard !isLoading else { return }
         isLoading = true
         error = nil
 
         do {
-            var loadedQuestions: [Question]
+            var loadedSources: [SourcedQuestion]
             var loadedTimeLimit: Double?
             var loadedPassingScore: Int?
-            var loadedIsRTL = false
 
-            if let quiz = try await quizDataService.getQuizById(quizId) {
+            switch kind {
+            case .quiz:
+                guard let quiz = try await quizDataService.getQuizById(quizId) else {
+                    throw DataError.invalidData
+                }
                 loadedTimeLimit = quiz.timeLimit
                 loadedPassingScore = quiz.passingScore
-                loadedIsRTL = quiz.isRTL
-                loadedQuestions = quiz.questions ?? []
-            } else {
-                loadedQuestions = try await quizDataService.getQuizQuestions(quizId: quizId)
+                loadedSources = SourcedQuestion.all(in: [quiz])
+            case .exam(let license):
+                let profile = StudyProfile.shared
+                let rules = ExamRules.rules(for: license, isUnder18: profile.isUnder18 ?? false)
+                let language = ExamBuilder.language(for: license, preferred: profile.language?.code)
+                let quizzes = try await quizDataService.getAllQuizzes()
+                loadedPassingScore = rules.passingScore
+                loadedSources = Self.sameExam(saved, in: quizzes)
+                    ?? ExamBuilder.build(quizzes: quizzes, license: license, language: language, rules: rules)
+            case .mistakes:
+                loadedSources = await MistakeBank.shared.session()
+            case .topic(let topic):
+                topicQuestions = try await StudyLibrary.load(quizData: quizDataService).questions(in: topic)
+                loadedSources = PracticeLog.shared.session(from: topicQuestions)
+            case .hardest:
+                loadedSources = SourcedQuestion.all(in: [try await quizDataService.getHardestQuiz()])
+            case .survival:
+                bestRunAtStart = PracticeLog.shared.bestRun
+                loadedSources = try await StudyLibrary.load(quizData: quizDataService).all.shuffled()
             }
 
             let bookmarks = await storageService.getBookmarks()
@@ -257,11 +316,15 @@ final class QuizDetailViewModel: ObservableObject {
             // goes from "loading" straight to the final state.
             timeLimit = loadedTimeLimit
             passingScore = loadedPassingScore
-            isRTL = loadedIsRTL
-            questions = loadedQuestions
+            sources = loadedSources
+            questions = loadedSources.map { $0.question }
+            mistakesAtStart = kind == .mistakes ? questions : []
+            currentQuestionIndex = 0
+            selectedAnswer = nil
+            isAnswerLocked = false
             userAnswers = Array(repeating: nil, count: questions.count)
             answeredCorrectly = Array(repeating: nil, count: questions.count)
-            bookmarkedQuestions = Set(bookmarks.filter { $0.quizId == quizId }.map { $0.questionId })
+            bookmarkedQuestions = Set(bookmarks.map { "\($0.quizId)#\($0.questionId)" })
             isFinished = false
 
             // Record quiz start time and start timer only if not already running
@@ -282,10 +345,25 @@ final class QuizDetailViewModel: ObservableObject {
         }
 
         isLoading = false
+        hasLoaded = true
 
         // The leaderboard is optional and needs the network: never make the
-        // quiz wait for it.
-        Task { await loadLeaderboard() }
+        // quiz wait for it. A set put together for one user has none.
+        if kind == .quiz {
+            Task { await loadLeaderboard() }
+        }
+    }
+
+    /// The questions of an unfinished exam, in their old order. Nil when there
+    /// is none, or when an app update removed one of them.
+    private static func sameExam(_ saved: QuizProgress?, in quizzes: [Quiz]) -> [SourcedQuestion]? {
+        guard let references = saved?.questionReferences, !references.isEmpty else { return nil }
+        let byReference = Dictionary(
+            SourcedQuestion.all(in: quizzes).map { ($0.reference, $0) },
+            uniquingKeysWith: { first, _ in first }
+        )
+        let found = references.compactMap { byReference[$0] }
+        return found.count == references.count ? found : nil
     }
 
     // MARK: - Timer Methods
@@ -372,7 +450,8 @@ final class QuizDetailViewModel: ObservableObject {
         // Only save a quiz that has been started and not yet submitted.
         // Leaving the results screen must not bring a finished quiz back as
         // "unfinished".
-        guard !questions.isEmpty,
+        guard kind.canResume,
+              !questions.isEmpty,
               !isFinished,
               userAnswers.contains(where: { $0 != nil }) else {
             return
@@ -384,9 +463,10 @@ final class QuizDetailViewModel: ObservableObject {
             currentQuestionIndex: currentQuestionIndex,
             userAnswers: userAnswers,
             answeredCorrectly: answeredCorrectly,
-            bookmarkedQuestions: bookmarkedQuestions,
+            bookmarkedQuestions: [],
             startTime: quizStartTime ?? Date(),
-            remainingSeconds: hasTimeLimit ? remainingSeconds : nil
+            remainingSeconds: hasTimeLimit ? remainingSeconds : nil,
+            questionReferences: kind.isExam ? sources.map { $0.reference } : nil
         )
 
         try? await storageService.saveQuizProgress(progress)
@@ -407,6 +487,7 @@ final class QuizDetailViewModel: ObservableObject {
         userAnswers = progress.userAnswers
         answeredCorrectly = progress.answeredCorrectly
         quizStartTime = progress.startTime
+        wasRestored = true
 
         // Restore timer if applicable
         if let remaining = progress.remainingSeconds, remaining > 0 {
@@ -439,6 +520,20 @@ final class QuizDetailViewModel: ObservableObject {
         isFinished = false
         nativeAdRefreshKey = 0
 
+        // Short sessions keep counting toward the next ad, or a row of short
+        // survival runs would never reach one.
+        if kind.canResume || kind == .mistakes { interstitialAdManager.resetQuestionCount() }
+        wasRestored = false
+
+        // A new exam or mistakes session draws new questions.
+        guard kind == .quiz else {
+            questions = []
+            hasLoaded = false
+            quizStartTime = nil
+            Task { await loadQuestions() }
+            return
+        }
+
         // Reset quiz start time
         quizStartTime = Date()
 
@@ -446,9 +541,6 @@ final class QuizDetailViewModel: ObservableObject {
         if let limit = timeLimit, limit > 0 {
             startTimer(minutes: limit)
         }
-
-        // Reset interstitial ad counter
-        interstitialAdManager.resetQuestionCount()
     }
 
     func loadLeaderboard() async {
@@ -471,6 +563,15 @@ final class QuizDetailViewModel: ObservableObject {
         // Allow changing selection only if answer isn't locked
         guard !isAnswerLocked else { return }
         selectedAnswer = index
+
+        // An exam keeps the answer without saying if it is right. It can be
+        // changed until the exam is finished.
+        if kind.isExam {
+            let isFirstAnswer = userAnswers[currentQuestionIndex] == nil
+            userAnswers[currentQuestionIndex] = index
+            if isFirstAnswer { interstitialAdManager.trackQuestionAnswered() }
+            Task { await saveProgress() }
+        }
     }
 
     func checkAnswer() {
@@ -482,7 +583,15 @@ final class QuizDetailViewModel: ObservableObject {
 
         // Track if correct
         if let question = currentQuestion {
-            answeredCorrectly[currentQuestionIndex] = selected == question.correctAnswer
+            let isRight = selected == question.correctAnswer
+            answeredCorrectly[currentQuestionIndex] = isRight
+            MistakeBank.shared.record(question, quizId: currentQuizId, correct: isRight)
+
+            switch kind {
+            case .topic: PracticeLog.shared.recordPracticed(sources[currentQuestionIndex].reference)
+            case .survival: PracticeLog.shared.recordRun(correctCount)
+            case .quiz, .exam, .mistakes, .hardest: break
+            }
         }
 
         // Count the answer toward the next interstitial. The ad itself waits
@@ -524,20 +633,60 @@ final class QuizDetailViewModel: ObservableObject {
 
     private func loadQuestionState() {
         selectedAnswer = userAnswers[currentQuestionIndex]
-        isAnswerLocked = selectedAnswer != nil
+        isAnswerLocked = selectedAnswer != nil && !kind.isExam
     }
 
     func toggleBookmark() async {
         guard let question = currentQuestion else { return }
 
-        if bookmarkedQuestions.contains(question.id) {
-            try? await storageService.removeBookmark(questionId: question.id, quizId: quizId)
-            bookmarkedQuestions.remove(question.id)
+        let sourceId = currentQuizId
+        let reference = "\(sourceId)#\(question.id)"
+        if bookmarkedQuestions.contains(reference) {
+            try? await storageService.removeBookmark(questionId: question.id, quizId: sourceId)
+            bookmarkedQuestions.remove(reference)
         } else {
-            let bookmark = BookmarkedQuestion(from: question, quizId: quizId)
+            let bookmark = BookmarkedQuestion(from: question, quizId: sourceId)
             try? await storageService.saveBookmark(bookmark)
-            bookmarkedQuestions.insert(question.id)
+            bookmarkedQuestions.insert(reference)
         }
+    }
+
+    /// Ends a mistakes session. It counts as a study day, but not as a test:
+    /// a set of only hard questions would pull the average down.
+    func finishMistakes() -> MistakesSummary {
+        stopTimer()
+        isFinished = true
+        Task { _ = try? await storageService.updateStreak() }
+        let list = MistakeBank.shared.list
+        return MistakesSummary(
+            correct: correctCount,
+            answered: answeredCorrectly.compactMap { $0 }.count,
+            cleared: mistakesAtStart.filter { !list.contains($0) }.count,
+            remaining: list.items.count
+        )
+    }
+
+    /// Ends any session that is not a test. Like a mistakes session, it is
+    /// a study day but not a test.
+    func finishPractice() -> PracticeSummary {
+        stopTimer()
+        isFinished = true
+        Task { _ = try? await storageService.updateStreak() }
+        let log = PracticeLog.shared
+        let summaryKind: PracticeSummary.Kind
+        if case .topic(let topic) = kind {
+            summaryKind = .topic(topic, practiced: log.practicedCount(in: topicQuestions), total: topicQuestions.count)
+        } else if kind == .hardest {
+            Task { await clearSavedProgress() }
+            summaryKind = .hardest
+        } else {
+            summaryKind = .survival(best: log.bestRun, isNewBest: log.bestRun > bestRunAtStart)
+        }
+        return PracticeSummary(
+            kind: summaryKind,
+            correct: correctCount,
+            answered: answeredCorrectly.compactMap { $0 }.count
+        )
     }
 
     func finishQuiz() -> QuizResult {
@@ -556,7 +705,7 @@ final class QuizDetailViewModel: ObservableObject {
         var elapsedSeconds: Int? = nil
         if hasTimeLimit, let total = totalTimeLimitSeconds {
             elapsedSeconds = max(0, total - remainingSeconds)
-        } else if let startTime = quizStartTime {
+        } else if let startTime = quizStartTime, !wasRestored {
             elapsedSeconds = Int(Date().timeIntervalSince(startTime))
         }
 
@@ -568,7 +717,9 @@ final class QuizDetailViewModel: ObservableObject {
 
             if selected == question.correctAnswer {
                 correctCount += 1
-            } else if let selected = selected {
+            } else if selected != nil || kind.isExam {
+                // In an exam a question left empty is a wrong answer too.
+                let selected = selected ?? -1
                 wrongAnswers.append(WrongAnswer(
                     questionId: question.id,
                     question: question.question,
@@ -579,6 +730,17 @@ final class QuizDetailViewModel: ObservableObject {
                     correctText: question.options.indices.contains(question.correctAnswer) ? question.options[question.correctAnswer] : nil,
                     explanation: question.explanation
                 ))
+            }
+        }
+
+        // Checked answers were recorded one by one; an exam's all at once.
+        if kind.isExam {
+            for (index, source) in sources.enumerated() {
+                MistakeBank.shared.record(
+                    source.question,
+                    quizId: source.quizId,
+                    correct: userAnswers[index] == source.question.correctAnswer
+                )
             }
         }
 

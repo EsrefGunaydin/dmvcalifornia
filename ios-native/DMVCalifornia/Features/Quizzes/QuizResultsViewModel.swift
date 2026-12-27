@@ -81,7 +81,7 @@ final class QuizResultsViewModel: ObservableObject {
             if showTrophyCelebration {
                 try? await Task.sleep(nanoseconds: 3_500_000_000)
             }
-            interstitialAdManager.showAd()
+            interstitialAdManager.showAdAfterScore()
 
         case .savedForLater:
             hasSubmitted = true

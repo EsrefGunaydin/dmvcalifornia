@@ -9,6 +9,9 @@ final class HomeViewModel: ObservableObject {
     @Published var recentAttempts: [QuizAttempt] = []
     /// A quiz that was started and not finished (kept for 24 hours).
     @Published var unfinishedQuiz: QuizProgress?
+    @Published private(set) var readiness = ReadinessReport.empty.readiness
+    /// Home has no ad until the first test is finished.
+    @Published private(set) var hasFinishedTest = false
     @Published var isLoading = false
     @Published var error: Error?
 
@@ -27,7 +30,9 @@ final class HomeViewModel: ObservableObject {
     /// runs every time Home appears.
     func refreshProgress() async {
         streak = await storageService.getStreak()
+        hasFinishedTest = await !storageService.getRecentActivity(limit: 1).isEmpty
         unfinishedQuiz = await storageService.getQuizProgress()
+        readiness = await ReadinessReport.load(storage: storageService, quizData: quizDataService).readiness
     }
 
     func loadData() async {
@@ -39,19 +44,12 @@ final class HomeViewModel: ObservableObject {
             async let allQuizzesTask = quizDataService.getAllQuizzes()
 
             // Load all flashcards (all languages)
-            async let englishFlashcardsTask = quizDataService.getFlashcardSets()
-            async let spanishFlashcardsTask = quizDataService.getSpanishFlashcards()
-            async let turkishFlashcardsTask = quizDataService.getTurkishFlashcards()
-            async let chineseFlashcardsTask = quizDataService.getChineseFlashcards()
+            async let flashcardsTask = quizDataService.getFlashcardSets(for: .all)
 
             let allQuizzes = try await allQuizzesTask
 
-            let (englishFlashcards, spanishFlashcards, turkishFlashcards, chineseFlashcards) = try await (
-                englishFlashcardsTask, spanishFlashcardsTask, turkishFlashcardsTask, chineseFlashcardsTask
-            )
-
             totalQuizzes = allQuizzes.count
-            totalFlashcards = englishFlashcards.count + spanishFlashcards.count + turkishFlashcards.count + chineseFlashcards.count
+            totalFlashcards = try await flashcardsTask.count
 
             // Load streak and recent activity
             streak = await storageService.getStreak()

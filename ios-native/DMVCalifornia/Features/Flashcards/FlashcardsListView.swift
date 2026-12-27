@@ -1,43 +1,49 @@
 import SwiftUI
+import Combine
 
-// MARK: - Flashcard Language Filter
-
-enum FlashcardLanguageFilter: String, CaseIterable {
-    case all = "All"
-    case english = "🇺🇸"
-    case spanish = "🇪🇸"
-    case turkish = "🇹🇷"
-    case chinese = "🇨🇳"
-}
+// MARK: - Flashcards List
 
 struct FlashcardsListView: View {
     @EnvironmentObject private var coordinator: AppCoordinator
     @StateObject private var viewModel = FlashcardsListViewModel()
 
-    private let columns = [
-        GridItem(.flexible()),
-        GridItem(.flexible())
-    ]
+    /// Two across on iPhone, more on iPad.
+    @Environment(\.horizontalSizeClass) private var widthClass
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible()), count: widthClass == .regular ? 4 : 2)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
             // Language Filter
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: DMVTheme.Spacing.sm) {
-                    ForEach(FlashcardLanguageFilter.allCases, id: \.self) { filter in
-                        FlashcardFilterChip(
-                            title: filter.rawValue,
-                            isSelected: viewModel.languageFilter == filter,
-                            count: viewModel.getCount(for: filter)
-                        ) {
-                            viewModel.languageFilter = filter
+            ScrollViewReader { proxy in
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: DMVTheme.Spacing.sm) {
+                        ForEach(LanguageFilter.allCases, id: \.self) { filter in
+                            FlashcardFilterChip(
+                                title: filter == .all ? "All" : filter.flag,
+                                isSelected: viewModel.languageFilter == filter,
+                                count: viewModel.getCount(for: filter)
+                            ) {
+                                viewModel.languageFilter = filter
+                            }
+                            .accessibilityLabel("\(filter.displayName), \(viewModel.getCount(for: filter)) sets")
+                            .accessibilityAddTraits(viewModel.languageFilter == filter ? .isSelected : [])
+                            .id(filter)
                         }
                     }
+                    .padding(.horizontal)
+                    .padding(.vertical, 1)
                 }
-                .padding(.horizontal)
+                // The study language can be far down the row.
+                .onChange(of: viewModel.isLoading) { isLoading in
+                    if !isLoading { proxy.scrollTo(viewModel.languageFilter, anchor: .center) }
+                }
+                .onChange(of: viewModel.languageFilter) { filter in
+                    withAnimation { proxy.scrollTo(filter, anchor: .center) }
+                }
             }
-            .padding(.vertical, DMVTheme.Spacing.md)
-            .background(Color.dmvBackground)
+            .padding(.vertical, DMVTheme.Spacing.sm)
 
             // Flashcard List
             if viewModel.isLoading {
@@ -53,11 +59,12 @@ struct FlashcardsListView: View {
             } else {
                 ScrollView {
                     LazyVGrid(columns: columns, spacing: DMVTheme.Spacing.md) {
-                        ForEach(viewModel.filteredFlashcardSets) { set in
+                        ForEach(Array(viewModel.filteredFlashcardSets.enumerated()), id: \.element.id) { index, set in
                             FlashcardSetCard(
                                 title: set.displayTitle,
                                 cardsCount: set.cardsCount,
-                                category: set.category
+                                category: set.category,
+                                index: index
                             ) {
                                 coordinator.navigate(to: .flashcardDeck(flashcardSet: set))
                             }
@@ -71,8 +78,11 @@ struct FlashcardsListView: View {
             AdaptiveBannerAdView()
                 .padding(.horizontal)
         }
-        .background(Color.dmvBackground)
-        .navigationTitle("Flashcards")
+        .background(Color.dmvCanvas)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            SkylineHeader(title: "Flashcards", subtitle: "Flip, remember, repeat.")
+        }
+        .toolbar(.hidden, for: .navigationBar)
         .task {
             await viewModel.loadFlashcards()
         }
@@ -98,13 +108,13 @@ struct FlashcardFilterChip: View {
                         .font(.system(size: 12))
                         .padding(.horizontal, 6)
                         .padding(.vertical, 2)
-                        .background(isSelected ? Color.white.opacity(0.2) : Color.dmvBlue.opacity(0.1))
+                        .background(isSelected ? Color.white.opacity(0.2) : Color.dmvTealSoft)
                         .cornerRadius(10)
                 }
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
-            .background(isSelected ? Color.dmvBlue : Color.dmvCard)
+            .background(isSelected ? Color.dmvTealDeep : Color.dmvCard)
             .foregroundColor(isSelected ? .white : .dmvText)
             .cornerRadius(DMVTheme.CornerRadius.full)
             .overlay(
@@ -119,48 +129,35 @@ struct FlashcardFilterChip: View {
 
 @MainActor
 final class FlashcardsListViewModel: ObservableObject {
-    @Published var flashcardSets: [FlashcardSet] = []
     @Published var filteredFlashcardSets: [FlashcardSet] = []
     @Published var isLoading = false
     @Published var error: Error?
-    @Published var languageFilter: FlashcardLanguageFilter = .all {
+    /// Starts on the study language.
+    @Published var languageFilter: LanguageFilter = StudyProfile.shared.language ?? .all {
         didSet {
             applyFilter()
         }
     }
 
     private let quizDataService: QuizDataServiceProtocol
-
-    // Flashcard counts by language
-    private var englishFlashcards: [FlashcardSet] = []
-    private var spanishFlashcards: [FlashcardSet] = []
-    private var turkishFlashcards: [FlashcardSet] = []
-    private var chineseFlashcards: [FlashcardSet] = []
+    private var setsByLanguage: [LanguageFilter: [FlashcardSet]] = [:]
+    private var languageWatch: AnyCancellable?
 
     init(quizDataService: QuizDataServiceProtocol = QuizDataService.shared) {
         self.quizDataService = quizDataService
+
+        // The language was changed in Settings while this list was built.
+        languageWatch = StudyProfile.shared.$language
+            .dropFirst()
+            .sink { [weak self] in self?.languageFilter = $0 ?? .all }
     }
 
     func loadFlashcards() async {
         isLoading = true
         do {
-            // Load all flashcard types concurrently
-            async let englishTask = quizDataService.getFlashcardSets()
-            async let spanishTask = quizDataService.getSpanishFlashcards()
-            async let turkishTask = quizDataService.getTurkishFlashcards()
-            async let chineseTask = quizDataService.getChineseFlashcards()
-
-            let (english, spanish, turkish, chinese) = try await (englishTask, spanishTask, turkishTask, chineseTask)
-
-            englishFlashcards = english
-            spanishFlashcards = spanish
-            turkishFlashcards = turkish
-            chineseFlashcards = chinese
-
-            // Combine all flashcards
-            flashcardSets = english + spanish + turkish + chinese
-
-            // Apply initial filter
+            for language in LanguageFilter.allCases {
+                setsByLanguage[language] = try await quizDataService.getFlashcardSets(for: language)
+            }
             applyFilter()
         } catch {
             self.error = error
@@ -168,34 +165,12 @@ final class FlashcardsListViewModel: ObservableObject {
         isLoading = false
     }
 
-    func getCount(for filter: FlashcardLanguageFilter) -> Int {
-        switch filter {
-        case .all:
-            return flashcardSets.count
-        case .english:
-            return englishFlashcards.count
-        case .spanish:
-            return spanishFlashcards.count
-        case .turkish:
-            return turkishFlashcards.count
-        case .chinese:
-            return chineseFlashcards.count
-        }
+    func getCount(for filter: LanguageFilter) -> Int {
+        setsByLanguage[filter]?.count ?? 0
     }
 
     private func applyFilter() {
-        switch languageFilter {
-        case .all:
-            filteredFlashcardSets = flashcardSets
-        case .english:
-            filteredFlashcardSets = englishFlashcards
-        case .spanish:
-            filteredFlashcardSets = spanishFlashcards
-        case .turkish:
-            filteredFlashcardSets = turkishFlashcards
-        case .chinese:
-            filteredFlashcardSets = chineseFlashcards
-        }
+        filteredFlashcardSets = setsByLanguage[languageFilter] ?? []
     }
 }
 

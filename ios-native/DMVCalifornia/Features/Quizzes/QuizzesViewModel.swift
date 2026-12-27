@@ -7,7 +7,8 @@ final class QuizzesViewModel: ObservableObject {
     @Published var filteredQuizzes: [Quiz] = []
     @Published var isLoading = false
     @Published var error: Error?
-    @Published var languageFilter: LanguageFilter = .all
+    /// Starts on the language picked in the setup.
+    @Published var languageFilter: LanguageFilter = StudyProfile.shared.language ?? .all
     @Published var searchQuery = ""
 
     private let quizDataService: QuizDataServiceProtocol
@@ -31,6 +32,21 @@ final class QuizzesViewModel: ObservableObject {
     init(quizDataService: QuizDataServiceProtocol = QuizDataService.shared) {
         self.quizDataService = quizDataService
         setupBindings()
+
+        // The setup, or the practice exam screen, changed the language or
+        // license while this list was already built.
+        StudyProfile.shared.$language
+            .dropFirst()
+            .sink { [weak self] in self?.languageFilter = $0 ?? .all }
+            .store(in: &cancellables)
+        StudyProfile.shared.$license
+            .dropFirst()
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in
+                guard let self else { return }
+                self.applyFilters(query: self.searchQuery, filter: self.languageFilter)
+            }
+            .store(in: &cancellables)
     }
 
     private func setupBindings() {
@@ -150,6 +166,12 @@ final class QuizzesViewModel: ObservableObject {
                 quiz.title.localizedCaseInsensitiveContains(query) ||
                 (quiz.category?.localizedCaseInsensitiveContains(query) ?? false)
             }
+        }
+
+        // Someone studying for a motorcycle or commercial license sees those
+        // tests first.
+        if let own = StudyProfile.shared.license.quizCategory {
+            result = result.filter { $0.category == own } + result.filter { $0.category != own }
         }
 
         filteredQuizzes = result

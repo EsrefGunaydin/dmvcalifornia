@@ -24,6 +24,14 @@ extension LinearGradient {
         endPoint: .trailing
     )
 
+    /// A little deeper on the left than the bar gradient, so white text on it
+    /// is easy to read.
+    static let dmvHeader = LinearGradient(
+        colors: [Color(hex: "F58A1E"), Color(hex: "F0591B"), Color(hex: "DF3A10")],
+        startPoint: .leading,
+        endPoint: .trailing
+    )
+
     /// Same colors on the diagonal, for cards.
     static let dmvSunsetCard = LinearGradient(
         colors: [.dmvSunsetStart, Color(hex: "F4511E"), .dmvSunsetEnd],
@@ -60,6 +68,41 @@ struct WaveBottom: Shape {
     }
 }
 
+/// The outline of California, drawn from map coordinates.
+struct CaliforniaShape: Shape {
+    /// Width divided by height.
+    static let aspectRatio: CGFloat = 0.863
+
+    /// Fractions of the frame, clockwise from the northwest corner.
+    private static let outline: [(x: CGFloat, y: CGFloat)] = [
+        (0.019, 0.001), (0.115, 0.001), (0.198, 0.000), (0.328, 0.002), (0.429, 0.002), (0.430, 0.184),
+        (0.429, 0.318), (0.554, 0.413), (0.673, 0.506), (0.766, 0.582), (0.833, 0.638), (0.951, 0.740),
+        (0.951, 0.753), (0.967, 0.771), (0.981, 0.798), (1.000, 0.813), (0.988, 0.827), (0.973, 0.834),
+        (0.961, 0.853), (0.965, 0.877), (0.962, 0.893), (0.942, 0.908), (0.949, 0.947), (0.962, 0.948),
+        (0.967, 0.968), (0.962, 0.977), (0.943, 0.981), (0.814, 0.991), (0.709, 1.000), (0.697, 0.986),
+        (0.697, 0.964), (0.689, 0.938), (0.675, 0.920), (0.645, 0.894), (0.606, 0.871), (0.599, 0.877),
+        (0.584, 0.873), (0.586, 0.862), (0.569, 0.841), (0.546, 0.846), (0.505, 0.830), (0.499, 0.817),
+        (0.472, 0.802), (0.441, 0.802), (0.416, 0.795), (0.383, 0.798), (0.366, 0.784), (0.370, 0.755),
+        (0.364, 0.750), (0.368, 0.729), (0.342, 0.714), (0.341, 0.692), (0.332, 0.691), (0.316, 0.673),
+        (0.304, 0.669), (0.300, 0.657), (0.262, 0.614), (0.245, 0.601), (0.241, 0.567), (0.248, 0.570),
+        (0.255, 0.550), (0.241, 0.531), (0.224, 0.534), (0.202, 0.517), (0.194, 0.503), (0.196, 0.491),
+        (0.184, 0.474), (0.184, 0.446), (0.203, 0.446), (0.195, 0.408), (0.187, 0.412), (0.186, 0.431),
+        (0.166, 0.435), (0.143, 0.420), (0.140, 0.395), (0.125, 0.376), (0.105, 0.364), (0.094, 0.350),
+        (0.066, 0.323), (0.070, 0.314), (0.057, 0.279), (0.063, 0.260), (0.054, 0.230), (0.029, 0.201),
+        (0.005, 0.185), (0.000, 0.166), (0.025, 0.120), (0.029, 0.104), (0.025, 0.092), (0.034, 0.060),
+        (0.026, 0.031), (0.015, 0.024)
+    ]
+
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        path.addLines(Self.outline.map {
+            CGPoint(x: rect.minX + $0.x * rect.width, y: rect.minY + $0.y * rect.height)
+        })
+        path.closeSubpath()
+        return path
+    }
+}
+
 // MARK: - Shared artwork
 
 /// The highway photo from the website's homepage, cropped to fill whatever
@@ -76,11 +119,177 @@ struct HighwayPhoto: View {
                 .frame(width: geo.size.width, height: geo.size.height, alignment: alignment)
                 .clipped()
         }
+        // Clipping hides the rest of the photo but it would still take taps,
+        // and so cover buttons above and below.
+        .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
 }
 
-/// The "100% Success" seal from the website's homepage.
+/// The header art of the main tabs: our orange, with the palms and skyline
+/// showing through on the right, and the wave edge at the bottom.
+struct SkylineBackdrop: View {
+    var waveDepth: CGFloat = 20
+
+    var body: some View {
+        GeometryReader { geo in
+            ZStack(alignment: .bottomTrailing) {
+                LinearGradient.dmvHeader
+
+                Image("Skyline")
+                    .resizable()
+                    .aspectRatio(contentMode: .fill)
+                    .frame(width: min(geo.size.width * 0.78, 460), height: geo.size.height, alignment: .bottomTrailing)
+                    .clipped()
+                    .mask(LinearGradient(
+                        stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.75)],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    ))
+
+                // The same orange over the photo, thinner toward the right.
+                LinearGradient(
+                    stops: [
+                        .init(color: .white, location: 0.15),
+                        .init(color: Color(hex: "F0672E"), location: 0.62),
+                        .init(color: Color(hex: "EE7C4C"), location: 1)
+                    ],
+                    startPoint: .leading,
+                    endPoint: .trailing
+                )
+                .blendMode(.multiply)
+                .opacity(0.55)
+
+                LinearGradient(
+                    colors: [Color(hex: "E5431A").opacity(0), Color(hex: "E5431A").opacity(0.38)],
+                    startPoint: UnitPoint(x: 0.2, y: 0.5),
+                    endPoint: UnitPoint(x: 0.7, y: 0.5)
+                )
+            }
+            .frame(width: geo.size.width, height: geo.size.height)
+        }
+        .clipShape(WaveBottom(depth: waveDepth))
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+/// The header of the main tabs: a large white title over the skyline art.
+struct SkylineHeader: View {
+    let title: String
+    let subtitle: String
+
+    var body: some View {
+        HStack(alignment: .top) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.system(size: 34, weight: .heavy, design: .rounded))
+                    .foregroundColor(.white)
+                    .accessibilityAddTraits(.isHeader)
+                Text(subtitle)
+                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                    .foregroundColor(.white)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal)
+        .padding(.top, DMVTheme.Spacing.md)
+        .padding(.bottom, 36)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        // The sides matter on iPhone Duo, where the tabs stand beside the page.
+        .background(SkylineBackdrop().ignoresSafeArea(edges: [.top, .horizontal]))
+    }
+}
+
+/// White card with a soft tint and a diagonal band in the corner.
+struct TintedCardBackground: View {
+    let tint: Color
+
+    var body: some View {
+        ZStack {
+            Color.dmvCard
+            LinearGradient(colors: [tint.opacity(0.12), tint.opacity(0.03)], startPoint: .topTrailing, endPoint: .bottomLeading)
+            CornerBand().fill(tint.opacity(0.09))
+        }
+    }
+
+    private struct CornerBand: Shape {
+        func path(in rect: CGRect) -> Path {
+            var path = Path()
+            path.move(to: CGPoint(x: rect.width * 0.82, y: 0))
+            path.addLine(to: CGPoint(x: rect.width, y: 0))
+            path.addLine(to: CGPoint(x: rect.width, y: rect.height * 0.30))
+            path.addQuadCurve(
+                to: CGPoint(x: rect.width * 0.42, y: rect.height * 0.60),
+                control: CGPoint(x: rect.width * 0.72, y: rect.height * 0.58)
+            )
+            path.addQuadCurve(
+                to: CGPoint(x: rect.width * 0.82, y: 0),
+                control: CGPoint(x: rect.width * 0.62, y: rect.height * 0.34)
+            )
+            path.closeSubpath()
+            return path
+        }
+    }
+}
+
+/// Teal banner over the highway photo, with one clear button.
+struct PromoBanner: View {
+    let title: String
+    let detail: String
+    let button: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: DMVTheme.Spacing.md) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title)
+                        .font(.system(size: 18, weight: .heavy, design: .rounded))
+                        .foregroundColor(.white)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.8)
+                    Text(detail)
+                        .font(DMVTheme.Typography.footnote)
+                        .foregroundColor(.white.opacity(0.94))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .multilineTextAlignment(.leading)
+
+                Spacer(minLength: 0)
+
+                HStack(spacing: 6) {
+                    Text(button)
+                    Image(systemName: "chevron.right").font(.system(size: 12, weight: .heavy))
+                }
+                .font(.system(size: 14, weight: .bold, design: .rounded))
+                .foregroundColor(Color(hex: "0A6E78"))
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+                .background(Capsule().fill(Color.white))
+                .fixedSize()
+            }
+            .padding(DMVTheme.Spacing.lg)
+            .frame(maxWidth: .infinity)
+            .background(
+                ZStack {
+                    HighwayPhoto(alignment: .trailing)
+                    LinearGradient(
+                        colors: [Color(hex: "0B4F5C").opacity(0.96), Color(hex: "0C7682").opacity(0.80)],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                }
+            )
+            .cornerRadius(DMVTheme.CornerRadius.xl)
+            .contentShape(Rectangle())
+            .dmvShadow(DMVTheme.Shadow.md)
+        }
+        .buttonStyle(.press)
+    }
+}
+
+/// The "Study Hard" seal from the website's homepage.
 struct SuccessSeal: View {
     var size: CGFloat = 104
 
@@ -90,7 +299,7 @@ struct SuccessSeal: View {
             .aspectRatio(contentMode: .fit)
             .frame(width: size, height: size)
             .shadow(color: Color(hex: "0F2557").opacity(0.30), radius: 8, x: 0, y: 5)
-            .accessibilityLabel("100% success seal")
+            .accessibilityLabel("Study hard seal")
     }
 }
 
@@ -107,7 +316,7 @@ struct SunsetWaveStrip: View {
             .background(
                 WaveBottom(depth: height * 0.8)
                     .fill(LinearGradient.dmvSunset)
-                    .ignoresSafeArea(edges: .top)
+                    .ignoresSafeArea(edges: [.top, .horizontal])
             )
             .accessibilityHidden(true)
     }
@@ -154,7 +363,7 @@ struct QuizIconSpec: Equatable {
     enum Art { case symbol, stopSign, trafficLight }
 
     let symbol: String
-    let tint: Color
+    var tint: Color
     /// Stop signs and traffic lights are drawn, since no system symbol fits.
     var art: Art = .symbol
 }
@@ -273,6 +482,8 @@ private struct NavigationBarTintSetter: UIViewControllerRepresentable {
         private let color: UIColor
         private var previous: UIColor?
         private var captured = false
+        private var watch: NSKeyValueObservation?
+        private var isSettingColor = false
 
         init(color: UIColor) {
             self.color = color
@@ -293,9 +504,20 @@ private struct NavigationBarTintSetter: UIViewControllerRepresentable {
 
         override func viewWillDisappear(_ animated: Bool) {
             super.viewWillDisappear(animated)
+            watch = nil
             guard captured, let bar = navigationController?.navigationBar else { return }
             bar.tintColor = previous
             captured = false
+        }
+
+        /// Setting the color reports a change too, so this must not answer its
+        /// own change. Comparing colors is not enough: while an alert is up,
+        /// iOS dims the bar and it never reads back as the color that was set.
+        private func keepColor(on bar: UINavigationBar) {
+            guard !isSettingColor, bar.tintAdjustmentMode != .dimmed, bar.tintColor != color else { return }
+            isSettingColor = true
+            bar.tintColor = color
+            isSettingColor = false
         }
 
         private func apply() {
@@ -305,15 +527,55 @@ private struct NavigationBarTintSetter: UIViewControllerRepresentable {
                 captured = true
             }
             bar.tintColor = color
+            // SwiftUI puts its own tint back when it updates the toolbar, for
+            // example after an answer.
+            if watch == nil {
+                watch = bar.observe(\.tintColor) { [weak self] bar, _ in
+                    MainActor.assumeIsolated { self?.keepColor(on: bar) }
+                }
+            }
         }
     }
 }
 
+/// White status bar text over the orange header. On iPhone Duo the bar stands
+/// at the side together with the tabs, over the light page, where white
+/// symbols could not be seen.
+private struct LightBarContent: ViewModifier {
+    @State private var barIsAtSide = false
+    /// Tells the screen, for its own buttons in the bar.
+    let report: Binding<Bool>?
+
+    func body(content: Content) -> some View {
+        content
+            .toolbarColorScheme(barIsAtSide ? nil : .dark, for: .navigationBar)
+            .background(
+                GeometryReader { geo in
+                    let isAtSide = max(geo.safeAreaInsets.leading, geo.safeAreaInsets.trailing) > 20
+                    Color.clear
+                        .onAppear { update(isAtSide) }
+                        .onChange(of: isAtSide) { update($0) }
+                }
+            )
+    }
+
+    private func update(_ isAtSide: Bool) {
+        barIsAtSide = isAtSide
+        report?.wrappedValue = isAtSide
+    }
+}
+
 extension View {
+    /// Keeps text and buttons at a comfortable width in the middle of an iPad
+    /// screen. Changes nothing on an iPhone.
+    func readableWidth(_ width: CGFloat = 720) -> some View {
+        frame(maxWidth: width).frame(maxWidth: .infinity)
+    }
+
     /// Orange wave header with a white title and a white back button. The
     /// system bar itself is made see-through and the header is drawn behind
     /// it, which looks the same on every iOS version the app supports.
-    func sunsetNavigationBar(title: String) -> some View {
+    func sunsetNavigationBar(title: String, barIsAtSide: Binding<Bool>? = nil) -> some View {
         self
             .safeAreaInset(edge: .top, spacing: 0) {
                 SunsetWaveStrip()
@@ -329,7 +591,7 @@ extension View {
                 }
             }
             .toolbarBackground(.hidden, for: .navigationBar)
-            .toolbarColorScheme(.dark, for: .navigationBar)
+            .modifier(LightBarContent(report: barIsAtSide))
             .background(NavigationBarTintSetter(color: .white).frame(width: 0, height: 0))
     }
 }

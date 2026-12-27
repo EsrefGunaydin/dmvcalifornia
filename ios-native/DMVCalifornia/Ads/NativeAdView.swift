@@ -4,30 +4,44 @@ import GoogleMobileAds
 
 // MARK: - Native Ad View
 
-/// The ad card under a quiz question or a flashcard.
+/// The ad card under a quiz question or a flashcard, and a small one on Home.
 ///
 /// The ad is drawn inside Google's own `GADNativeAdView`, with every piece
 /// (headline, icon, media, button) registered on it. That registration is how
 /// the SDK counts an impression and turns a tap into a click; pieces drawn
 /// with plain SwiftUI views are invisible to it.
 struct NativeAdView: View {
-    @StateObject private var viewModel = NativeAdViewModel()
-    let refreshKey: Int
+    enum Style {
+        /// With the picture or video and the text.
+        case full
+        /// One row: icon, name and button.
+        case compact
+    }
 
-    init(refreshKey: Int = 0) {
+    @StateObject private var viewModel = NativeAdViewModel()
+    @ObservedObject private var consent = AdConsent.shared
+    @ObservedObject private var settings = AdSettingsStore.shared
+    let refreshKey: Int
+    let style: Style
+
+    init(refreshKey: Int = 0, style: Style = .full) {
         self.refreshKey = refreshKey
+        self.style = style
     }
 
     var body: some View {
         // A real container, not a Group: when there is no ad yet it is empty,
         // and onAppear on an empty Group never runs, so nothing would load.
         VStack(spacing: 0) {
-            if let nativeAd = viewModel.nativeAd {
-                NativeAdCard(nativeAd: nativeAd)
+            if !settings.current.showsNative {
+                // Switched off: take no space.
+                EmptyView()
+            } else if let nativeAd = viewModel.nativeAd {
+                NativeAdCard(nativeAd: nativeAd, style: style)
                     .background(Color.dmvCard)
                     .cornerRadius(DMVTheme.CornerRadius.lg)
                     .dmvShadow(DMVTheme.Shadow.sm)
-            } else if viewModel.isLoading {
+            } else if viewModel.isLoading && style == .full {
                 loadingView
             }
             // No ad and nothing loading: take no space.
@@ -40,6 +54,12 @@ struct NativeAdView: View {
             viewModel.refreshIfDue()
         }
         .onAppear {
+            viewModel.loadIfNeeded()
+        }
+        .onChange(of: consent.canLoadAds) { _ in
+            viewModel.loadIfNeeded()
+        }
+        .onChange(of: settings.current.showsNative) { _ in
             viewModel.loadIfNeeded()
         }
     }
@@ -63,9 +83,10 @@ struct NativeAdView: View {
 
 struct NativeAdCard: UIViewRepresentable {
     let nativeAd: GADNativeAd
+    let style: NativeAdView.Style
 
     func makeUIView(context: Context) -> RegisteredNativeAdView {
-        RegisteredNativeAdView()
+        RegisteredNativeAdView(style: style)
     }
 
     func updateUIView(_ uiView: RegisteredNativeAdView, context: Context) {
@@ -99,18 +120,16 @@ final class RegisteredNativeAdView: GADNativeAdView {
     private let adMediaView = GADMediaView()
     private let actionButton = UIButton(type: .system)
     private var mediaHeightConstraint: NSLayoutConstraint?
+    private let style: NativeAdView.Style
 
-    override init(frame: CGRect) {
-        super.init(frame: frame)
+    init(style: NativeAdView.Style) {
+        self.style = style
+        super.init(frame: .zero)
         buildLayout()
         registerAssetViews()
     }
 
-    required init?(coder: NSCoder) {
-        super.init(coder: coder)
-        buildLayout()
-        registerAssetViews()
-    }
+    required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
 
     // MARK: Layout
 
@@ -173,15 +192,31 @@ final class RegisteredNativeAdView: GADNativeAdView {
         buttonConfiguration.baseForegroundColor = .white
         buttonConfiguration.cornerStyle = .fixed
         buttonConfiguration.background.cornerRadius = 12
-        buttonConfiguration.contentInsets = NSDirectionalEdgeInsets(top: 13, leading: 16, bottom: 13, trailing: 16)
+        buttonConfiguration.contentInsets = style == .full
+            ? NSDirectionalEdgeInsets(top: 13, leading: 16, bottom: 13, trailing: 16)
+            : NSDirectionalEdgeInsets(top: 9, leading: 14, bottom: 9, trailing: 14)
         actionButton.configuration = buttonConfiguration
         // The SDK handles the tap on a registered call-to-action view; the
         // button itself must not swallow the touch.
         actionButton.isUserInteractionEnabled = false
 
-        let content = UIStackView(arrangedSubviews: [badgeRow, headerRow, bodyLabel, adMediaView, actionButton])
-        content.axis = .vertical
-        content.spacing = 10
+        let content: UIStackView
+        switch style {
+        case .full:
+            content = UIStackView(arrangedSubviews: [badgeRow, headerRow, bodyLabel, adMediaView, actionButton])
+            content.axis = .vertical
+            content.spacing = 10
+        case .compact:
+            // The same pieces as Google's small template. The button keeps
+            // clear of the top right corner, where the SDK puts its mark.
+            headlineLabel.font = .systemFont(ofSize: 15, weight: .semibold)
+            titleColumn.insertArrangedSubview(adBadge, at: 0)
+            headerRow.alignment = .center
+            headerRow.addArrangedSubview(actionButton)
+            actionButton.setContentHuggingPriority(.required, for: .horizontal)
+            actionButton.setContentCompressionResistancePriority(.required, for: .horizontal)
+            content = headerRow
+        }
         content.translatesAutoresizingMaskIntoConstraints = false
         addSubview(content)
 
@@ -200,8 +235,10 @@ final class RegisteredNativeAdView: GADNativeAdView {
         headlineView = headlineLabel
         advertiserView = advertiserLabel
         starRatingView = ratingLabel
-        bodyView = bodyLabel
-        mediaView = adMediaView
+        if style == .full {
+            bodyView = bodyLabel
+            mediaView = adMediaView
+        }
         callToActionView = actionButton
     }
 
@@ -229,6 +266,22 @@ final class RegisteredNativeAdView: GADNativeAdView {
         bodyLabel.text = ad.body
         bodyLabel.isHidden = (ad.body ?? "").isEmpty
 
+        if style == .full { showMedia(of: ad) }
+
+        actionButton.configuration?.attributedTitle = ad.callToAction.map {
+            let size: CGFloat = style == .full ? 17 : 14
+            return AttributedString($0, attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: size, weight: .semibold)]))
+        }
+        actionButton.isHidden = (ad.callToAction ?? "").isEmpty
+
+        // Last: hands the ad to the SDK, which starts tracking the views above.
+        nativeAd = ad
+
+        setNeedsLayout()
+        invalidateIntrinsicContentSize()
+    }
+
+    private func showMedia(of ad: GADNativeAd) {
         // Media keeps the ad's own shape, within limits so a square or tall
         // image cannot push the rest of the quiz off the screen.
         let mediaContent = ad.mediaContent
@@ -243,17 +296,6 @@ final class RegisteredNativeAdView: GADNativeAdView {
             constraint.isActive = true
             mediaHeightConstraint = constraint
         }
-
-        actionButton.configuration?.attributedTitle = ad.callToAction.map {
-            AttributedString($0, attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: 17, weight: .semibold)]))
-        }
-        actionButton.isHidden = (ad.callToAction ?? "").isEmpty
-
-        // Last: hands the ad to the SDK, which starts tracking the views above.
-        nativeAd = ad
-
-        setNeedsLayout()
-        invalidateIntrinsicContentSize()
     }
 }
 
@@ -301,7 +343,9 @@ final class NativeAdViewModel: NSObject, ObservableObject {
     }
 
     private func loadAd() {
-        guard let rootViewController = getRootViewController() else { return }
+        guard AdConsent.shared.canLoadAds,
+              AdSettingsStore.shared.current.showsNative,
+              let rootViewController = getRootViewController() else { return }
 
         // The ad on screen stays until the new one arrives.
         isLoading = true
@@ -316,7 +360,7 @@ final class NativeAdViewModel: NSObject, ObservableObject {
             options: [options]
         )
         adLoader?.delegate = self
-        adLoader?.load(GADRequest())
+        adLoader?.load(AdConsent.shared.makeRequest())
     }
 
     private func getRootViewController() -> UIViewController? {

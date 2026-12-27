@@ -58,6 +58,7 @@ struct FlashcardDeckView: View {
                     // Next Button
                     Button {
                         if viewModel.isLastCard {
+                            viewModel.finishSet()
                             coordinator.pop()
                         } else {
                             viewModel.nextCard()
@@ -77,6 +78,7 @@ struct FlashcardDeckView: View {
                 NativeAdView(refreshKey: viewModel.nativeAdRefreshKey)
             }
             .padding()
+            .readableWidth()
         }
         .background(Color.dmvBackground)
         .navigationTitle(flashcardSet.title)
@@ -182,6 +184,11 @@ final class FlashcardDeckViewModel: ObservableObject {
         isFlipped = false
         // Refresh native ad
         nativeAdRefreshKey += 1
+    }
+
+    /// A finished set counts as a study day, the same as a finished test.
+    func finishSet() {
+        Task { _ = try? await StorageService.shared.updateStreak() }
     }
 
     func restart() {

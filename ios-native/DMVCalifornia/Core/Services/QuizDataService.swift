@@ -45,10 +45,12 @@ protocol QuizDataServiceProtocol {
     func getTagalogQuizzes() async throws -> [Quiz]
     func getVietnameseQuizzes() async throws -> [Quiz]
     func getAllQuizzes() async throws -> [Quiz]
-    func getFlashcardSets() async throws -> [FlashcardSet]
-    func getSpanishFlashcards() async throws -> [FlashcardSet]
-    func getTurkishFlashcards() async throws -> [FlashcardSet]
-    func getChineseFlashcards() async throws -> [FlashcardSet]
+    /// The flashcard sets in one language, or every set for `.all`.
+    func getFlashcardSets(for language: LanguageFilter) async throws -> [FlashcardSet]
+    /// The 20 hardest questions. Kept out of `getAllQuizzes`, so they are not
+    /// listed or counted as a practice test.
+    func getHardestQuiz() async throws -> Quiz
+    func getMatchSigns() async throws -> [MatchSign]
 }
 
 // MARK: - Quiz Data Service Implementation
@@ -75,10 +77,7 @@ actor QuizDataService: QuizDataServiceProtocol {
     private var koreanQuizzesCache: [Quiz]?
     private var tagalogQuizzesCache: [Quiz]?
     private var vietnameseQuizzesCache: [Quiz]?
-    private var flashcardsCache: [FlashcardSet]?
-    private var spanishFlashcardsCache: [FlashcardSet]?
-    private var turkishFlashcardsCache: [FlashcardSet]?
-    private var chineseFlashcardsCache: [FlashcardSet]?
+    private var flashcardsCache: [LanguageFilter: [FlashcardSet]] = [:]
     private var allQuizzesLoaded = false
 
     init(bundle: Bundle = .main) {
@@ -99,7 +98,7 @@ actor QuizDataService: QuizDataServiceProtocol {
         guard !allQuizzesLoaded else { return }
 
         // Load main quizzes.json and separate by category
-        let allQuizzes = try await loadJSON(filename: "quizzes", type: QuizzesResponse.self).quizzes
+        let allQuizzes = try loadJSON(filename: "quizzes", type: QuizzesResponse.self).quizzes
 
         var english: [Quiz] = []
         var spanish: [Quiz] = []
@@ -116,7 +115,7 @@ actor QuizDataService: QuizDataServiceProtocol {
         // (Class A/B) and the special-interest quizzes. Loaded here, once, so
         // repeated getQuizzes() calls cannot append them again.
         for filename in ["motorcycle-quizzes", "commercial-quizzes", "audience-quizzes"] {
-            if let response = try? await loadJSON(filename: filename, type: QuizzesResponse.self) {
+            if let response = try? loadJSON(filename: filename, type: QuizzesResponse.self) {
                 english.append(contentsOf: response.quizzes)
             }
         }
@@ -175,7 +174,7 @@ actor QuizDataService: QuizDataServiceProtocol {
         var quizzes: [Quiz] = []
 
         // Load from turkish-quizzes.json (array format)
-        if let response = try? await loadJSON(filename: "turkish-quizzes", type: QuizzesResponse.self) {
+        if let response = try? loadJSON(filename: "turkish-quizzes", type: QuizzesResponse.self) {
             quizzes.append(contentsOf: response.quizzes)
         }
 
@@ -196,7 +195,7 @@ actor QuizDataService: QuizDataServiceProtocol {
         }
 
         do {
-            let response = try await loadJSON(filename: "chinese-quizzes", type: QuizzesResponse.self)
+            let response = try loadJSON(filename: "chinese-quizzes", type: QuizzesResponse.self)
             chineseQuizzesCache = response.quizzes
             return response.quizzes
         } catch {
@@ -209,7 +208,7 @@ actor QuizDataService: QuizDataServiceProtocol {
     func getArabicQuizzes() async throws -> [Quiz] {
         if let cached = arabicQuizzesCache { return cached }
         do {
-            let response = try await loadJSON(filename: "arabic-quizzes", type: QuizzesResponse.self)
+            let response = try loadJSON(filename: "arabic-quizzes", type: QuizzesResponse.self)
             arabicQuizzesCache = response.quizzes
             return response.quizzes
         } catch { return [] }
@@ -220,7 +219,7 @@ actor QuizDataService: QuizDataServiceProtocol {
     func getArmenianQuizzes() async throws -> [Quiz] {
         if let cached = armenianQuizzesCache { return cached }
         do {
-            let response = try await loadJSON(filename: "armenian-quizzes", type: QuizzesResponse.self)
+            let response = try loadJSON(filename: "armenian-quizzes", type: QuizzesResponse.self)
             armenianQuizzesCache = response.quizzes
             return response.quizzes
         } catch { return [] }
@@ -231,7 +230,7 @@ actor QuizDataService: QuizDataServiceProtocol {
     func getFarsiQuizzes() async throws -> [Quiz] {
         if let cached = farsiQuizzesCache { return cached }
         do {
-            let response = try await loadJSON(filename: "farsi-quizzes", type: QuizzesResponse.self)
+            let response = try loadJSON(filename: "farsi-quizzes", type: QuizzesResponse.self)
             farsiQuizzesCache = response.quizzes
             return response.quizzes
         } catch { return [] }
@@ -242,7 +241,7 @@ actor QuizDataService: QuizDataServiceProtocol {
     func getPunjabiQuizzes() async throws -> [Quiz] {
         if let cached = punjabiQuizzesCache { return cached }
         do {
-            let response = try await loadJSON(filename: "punjabi-quizzes", type: QuizzesResponse.self)
+            let response = try loadJSON(filename: "punjabi-quizzes", type: QuizzesResponse.self)
             punjabiQuizzesCache = response.quizzes
             return response.quizzes
         } catch { return [] }
@@ -253,7 +252,7 @@ actor QuizDataService: QuizDataServiceProtocol {
     func getRussianQuizzes() async throws -> [Quiz] {
         if let cached = russianQuizzesCache { return cached }
         do {
-            let response = try await loadJSON(filename: "russian-quizzes", type: QuizzesResponse.self)
+            let response = try loadJSON(filename: "russian-quizzes", type: QuizzesResponse.self)
             russianQuizzesCache = response.quizzes
             return response.quizzes
         } catch { return [] }
@@ -264,7 +263,7 @@ actor QuizDataService: QuizDataServiceProtocol {
     func getHindiQuizzes() async throws -> [Quiz] {
         if let cached = hindiQuizzesCache { return cached }
         do {
-            let response = try await loadJSON(filename: "hindi-quizzes", type: QuizzesResponse.self)
+            let response = try loadJSON(filename: "hindi-quizzes", type: QuizzesResponse.self)
             hindiQuizzesCache = response.quizzes
             return response.quizzes
         } catch { return [] }
@@ -275,7 +274,7 @@ actor QuizDataService: QuizDataServiceProtocol {
     func getKoreanQuizzes() async throws -> [Quiz] {
         if let cached = koreanQuizzesCache { return cached }
         do {
-            let response = try await loadJSON(filename: "korean-quizzes", type: QuizzesResponse.self)
+            let response = try loadJSON(filename: "korean-quizzes", type: QuizzesResponse.self)
             koreanQuizzesCache = response.quizzes
             return response.quizzes
         } catch { return [] }
@@ -286,7 +285,7 @@ actor QuizDataService: QuizDataServiceProtocol {
     func getTagalogQuizzes() async throws -> [Quiz] {
         if let cached = tagalogQuizzesCache { return cached }
         do {
-            let response = try await loadJSON(filename: "tagalog-quizzes", type: QuizzesResponse.self)
+            let response = try loadJSON(filename: "tagalog-quizzes", type: QuizzesResponse.self)
             tagalogQuizzesCache = response.quizzes
             return response.quizzes
         } catch { return [] }
@@ -297,7 +296,7 @@ actor QuizDataService: QuizDataServiceProtocol {
     func getVietnameseQuizzes() async throws -> [Quiz] {
         if let cached = vietnameseQuizzesCache { return cached }
         do {
-            let response = try await loadJSON(filename: "vietnamese-quizzes", type: QuizzesResponse.self)
+            let response = try loadJSON(filename: "vietnamese-quizzes", type: QuizzesResponse.self)
             vietnameseQuizzesCache = response.quizzes
             return response.quizzes
         } catch { return [] }
@@ -339,69 +338,43 @@ actor QuizDataService: QuizDataServiceProtocol {
             + russianQuizzes + hindiQuizzes + koreanQuizzes + tagalogQuizzes + vietnameseQuizzes
     }
 
-    // MARK: - Flashcards (English)
+    // MARK: - Flashcards
 
-    func getFlashcardSets() async throws -> [FlashcardSet] {
-        if let cached = flashcardsCache {
+    func getFlashcardSets(for language: LanguageFilter) async throws -> [FlashcardSet] {
+        if language == .all {
+            return try LanguageFilter.allCases.filter { $0 != .all }.flatMap { try loadFlashcardSets(for: $0) }
+        }
+        return try loadFlashcardSets(for: language)
+    }
+
+    /// English is in flashcards.json, the rest in files like
+    /// korean-flashcards.json.
+    private func loadFlashcardSets(for language: LanguageFilter) throws -> [FlashcardSet] {
+        if let cached = flashcardsCache[language] {
             return cached
         }
-
-        let sets = try await loadJSON(filename: "flashcards", type: [FlashcardSet].self)
-        flashcardsCache = sets
+        let filename = language == .english ? "flashcards" : "\(language.rawValue)-flashcards"
+        let sets = try loadJSON(filename: filename, type: [FlashcardSet].self)
+        flashcardsCache[language] = sets
         return sets
     }
 
-    // MARK: - Spanish Flashcards
+    // MARK: - 20 Hardest and Road Sign Match
 
-    func getSpanishFlashcards() async throws -> [FlashcardSet] {
-        if let cached = spanishFlashcardsCache {
-            return cached
+    func getHardestQuiz() async throws -> Quiz {
+        guard let quiz = try loadJSON(filename: "hardest-20", type: QuizzesResponse.self).quizzes.first else {
+            throw DataError.invalidData
         }
-
-        do {
-            let sets = try await loadJSON(filename: "spanish-flashcards", type: [FlashcardSet].self)
-            spanishFlashcardsCache = sets
-            return sets
-        } catch {
-            return []
-        }
+        return quiz
     }
 
-    // MARK: - Turkish Flashcards
-
-    func getTurkishFlashcards() async throws -> [FlashcardSet] {
-        if let cached = turkishFlashcardsCache {
-            return cached
-        }
-
-        do {
-            let sets = try await loadJSON(filename: "turkish-flashcards", type: [FlashcardSet].self)
-            turkishFlashcardsCache = sets
-            return sets
-        } catch {
-            return []
-        }
-    }
-
-    // MARK: - Chinese Flashcards
-
-    func getChineseFlashcards() async throws -> [FlashcardSet] {
-        if let cached = chineseFlashcardsCache {
-            return cached
-        }
-
-        do {
-            let sets = try await loadJSON(filename: "chinese-flashcards", type: [FlashcardSet].self)
-            chineseFlashcardsCache = sets
-            return sets
-        } catch {
-            return []
-        }
+    func getMatchSigns() async throws -> [MatchSign] {
+        try loadJSON(filename: "road-sign-match", type: [MatchSign].self)
     }
 
     // MARK: - Helper Methods
 
-    private func loadJSON<T: Decodable>(filename: String, type: T.Type) async throws -> T {
+    private func loadJSON<T: Decodable>(filename: String, type: T.Type) throws -> T {
         guard let url = bundle.url(forResource: filename, withExtension: "json") else {
             throw DataError.fileNotFound
         }
@@ -417,7 +390,7 @@ actor QuizDataService: QuizDataServiceProtocol {
     }
 
     private func loadSingleQuiz(filename: String) async throws -> Quiz {
-        let response = try await loadJSON(filename: filename, type: SingleQuizResponse.self)
+        let response = try loadJSON(filename: filename, type: SingleQuizResponse.self)
         return response.quiz
     }
 
@@ -437,10 +410,7 @@ actor QuizDataService: QuizDataServiceProtocol {
         koreanQuizzesCache = nil
         tagalogQuizzesCache = nil
         vietnameseQuizzesCache = nil
-        flashcardsCache = nil
-        spanishFlashcardsCache = nil
-        turkishFlashcardsCache = nil
-        chineseFlashcardsCache = nil
+        flashcardsCache = [:]
         allQuizzesLoaded = false
     }
 }

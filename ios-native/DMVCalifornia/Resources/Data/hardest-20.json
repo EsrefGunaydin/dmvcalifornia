@@ -1,0 +1,254 @@
+{
+  "quizzes": [
+    {
+      "id": "hardest-20",
+      "title": "20 hardest questions",
+      "description": "The 20 questions that trip up the most people, from number 20 to number 1.",
+      "slug": "hardest-20",
+      "category": "Hardest 20",
+      "language": "en",
+      "questions": [
+        {
+          "id": 20,
+          "question": "At an uncontrolled intersection where you can't see cross traffic until you are just about to enter the intersection, the speed limit is:",
+          "options": [
+            "15 mph",
+            "25 mph",
+            "20 mph"
+          ],
+          "correctAnswer": 0,
+          "explanation": "When you can't see cross traffic until you are about to enter the intersection, the limit is 15 mph. Many people answer 25, which is the limit on ordinary residential streets.",
+          "category": "Speed Limits"
+        },
+        {
+          "id": 19,
+          "question": "Even if you know your vehicle can maneuver a sharp curve at the legal speed limit, you should still slow down because:",
+          "options": [
+            "There may be a stalled car or a collision ahead that you cannot see",
+            "You must legally drive below the speed limit on sharp curves",
+            "The strong inward pull on your vehicle can be dangerous"
+          ],
+          "correctAnswer": 0,
+          "explanation": "A curve hides what is ahead, such as a stalled car or a crash. No law makes you drive below the limit on every curve, and the force in a curve pushes you outward, not inward.",
+          "category": "Safe Driving"
+        },
+        {
+          "id": 18,
+          "question": "Where should you stop your vehicle if there is no crosswalk or limit line?",
+          "options": [
+            "Just past the corner",
+            "At the corner",
+            "Twenty feet before the corner"
+          ],
+          "correctAnswer": 1,
+          "explanation": "With no crosswalk and no limit line, stop at the corner, before you enter the intersection. \"Twenty feet before\" sounds official but isn't the rule, and stopping past the corner puts you in cross traffic.",
+          "category": "Intersections"
+        },
+        {
+          "id": 17,
+          "question": "If you are towing another vehicle or trailer on a freeway with four lanes in your direction, you may travel in:",
+          "options": [
+            "The far right lane only",
+            "Either of the two right lanes",
+            "Any of the traffic lanes in your direction"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Vehicles towing a trailer must stay to the right. On a freeway with four or more lanes in your direction, you may use either of the two right lanes.",
+          "category": "Lane Usage"
+        },
+        {
+          "id": 16,
+          "question": "A white painted curb means:",
+          "options": [
+            "Loading zone for freight or passengers",
+            "Loading zone for passengers or mail only",
+            "Loading zone for freight only"
+          ],
+          "correctAnswer": 1,
+          "explanation": "White means a quick stop for passengers or mail. Any answer with freight is wrong here, because freight belongs to yellow curbs.",
+          "category": "Parking"
+        },
+        {
+          "id": 15,
+          "question": "After passing a car, it is safe to return to your driving lane when:",
+          "options": [
+            "The driver you just passed signals you to return to your lane",
+            "You signal for three seconds your intention to return to your lane",
+            "You see the headlights of the passed car in your rearview mirror"
+          ],
+          "correctAnswer": 2,
+          "explanation": "When you can see the headlights of the car you passed in your rearview mirror, there is enough room to move back without cutting it off. A signal alone doesn't make room.",
+          "category": "Passing"
+        },
+        {
+          "id": 14,
+          "question": "If you are involved in a collision, you must exchange with the other person(s) involved, your driver license information and:",
+          "options": [
+            "Proof of insurance only",
+            "Proof of insurance and vehicle registration only",
+            "Proof of insurance, vehicle registration, and current address"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Besides your driver license, you must exchange proof of insurance, vehicle registration and your current address. The address is the part people forget.",
+          "category": "Accidents"
+        },
+        {
+          "id": 13,
+          "question": "You see a pedestrian with a white cane at the corner ready to cross the street. The person takes a step back and pulls in his cane. You should:",
+          "options": [
+            "Stop your car a minimum of six feet from the crosswalk and wait for the person to cross the street",
+            "Stop. Proceed through the intersection. The person isn't ready to cross",
+            "Honk your horn to let the person know when to cross the street"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Stepping back and pulling in the cane tells you this person is not ready to cross, so you may go when it is safe. Never honk at a blind pedestrian. It can confuse them.",
+          "category": "Pedestrians"
+        },
+        {
+          "id": 12,
+          "question": "You want to pass a bicyclist riding on the right edge of your lane. You:",
+          "options": [
+            "Must not squeeze past the bicyclist",
+            "May not pass the bicyclist for any reason",
+            "Must honk your horn before passing the bicyclist"
+          ],
+          "correctAnswer": 0,
+          "explanation": "If you can't give the bicyclist at least 3 feet, don't squeeze past. Slow down and wait, or change lanes. You may pass when it is safe. Honking can startle a bicyclist into a fall.",
+          "category": "Sharing the Road"
+        },
+        {
+          "id": 11,
+          "question": "You are driving on a road where the speed limit is 45 mph. All the other vehicles are driving 50 mph or faster. You may legally drive:",
+          "options": [
+            "50 mph or faster, the speed of traffic",
+            "Anywhere between 45 mph and 50 mph",
+            "No faster than 45 mph"
+          ],
+          "correctAnswer": 2,
+          "explanation": "The posted limit is the legal maximum. Other drivers speeding doesn't make it legal for you, even if all of them are.",
+          "category": "Speed Limits"
+        },
+        {
+          "id": 10,
+          "question": "Other drivers are not making room for you to merge onto a freeway with heavy traffic. If necessary, you may:",
+          "options": [
+            "Drive on the freeway shoulder until a gap appears",
+            "Stop before merging with freeway traffic",
+            "Make room by forcing your way into a small gap"
+          ],
+          "correctAnswer": 1,
+          "explanation": "If there is really no gap, stop before merging and wait for a safe opening. Never drive on the shoulder or force your way in.",
+          "category": "Freeway Driving"
+        },
+        {
+          "id": 9,
+          "question": "If you are caught driving with a blood alcohol concentration (BAC) at or above the legal limit:",
+          "options": [
+            "You may be fined by the court",
+            "Your breath test result by itself cannot be used to convict you",
+            "Your driver license will automatically be revoked"
+          ],
+          "correctAnswer": 0,
+          "explanation": "A DUI conviction can bring a court fine, on top of possible jail time and a license suspension. A breath test result can be used to convict you, and a license is not automatically revoked.",
+          "category": "DUI Laws"
+        },
+        {
+          "id": 8,
+          "question": "On freezing, wet days, which of the following roadways is most likely to hide spots of ice?",
+          "options": [
+            "Roadways near the tops of hills",
+            "Roadways on bridges and overpasses",
+            "Roadways paved with asphalt"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Bridges and overpasses freeze first, because cold air passes both above and below the road. They can hide ice even when the rest of the road only looks wet.",
+          "category": "Adverse Conditions"
+        },
+        {
+          "id": 7,
+          "question": "Parking is NEVER permitted:",
+          "options": [
+            "Twenty feet from a railroad track",
+            "In a crosshatched (diagonal) pattern space",
+            "In a bicycle lane, unless otherwise posted"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Spaces with diagonal stripes, often next to disabled parking, are never for parking. The other choices depend on a distance or a posted sign. A striped space is always off-limits.",
+          "category": "Parking"
+        },
+        {
+          "id": 6,
+          "question": "You are driving on a one-way street. You may turn left onto another one-way street:",
+          "options": [
+            "Only if a sign permits the turn",
+            "If traffic on the street is moving to the right",
+            "If traffic on the street is moving to the left"
+          ],
+          "correctAnswer": 2,
+          "explanation": "You may turn left from a one-way street onto another one-way street only when traffic there moves to the left. No special sign is needed. If it moves to the right, you would drive straight into oncoming traffic.",
+          "category": "Turning"
+        },
+        {
+          "id": 5,
+          "question": "What is the difference between traffic lights with red arrows and those with solid red lights?",
+          "options": [
+            "Red arrows are only used to stop traffic which is turning left",
+            "You cannot turn on a red arrow, even if you stop first",
+            "Red arrows are only used for protected turn lanes"
+          ],
+          "correctAnswer": 1,
+          "explanation": "At a solid red light you may often turn right after a full stop. At a red arrow you may not turn at all until it changes, even if you stop first.",
+          "category": "Traffic Signals"
+        },
+        {
+          "id": 4,
+          "question": "When is it legal to use a cell phone without a hands-free device while driving?",
+          "options": [
+            "When making a call while stopped at a red light",
+            "Never",
+            "When making a call for emergency assistance"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Holding a phone while driving is illegal in California. The one exception is a call for emergency help. Waiting at a red light still counts as driving.",
+          "category": "Traffic Laws"
+        },
+        {
+          "id": 3,
+          "question": "Which of these is a legal U-turn?",
+          "options": [
+            "150 feet away from a hill or curve",
+            "On a highway where there is an opening for a turn",
+            "Over two sets of double yellow lines in the roadway"
+          ],
+          "correctAnswer": 1,
+          "explanation": "On a divided highway you may make a U-turn only where there is an opening in the divider. You can never cross two sets of double yellow lines to do it, and never turn near a hill or curve where other drivers can't see you.",
+          "category": "Turning"
+        },
+        {
+          "id": 2,
+          "question": "You are approaching an uncontrolled intersection. You:",
+          "options": [
+            "Must always stop before driving through the intersection",
+            "Should slow down and be ready to stop",
+            "Must yield the right-of-way to all other vehicles"
+          ],
+          "correctAnswer": 1,
+          "explanation": "An uncontrolled intersection has no signs or signals, so slow down and be ready to stop and yield. You don't have to stop every time, and you don't yield to everyone. It depends on who got there first and who is on the right.",
+          "category": "Intersections"
+        },
+        {
+          "id": 1,
+          "question": "If there are two solid lines in the center of the roadway, you:",
+          "options": [
+            "May cross the lines to turn left into a private driveway",
+            "Are on a two-lane one-way street",
+            "Should treat the lines as a solid wall and not cross for any reason"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Two solid lines mean you can't cross to pass another vehicle, but the law makes an exception for turning. You may cross them to turn left into or out of a driveway or private road. \"Double solid means never cross\" is the trap.",
+          "category": "Lane Markings"
+        }
+      ]
+    }
+  ]
+}

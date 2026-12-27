@@ -1,0 +1,52 @@
+[
+  {
+    "id": "vietnamese-flashcards-1",
+    "title": "Thẻ ghi nhớ DMV - Bộ 1",
+    "description": "15 essential California DMV questions and answers in Vietnamese",
+    "category": "Vietnamese",
+    "slug": "vietnamese-flashcards-set-1",
+    "language": "Vietnamese",
+    "cards": [
+      { "id": 1, "question": "Người từ 21 tuổi trở lên lái xe với nồng độ cồn trong máu (BAC) bằng ____ hoặc cao hơn là bất hợp pháp.", "answer": "0.08% - tám phần một trăm của một phần trăm" },
+      { "id": 2, "question": "Bạn phải thông báo cho DMV trong vòng 5 ngày nếu bạn:", "answer": "bán hoặc chuyển nhượng xe của mình" },
+      { "id": 3, "question": "Bạn đang chuẩn bị rẽ phải. Bạn nên:", "answer": "bật xi-nhan trong 100 feet cuối cùng trước khi rẽ" },
+      { "id": 4, "question": "Đối với đèn giao thông nào sau đây bạn luôn phải dừng xe?", "answer": "đèn đỏ cố định, đèn đỏ nhấp nháy và đèn giao thông tắt hẳn" },
+      { "id": 5, "question": "Khi nào việc dùng điện thoại di động mà không có thiết bị rảnh tay khi lái xe là hợp pháp?", "answer": "khi gọi điện để xin trợ giúp khẩn cấp" },
+      { "id": 6, "question": "Khi đèn tín hiệu giao thông tại giao lộ không hoạt động, bạn nên:", "answer": "dừng lại hoàn toàn rồi đi tiếp khi an toàn" },
+      { "id": 7, "question": "Bạn nên điều chỉnh gương chiếu hậu và gương bên:", "answer": "trước khi bắt đầu lái xe" },
+      { "id": 8, "question": "Hút thuốc trong xe khi có người dưới 18 tuổi hiện diện là:", "answer": "bất hợp pháp mọi lúc" },
+      { "id": 9, "question": "Bạn phải nộp báo cáo bằng văn bản về tai nạn giao thông xảy ra ở California (SR 1) cho DMV nếu bạn:", "answer": "liên quan đến một vụ va chạm và thiệt hại hơn $1,000" },
+      { "id": 10, "question": "Một thói quen tốt là bật xi-nhan liên tục trong 100 feet cuối cùng trước khi rẽ tại giao lộ:", "answer": "ngay cả khi bạn không thấy bất kỳ xe nào khác xung quanh" },
+      { "id": 11, "question": "Khi chia sẻ đường với xe điện nhẹ (light rail):", "answer": "không bao giờ rẽ phía trước một xe điện nhẹ đang đến gần" },
+      { "id": 12, "question": "Bạn đang lái xe ban đêm trên con đường thiếu ánh sáng và dùng đèn pha. Bạn nên hạ đèn khi ở trong phạm vi 500 feet của:", "answer": "một xe đang chạy ngược chiều về phía bạn" },
+      { "id": 13, "question": "Chừa thêm khoảng cách phía trước xe của bạn khi đi theo sau:", "answer": "một xe buýt du lịch lớn" },
+      { "id": 14, "question": "Ngay cả khi bạn biết xe của mình có thể vào khúc cua gấp ở tốc độ giới hạn hợp pháp, bạn vẫn nên giảm tốc độ vì:", "answer": "phía trước có thể có xe chết máy hoặc vụ va chạm mà bạn không thể nhìn thấy" },
+      { "id": 15, "question": "Bạn đậu xe sát lề trên một con đường hai chiều bằng phẳng. Trước khi ra khỏi xe, bạn nên:", "answer": "quan sát xem có xe hơi hoặc xe đạp đang đến ở phía làn xe chạy không" }
+    ]
+  },
+  {
+    "id": "vietnamese-flashcards-2",
+    "title": "Thẻ ghi nhớ DMV - Bộ 2",
+    "description": "15 more California DMV questions and answers in Vietnamese",
+    "category": "Vietnamese",
+    "slug": "vietnamese-flashcards-set-2",
+    "language": "Vietnamese",
+    "cards": [
+      { "id": 16, "question": "Ai có quyền ưu tiên tại giao lộ không có vạch dành cho người đi bộ?", "answer": "người đi bộ luôn có quyền ưu tiên" },
+      { "id": 17, "question": "Nếu bạn đến gần khúc cua hoặc đỉnh dốc và không nhìn rõ đường phía trước, bạn nên:", "answer": "giảm tốc độ để có thể dừng lại nếu cần" },
+      { "id": 18, "question": "Trách nhiệm biết thuốc của bạn ảnh hưởng đến việc lái xe như thế nào là của ai?", "answer": "của bạn" },
+      { "id": 19, "question": "Điều nào sau đây là đúng về dây an toàn và va chạm?", "answer": "chúng làm tăng cơ hội sống sót của bạn trong hầu hết các loại va chạm" },
+      { "id": 20, "question": "Nếu bạn không thể nhìn thấy đường phía trước khi lái xe vì sương mù dày đặc và cần gạt nước không giúp ích, bạn nên:", "answer": "tấp hẳn ra khỏi đường cho đến khi tầm nhìn cải thiện" },
+      { "id": 21, "question": "Biển báo đỏ và trắng DO NOT ENTER (cấm vào) có nghĩa là:", "answer": "bạn không được vào đường từ hướng của mình" },
+      { "id": 22, "question": "Bạn bắt buộc phải thắt dây an toàn trong xe đang di chuyển:", "answer": "và không thắt sẽ bị phạt giao thông" },
+      { "id": 23, "question": "Bạn đang băng qua giao lộ và một xe khẩn cấp (cảnh sát, cứu hỏa, cứu thương) đang đến gần với còi hú và đèn nhấp nháy. Bạn nên:", "answer": "đi tiếp qua khỏi giao lộ, rồi tấp sang phải và dừng lại" },
+      { "id": 24, "question": "Bạn đang ở trên đường hai chiều và xe phía trước đang rẽ trái vào một lối vào nhà. Bạn có thể vượt hợp pháp ở bên phải:", "answer": "nếu có đủ đường giữa lề và chiếc xe" },
+      { "id": 25, "question": "Nếu bạn có đèn xanh, nhưng giao thông đang chặn giao lộ:", "answer": "không vào giao lộ và chờ đến khi giao thông thông thoáng" },
+      { "id": 26, "question": "Biển báo trắng hình chữ X tại nơi giao cắt đường sắt (RAILROAD CROSSING) có nghĩa là:", "answer": "nhìn, lắng nghe và chuẩn bị dừng tại nơi giao cắt nếu cần" },
+      { "id": 27, "question": "Câu nào đúng về người đi mô tô và người lái xe?", "answer": "người đi mô tô có cùng quyền và trách nhiệm như những người lái xe khác" },
+      { "id": 28, "question": "Khi bạn chuyển làn hoặc nhập vào làn khác, bạn:", "answer": "cần khoảng cách ít nhất 4 giây trong dòng xe" },
+      { "id": 29, "question": "Bánh xe của bạn phải hướng thẳng về phía trước, trừ khi bạn:", "answer": "đang đậu trên dốc hoặc lối vào nhà có độ dốc" },
+      { "id": 30, "question": "Bạn đang lái ở làn ngoài cùng bên phải của xa lộ bốn làn và nhận thấy các vạch trắng đứt nét dày ở phía bên trái làn của bạn. Bạn đang lái trong:", "answer": "một làn ra (exit lane)" }
+    ]
+  }
+]

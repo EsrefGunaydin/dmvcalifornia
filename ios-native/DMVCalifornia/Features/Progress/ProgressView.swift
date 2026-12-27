@@ -4,6 +4,7 @@ import Charts
 struct ProgressScreenView: View {
     @EnvironmentObject private var coordinator: AppCoordinator
     @StateObject private var viewModel = ProgressViewModel()
+    @ObservedObject private var bank = MistakeBank.shared
 
     /// The bar the user tapped in the scores chart. Nil shows the latest test.
     @State private var selectedScoreSlot: String?
@@ -22,6 +23,10 @@ struct ProgressScreenView: View {
                     streakCard
 
                     if hasResults {
+                        ReadinessCard(report: viewModel.readiness) { next in
+                            coordinator.navigate(to: .quizDetail(quizId: next.quizId, quizTitle: next.quizTitle))
+                        }
+
                         statsRow
 
                         if viewModel.scoreHistory.count >= 2 {
@@ -32,6 +37,8 @@ struct ProgressScreenView: View {
                             weakAreasCard
                         }
 
+                        mistakesCard
+
                         bookmarksCard
 
                         if !viewModel.recentActivity.isEmpty {
@@ -40,6 +47,10 @@ struct ProgressScreenView: View {
                     } else {
                         // Questions can be bookmarked before a quiz is ever
                         // finished, so the way in must exist here too.
+                        if bank.count > 0 {
+                            mistakesCard
+                        }
+
                         if !viewModel.bookmarks.isEmpty {
                             bookmarksCard
                         }
@@ -73,45 +84,7 @@ struct ProgressScreenView: View {
     // MARK: - Header
 
     private var header: some View {
-        HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Progress")
-                    .font(.system(size: 32, weight: .heavy, design: .rounded))
-                    .foregroundColor(.white)
-                    .accessibilityAddTraits(.isHeader)
-
-                Text("Your scores, streak and saved questions")
-                    .font(.system(size: 15, weight: .semibold, design: .rounded))
-                    .foregroundColor(.white.opacity(0.94))
-            }
-
-            Spacer(minLength: DMVTheme.Spacing.md)
-
-            Button {
-                coordinator.navigate(to: .about)
-            } label: {
-                Image(systemName: "info")
-                    .font(.system(size: 16, weight: .bold))
-                    .foregroundColor(.white)
-                    .frame(width: 38, height: 38)
-                    .background(Circle().fill(Color.white.opacity(0.22)))
-                    .overlay(Circle().stroke(Color.white.opacity(0.35), lineWidth: 1))
-            }
-            .buttonStyle(.press)
-            .accessibilityLabel("About this app")
-        }
-        .padding(.horizontal)
-        .padding(.top, DMVTheme.Spacing.sm)
-        .padding(.bottom, 34)
-        .background(
-            ZStack {
-                // The website's highway photo, showing faintly through the orange
-                HighwayPhoto(alignment: .trailing)
-                LinearGradient.dmvSunset.opacity(0.84)
-            }
-            .clipShape(WaveBottom(depth: 18))
-            .ignoresSafeArea(edges: .top)
-        )
+        SkylineHeader(title: "Progress", subtitle: "Your scores and streak")
     }
 
     // MARK: - Streak Card
@@ -382,27 +355,47 @@ struct ProgressScreenView: View {
         }
     }
 
-    // MARK: - Bookmarks Card
+    // MARK: - Mistakes and Bookmarks
+
+    private var mistakesCard: some View {
+        listCard(
+            icon: "arrow.uturn.backward",
+            title: "Practice your mistakes",
+            detail: bank.count == 0
+                ? "Questions you miss are saved here"
+                : "\(bank.count) question\(bank.count == 1 ? "" : "s") to get right twice"
+        ) {
+            coordinator.practiceMistakes()
+        }
+    }
 
     private var bookmarksCard: some View {
-        Button {
+        listCard(
+            icon: "bookmark.fill",
+            title: "Saved questions",
+            detail: viewModel.bookmarks.isEmpty
+                ? "Tap the bookmark on any question to save it"
+                : "\(viewModel.bookmarks.count) question\(viewModel.bookmarks.count == 1 ? "" : "s") saved"
+        ) {
             coordinator.navigate(to: .bookmarks)
-        } label: {
+        }
+    }
+
+    private func listCard(icon: String, title: String, detail: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
             HStack(spacing: DMVTheme.Spacing.md) {
-                Image(systemName: "bookmark.fill")
+                Image(systemName: icon)
                     .font(.system(size: 18, weight: .bold))
                     .foregroundColor(.dmvTealDeep)
                     .frame(width: 46, height: 46)
                     .background(Circle().fill(Color.dmvTealSoft))
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Saved questions")
+                    Text(title)
                         .font(.system(size: 17, weight: .bold, design: .rounded))
                         .foregroundColor(.dmvNavy)
 
-                    Text(viewModel.bookmarks.isEmpty
-                         ? "Tap the bookmark on any question to save it"
-                         : "\(viewModel.bookmarks.count) question\(viewModel.bookmarks.count == 1 ? "" : "s") saved")
+                    Text(detail)
                         .font(DMVTheme.Typography.caption)
                         .foregroundColor(.dmvTextSecondary)
                         .multilineTextAlignment(.leading)

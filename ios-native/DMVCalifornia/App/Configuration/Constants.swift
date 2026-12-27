@@ -12,6 +12,16 @@ enum Constants {
         static let streak = "@dmv_streak"
         static let quizProgress = "@dmv_quiz_progress"
         static let intersectionResults = "@dmv_intersection_results"
+        static let testDate = "@dmv_test_date"
+        static let remindersOn = "@dmv_reminders_on"
+        static let reminderMinutes = "@dmv_reminder_minutes"
+        static let mistakes = "@dmv_mistakes"
+        static let practicedQuestions = "@dmv_practiced_questions"
+        static let signMatchBest = "@dmv_sign_match_best"
+        static let survivalBest = "@dmv_survival_best"
+        static let studyLanguage = "@dmv_study_language"
+        static let license = "@dmv_license"
+        static let under18 = "@dmv_under_18"
         static let appGroup = "group.com.esref.dmvcalifornia"
     }
 
@@ -54,7 +64,6 @@ enum Constants {
 
     enum Quiz {
         static let passingScore = 83 // Default passing percentage
-        static let interstitialAdInterval = 10 // Show ad every N questions
         static let maxHistoryEntries = 100
     }
 }

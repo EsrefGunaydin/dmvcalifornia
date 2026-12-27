@@ -57,6 +57,10 @@
     <key>UIUserInterfaceStyle</key>
     <string>Light</string>
 
+    <!-- Shown in Apple's tracking question, after the first finished test -->
+    <key>NSUserTrackingUsageDescription</key>
+    <string>This helps show ads that fit your interests. Practice tests work the same either way.</string>
+
     <!-- Google Mobile Ads SDK Configuration -->
     <key>GADApplicationIdentifier</key>
     <string>ca-app-pub-5871431582903988~5710839567</string>

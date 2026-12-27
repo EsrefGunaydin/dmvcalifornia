@@ -3,12 +3,25 @@ import SwiftUI
 struct HomeView: View {
     @EnvironmentObject private var coordinator: AppCoordinator
     @StateObject private var viewModel = HomeViewModel()
+    @ObservedObject private var log = PracticeLog.shared
+    @ObservedObject private var ads = AdSettingsStore.shared
+    @ObservedObject private var profile = StudyProfile.shared
+    @State private var showPlan = false
+    @State private var scrolled: CGFloat = 0
 
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
                 // Hero with badge
                 headerSection
+                    .background(
+                        GeometryReader { geo in
+                            Color.clear.preference(
+                                key: HomeScrollOffset.self,
+                                value: -geo.frame(in: .named("home")).minY
+                            )
+                        }
+                    )
 
                 VStack(spacing: DMVTheme.Spacing.xl) {
                     // Unfinished quiz
@@ -16,11 +29,29 @@ struct HomeView: View {
                         continueCard(progress)
                     }
 
+                    // Test date, readiness and mistakes
+                    HomeStatusRow(
+                        readiness: viewModel.readiness,
+                        onEditPlan: { showPlan = true },
+                        onShowReadiness: { coordinator.switchTab(to: .progress) },
+                        onPracticeMistakes: { coordinator.practiceMistakes() }
+                    )
+
                     // Quick Actions
                     quickActionsSection
 
-                    // Intersection game
-                    intersectionSection
+                    // Topics, the 20 hardest, sign match, survival mode, study guide
+                    moreWaysSection
+
+                    // Below the study options and away from the buttons people
+                    // tap most. Lazy, so an ad is only asked for when someone
+                    // scrolls down here.
+                    if viewModel.hasFinishedTest && ads.current.showsNative {
+                        LazyVStack(spacing: 0) {
+                            NativeAdView(style: .compact)
+                                .frame(minHeight: 1)
+                        }
+                    }
 
                     // Blog (the website's articles, shown inside the app)
                     blogSection
@@ -34,16 +65,33 @@ struct HomeView: View {
                     // Rate & Share
                     rateShareSection
                 }
-                .padding()
+                .padding(.horizontal)
+                .padding(.top, DMVTheme.Spacing.md)
+                .padding(.bottom)
             }
         }
+        .coordinateSpace(name: "home")
+        .onPreferenceChange(HomeScrollOffset.self) { scrolled = $0 }
+        .overlay(alignment: .top) {
+            // Keeps the clock readable once the page is scrolled.
+            GeometryReader { geo in
+                LinearGradient.dmvHeader
+                    .frame(height: geo.safeAreaInsets.top)
+                    .offset(y: -geo.safeAreaInsets.top)
+                    .opacity(min(max((scrolled - 90) / 60, 0), 1))
+            }
+            .allowsHitTesting(false)
+        }
         .background(Color.dmvCanvas)
-        .sunsetNavigationBar(title: "DMV California")
+        .toolbar(.hidden, for: .navigationBar)
         .task {
             await viewModel.loadData()
         }
         .onAppear {
             Task { await viewModel.refreshProgress() }
+        }
+        .sheet(isPresented: $showPlan) {
+            StudyPlanSheet()
         }
     }
 
@@ -119,6 +167,17 @@ struct HomeView: View {
                     Text("\(progress.answeredCount) of \(progress.totalQuestions) answered")
                         .font(DMVTheme.Typography.caption)
                         .foregroundColor(.dmvTextSecondary)
+                    GeometryReader { geo in
+                        ZStack(alignment: .leading) {
+                            Capsule().fill(Color(hex: "E3EAF1"))
+                            Capsule()
+                                .fill(Color.dmvTealDeep)
+                                .frame(width: geo.size.width * CGFloat(progress.answeredCount) / CGFloat(max(progress.totalQuestions, 1)))
+                        }
+                    }
+                    .frame(height: 5)
+                    .padding(.top, 4)
+                    .accessibilityHidden(true)
                 }
 
                 Spacer(minLength: DMVTheme.Spacing.sm)
@@ -142,17 +201,37 @@ struct HomeView: View {
     // MARK: - Header Section
 
     private var headerSection: some View {
-        HStack(alignment: .center) {
-            VStack(alignment: .leading, spacing: DMVTheme.Spacing.xs) {
-                Text("DMV California")
-                    .font(.system(size: 30, weight: .heavy, design: .rounded))
-                    .foregroundColor(Color(hex: "E5330F"))
-                    .minimumScaleFactor(0.8)
-                    .lineLimit(1)
+        VStack(alignment: .leading, spacing: DMVTheme.Spacing.xs) {
+            // Map, name and seal on one line
+            HStack(spacing: DMVTheme.Spacing.md) {
+                CaliforniaShape()
+                    .fill(Color.white)
+                    .frame(width: 78 * CaliforniaShape.aspectRatio, height: 78)
+                    .accessibilityHidden(true)
 
+                Text("DMV\nCalifornia")
+                    .font(.system(size: 36, weight: .heavy, design: .rounded))
+                    .foregroundColor(.white)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.7)
+                    .accessibilityLabel("DMV California")
+                    .accessibilityAddTraits(.isHeader)
+
+                Spacer(minLength: 0)
+
+                // Same seal as the website's homepage
+                SuccessSeal(size: 96)
+            }
+            .frame(height: 96)
+
+            HStack(spacing: DMVTheme.Spacing.md) {
                 Text("Your DMV Success Partner")
-                    .font(.system(size: 16, weight: .semibold, design: .rounded))
-                    .foregroundColor(.dmvNavy)
+                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                    .foregroundColor(.white)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+
+                Spacer(minLength: 0)
 
                 // Study streak, once there is one to keep
                 if viewModel.streak.currentStreak > 0 {
@@ -162,114 +241,163 @@ struct HomeView: View {
                         Text("\(viewModel.streak.currentStreak)-day streak")
                             .font(.system(size: 13, weight: .bold, design: .rounded))
                     }
-                    .foregroundColor(.white)
+                    .foregroundColor(.dmvSunsetEnd)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
-                    .background(Capsule().fill(LinearGradient.dmvSunset))
-                    .padding(.top, 4)
+                    .background(Capsule().fill(Color.white))
+                    .fixedSize()
                     .accessibilityElement(children: .combine)
                 }
             }
-
-            Spacer(minLength: DMVTheme.Spacing.sm)
-
-            // Same seal as the website's homepage
-            SuccessSeal(size: 108)
         }
         .padding(.horizontal)
-        .padding(.top, DMVTheme.Spacing.lg)
-        .padding(.bottom, 64)
+        .padding(.top, DMVTheme.Spacing.xs)
+        .padding(.bottom, 34)
         .frame(maxWidth: .infinity)
         .background(
-            ZStack {
-                // Same photo as the website's homepage, with the same light
-                // wash over it so the text stays readable.
-                HighwayPhoto(alignment: .bottom)
-                LinearGradient(
-                    colors: [Color.white.opacity(0.88), Color.white.opacity(0.62), Color.white.opacity(0.10)],
-                    startPoint: .top,
-                    endPoint: .bottom
-                )
-            }
+            // Runs up behind the status bar.
+            SkylineBackdrop(waveDepth: 20).padding(.top, -120).ignoresSafeArea(edges: .horizontal)
         )
-        .clipped()
     }
 
     // MARK: - Quick Actions Section
 
     private var quickActionsSection: some View {
         VStack(alignment: .leading, spacing: DMVTheme.Spacing.md) {
-            BrandSectionTitle(title: "Quick Start")
+            HStack {
+                Text("Quick Start")
+                    .font(.system(size: 24, weight: .bold, design: .rounded))
+                    .foregroundColor(.dmvNavy)
+                    .accessibilityAddTraits(.isHeader)
+                Spacer()
+                Button {
+                    coordinator.switchTab(to: .quizzes)
+                } label: {
+                    HStack(spacing: 5) {
+                        Text("View all")
+                        Image(systemName: "chevron.right").font(.system(size: 12, weight: .heavy))
+                    }
+                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                    .foregroundColor(.dmvTealDeep)
+                    .frame(minHeight: 44)
+                }
+                .accessibilityLabel("View all tests")
+            }
 
             HStack(spacing: DMVTheme.Spacing.md) {
-                // Practice Tests - Filled style
                 HomeQuickActionCard(
                     title: "Practice Tests",
-                    subtitle: "\(viewModel.totalQuizzes) Available",
-                    icon: "doc.text.fill",
-                    style: .filled
+                    subtitle: "\(viewModel.totalQuizzes) available",
+                    icon: "checklist",
+                    tint: Color(hex: "E5482D"),
+                    fill: .dmvSunsetCard
                 ) {
                     coordinator.switchTab(to: .quizzes)
                 }
 
-                // Flashcards - Outline style
+                HomeQuickActionCard(
+                    title: "Practice Exam",
+                    subtitle: "Pass or fail",
+                    icon: "timer",
+                    tint: Color(hex: "4F5BD5")
+                ) {
+                    coordinator.navigate(to: .examIntro)
+                }
+            }
+
+            HStack(spacing: DMVTheme.Spacing.md) {
                 HomeQuickActionCard(
                     title: "Flashcards",
-                    subtitle: "\(viewModel.totalFlashcards) Sets",
-                    icon: "rectangle.on.rectangle",
-                    style: .outline
+                    subtitle: "\(viewModel.totalFlashcards) sets",
+                    icon: "rectangle.on.rectangle.fill",
+                    tint: .dmvTealDeep
                 ) {
                     coordinator.switchTab(to: .flashcards)
+                }
+
+                HomeQuickActionCard(
+                    title: "Intersection",
+                    subtitle: "Who goes first?",
+                    icon: "arrow.triangle.branch",
+                    tint: .dmvTealDeep,
+                    fill: .dmvLagoon
+                ) {
+                    coordinator.navigate(to: .intersectionLanding)
                 }
             }
         }
     }
 
-    // MARK: - Intersection Game Section
+    // MARK: - More Ways to Study
 
-    private var intersectionSection: some View {
-        Button {
-            coordinator.navigate(to: .intersectionLanding)
-        } label: {
-            HStack(spacing: DMVTheme.Spacing.md) {
-                ZStack {
-                    Circle()
-                        .fill(Color.white.opacity(0.2))
-                        .frame(width: 56, height: 56)
-                    Image(systemName: "arrow.triangle.branch")
-                        .font(.system(size: 26, weight: .bold))
-                        .foregroundColor(.white)
-                }
+    private var moreWaysSection: some View {
+        VStack(alignment: .leading, spacing: DMVTheme.Spacing.md) {
+            Text("More ways to study")
+                .font(.system(size: 24, weight: .bold, design: .rounded))
+                .foregroundColor(.dmvNavy)
+                .accessibilityAddTraits(.isHeader)
 
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: DMVTheme.Spacing.sm) {
-                        Text("Intersection")
-                            .font(.system(size: 19, weight: .bold, design: .rounded))
-                            .foregroundColor(.white)
-                        Text("NEW")
-                            .font(.system(size: 10, weight: .bold))
-                            .foregroundColor(.dmvTealDeep)
-                            .padding(.horizontal, 7)
-                            .padding(.vertical, 3)
-                            .background(Capsule().fill(Color.white))
-                    }
-                    Text("Right-of-way puzzles: who goes first?")
-                        .font(DMVTheme.Typography.caption)
-                        .foregroundColor(.white.opacity(0.95))
-                        .multilineTextAlignment(.leading)
-                }
-
-                Spacer(minLength: 0)
-
-                CircleChevron(fill: .white, tint: .dmvTealDeep, size: 34)
+            studyRow("Study by topic", detail: "Practice just the part you find hard", icon: "books.vertical.fill", tint: Color(hex: "4F5BD5")) {
+                coordinator.navigate(to: .topics(mode: .practice))
             }
-            .padding()
-            .frame(maxWidth: .infinity)
-            .background(LinearGradient.dmvLagoon)
+            studyRow("20 hardest questions", detail: hardestDetail, icon: "list.number", tint: Color(hex: "7C5CD6")) {
+                coordinator.openHardest()
+            }
+            studyRow(
+                "Road sign match",
+                detail: log.bestMatchTries > 0 ? "Your best is \(log.bestMatchTries) tries" : "Find each sign and its meaning",
+                icon: "rectangle.grid.2x2.fill",
+                tint: Color(hex: "2E9E5B")
+            ) {
+                coordinator.navigate(to: .signMatch)
+            }
+            studyRow(
+                "Survival mode",
+                detail: log.bestRun > 0 ? "Your best is \(log.bestRun) in a row" : "How far can you go without a mistake?",
+                icon: "flame.fill",
+                tint: Color(hex: "E5482D")
+            ) {
+                coordinator.playSurvival()
+            }
+            studyRow("Study guide", detail: "Read the questions with their answers", icon: "book.fill", tint: .dmvTealDeep) {
+                coordinator.navigate(to: .topics(mode: .guide))
+            }
+        }
+    }
+
+    /// These questions exist in English only.
+    private var hardestDetail: String {
+        let isEnglish = (profile.language ?? .english) == .english
+        return isEnglish ? "The ones that trip people up, explained" : "Explained one by one, in English"
+    }
+
+    private func studyRow(_ title: String, detail: String, icon: String, tint: Color, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: DMVTheme.Spacing.md) {
+                QuizIconBadge(spec: QuizIconSpec(symbol: icon, tint: tint), size: 50)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title)
+                        .font(.system(size: 17, weight: .bold, design: .rounded))
+                        .foregroundColor(.dmvNavy)
+                    Text(detail)
+                        .font(DMVTheme.Typography.subheadline)
+                        .foregroundColor(.dmvTextSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .multilineTextAlignment(.leading)
+                Spacer(minLength: 0)
+                CircleChevron(size: 30)
+            }
+            .padding(DMVTheme.Spacing.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(TintedCardBackground(tint: tint))
             .cornerRadius(DMVTheme.CornerRadius.xl)
-            .shadow(color: Color.dmvTealDeep.opacity(0.28), radius: 10, x: 0, y: 5)
+            .dmvShadow(DMVTheme.Shadow.sm)
         }
         .buttonStyle(.press)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(title). \(detail)")
+        .accessibilityAddTraits(.isButton)
     }
 
     // MARK: - Features Section
@@ -305,10 +433,10 @@ struct HomeView: View {
 
             FeatureRow(
                 icon: "checkmark.shield.fill",
-                title: "Pass Guarantee",
-                description: "Practice until you're ready to ace the real test"
+                title: "Know When You're Ready",
+                description: "See how your recent scores compare with the pass mark"
             ) {
-                coordinator.switchTab(to: .quizzes)
+                coordinator.switchTab(to: .progress)
             }
             .cardEntrance(index: 3)
         }
@@ -432,74 +560,61 @@ struct HomeView: View {
 
 // MARK: - Quick Action Card
 
-enum CardStyle {
-    case filled
-    case outline
+/// Where Home is scrolled to, in points from the top.
+private struct HomeScrollOffset: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+    /// Adds up, because the views beside the header report the default 0.
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value += nextValue() }
 }
 
 struct HomeQuickActionCard: View {
     let title: String
     let subtitle: String
     let icon: String
-    let style: CardStyle
+    let tint: Color
+    /// A full-color card with white text. Without it the card is tinted.
+    var fill: LinearGradient? = nil
     let action: () -> Void
 
-    private var isFilled: Bool { style == .filled }
+    private var isFilled: Bool { fill != nil }
 
     var body: some View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: DMVTheme.Spacing.md) {
-                HStack(alignment: .top) {
-                    Image(systemName: icon)
-                        .font(.system(size: 22, weight: .semibold))
-                        .foregroundColor(isFilled ? .white : .dmvTealDeep)
-                        .frame(width: 46, height: 46)
-                        .background(
-                            RoundedRectangle(cornerRadius: 14)
-                                .fill(isFilled ? Color.white.opacity(0.22) : Color.dmvTealSoft)
-                        )
+                Image(systemName: icon)
+                    .font(.system(size: 24, weight: .bold))
+                    .foregroundColor(isFilled ? .white : tint)
+                    .frame(width: 52, height: 52)
+                    .background(RoundedRectangle(cornerRadius: 15).fill(Color.white.opacity(isFilled ? 0.24 : 0.85)))
+
+                HStack(alignment: .bottom, spacing: 4) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(title)
+                            .font(.system(size: 17, weight: .bold, design: .rounded))
+                            .foregroundColor(isFilled ? .white : .dmvNavy)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.75)
+
+                        Text(subtitle)
+                            .font(DMVTheme.Typography.footnote)
+                            .foregroundColor(isFilled ? .white : Color(hex: "4A5568"))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                    }
 
                     Spacer(minLength: 0)
 
-                    CircleChevron(
-                        fill: isFilled ? .white : .dmvTealDeep,
-                        tint: isFilled ? Color(hex: "F4511E") : .white,
-                        size: 30
-                    )
-                }
-
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(title)
-                        .font(.system(size: 18, weight: .bold, design: .rounded))
-                        .foregroundColor(isFilled ? .white : .dmvNavy)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.75)
-
-                    Text(subtitle)
-                        .font(DMVTheme.Typography.caption)
-                        .foregroundColor(isFilled ? .white.opacity(0.92) : .dmvTealDeep)
+                    CircleChevron(fill: isFilled ? .white : tint.opacity(0.16), tint: tint, size: 30)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(DMVTheme.Spacing.lg)
-            .background(
-                Group {
-                    if isFilled {
-                        LinearGradient.dmvSunsetCard
-                    } else {
-                        Color.dmvCard
-                    }
-                }
-            )
+            .background(ZStack {
+                Color.dmvCard
+                if let fill { fill } else { tint.opacity(0.11) }
+            })
             .cornerRadius(DMVTheme.CornerRadius.xl)
-            .overlay(
-                RoundedRectangle(cornerRadius: DMVTheme.CornerRadius.xl)
-                    .stroke(Color.dmvTealDeep.opacity(0.55), lineWidth: isFilled ? 0 : 1.5)
-            )
-            .shadow(
-                color: (isFilled ? Color(hex: "F4511E") : Color.dmvTealDeep).opacity(isFilled ? 0.30 : 0.12),
-                radius: 10, x: 0, y: 5
-            )
+            .shadow(color: tint.opacity(isFilled ? 0.28 : 0), radius: 9, x: 0, y: 5)
         }
         .buttonStyle(.press)
     }

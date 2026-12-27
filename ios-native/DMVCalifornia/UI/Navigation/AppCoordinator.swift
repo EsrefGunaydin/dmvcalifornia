@@ -7,6 +7,7 @@ enum Tab: Int, CaseIterable, Identifiable {
     case quizzes
     case flashcards
     case progress
+    case settings
 
     var id: Int { rawValue }
 
@@ -16,15 +17,18 @@ enum Tab: Int, CaseIterable, Identifiable {
         case .quizzes: return "Tests"
         case .flashcards: return "Flashcards"
         case .progress: return "Progress"
+        case .settings: return "Settings"
         }
     }
 
+    /// Two-tone icons drawn for this app (Assets, TabIcons).
     var icon: String {
         switch self {
-        case .home: return "house.fill"
-        case .quizzes: return "doc.text.fill"
-        case .flashcards: return "rectangle.on.rectangle.fill"
-        case .progress: return "chart.line.uptrend.xyaxis"
+        case .home: return "TabHome"
+        case .quizzes: return "TabTests"
+        case .flashcards: return "TabFlashcards"
+        case .progress: return "TabProgress"
+        case .settings: return "TabSettings"
         }
     }
 }
@@ -36,6 +40,12 @@ enum AppRoute: Hashable {
     case quizResults(result: QuizResult, quizId: String, quizTitle: String)
     case flashcardDeck(flashcardSet: FlashcardSet)
     case bookmarks
+    case examIntro
+    case mistakesDone(summary: MistakesSummary)
+    case topics(mode: TopicsView.Mode)
+    case studyGuide(topic: StudyTopic)
+    case signMatch
+    case practiceDone(summary: PracticeSummary)
     case about
     case intersectionLanding
     case intersectionLevel(levelId: String)
@@ -116,6 +126,38 @@ final class AppCoordinator: ObservableObject {
         guard resumeQuizId == quizId else { return false }
         resumeQuizId = nil
         return true
+    }
+
+    // MARK: - Practice your mistakes
+
+    /// Opens a fresh session on the current tab, with nothing left under it
+    /// but the tab's first screen.
+    func practiceMistakes() {
+        startSession(SessionKind.mistakesId, title: "Your mistakes", over: [])
+    }
+
+    // MARK: - Practice by topic and survival mode
+
+    func practice(_ topic: StudyTopic) {
+        startSession(SessionKind.topicId(topic), title: topic.title, over: [.topics(mode: .practice)])
+    }
+
+    func playSurvival() {
+        startSession(SessionKind.survivalId, title: "Survival mode", over: [])
+    }
+
+    /// Opens the 20 hardest. An unfinished run is offered again.
+    func openHardest() {
+        startSession(SessionKind.hardestId, title: "20 hardest questions", over: [])
+    }
+
+    private func startSession(_ quizId: String, title: String, over routes: [AppRoute]) {
+        // A finished session may still be open underneath: give it new
+        // questions instead of showing the old ones again.
+        NotificationCenter.default.post(name: .quizShouldReset, object: quizId)
+        InterstitialAdManager.shared.showAdIfDue()
+        popToRoot()
+        (routes + [.quizDetail(quizId: quizId, quizTitle: title)]).forEach { navigate(to: $0) }
     }
 
     // MARK: - Navigation Methods

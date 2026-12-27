@@ -63,10 +63,11 @@ struct QuizzesView: View {
     @EnvironmentObject private var coordinator: AppCoordinator
     @StateObject private var viewModel = QuizzesViewModel()
 
-    private let gridColumns = [
-        GridItem(.flexible(), spacing: DMVTheme.Spacing.md),
-        GridItem(.flexible(), spacing: DMVTheme.Spacing.md)
-    ]
+    /// Two across on iPhone, more on iPad.
+    @Environment(\.horizontalSizeClass) private var widthClass
+    private var gridColumns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: DMVTheme.Spacing.md), count: widthClass == .regular ? 4 : 2)
+    }
 
     /// How many cards sit above the featured-test banner.
     private let cardsBeforePromo = 4
@@ -100,8 +101,14 @@ struct QuizzesView: View {
                     } else if let featured = featuredQuiz {
                         quizGrid(Array(viewModel.filteredQuizzes.prefix(cardsBeforePromo)), indexOffset: 0)
                         featuredBanner(featured)
-                        quizGrid(Array(viewModel.filteredQuizzes.dropFirst(cardsBeforePromo)), indexOffset: cardsBeforePromo)
+                        let rest = Array(viewModel.filteredQuizzes.dropFirst(cardsBeforePromo))
+                        quizGrid(Array(rest.prefix(cardsBeforePromo)), indexOffset: cardsBeforePromo)
+                        examBanner
+                        quizGrid(Array(rest.dropFirst(cardsBeforePromo)), indexOffset: cardsBeforePromo * 2)
                     } else {
+                        if viewModel.searchQuery.isEmpty {
+                            examBanner
+                        }
                         quizGrid(viewModel.filteredQuizzes, indexOffset: 0)
                     }
                 }
@@ -130,29 +137,7 @@ struct QuizzesView: View {
     // MARK: - Header
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text("Tests")
-                .font(.system(size: 32, weight: .heavy, design: .rounded))
-                .foregroundColor(.white)
-                .accessibilityAddTraits(.isHeader)
-
-            Text("Prepare. Practice. Pass.")
-                .font(.system(size: 15, weight: .semibold, design: .rounded))
-                .foregroundColor(.white.opacity(0.94))
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal)
-        .padding(.top, DMVTheme.Spacing.sm)
-        .padding(.bottom, 34)
-        .background(
-            ZStack {
-                // The website's highway photo, showing faintly through the orange
-                HighwayPhoto(alignment: .trailing)
-                LinearGradient.dmvSunset.opacity(0.84)
-            }
-            .clipShape(WaveBottom(depth: 18))
-            .ignoresSafeArea(edges: .top)
-        )
+        SkylineHeader(title: "Tests", subtitle: "Prepare. Practice. Pass.")
     }
 
     // MARK: - Search and filters
@@ -262,7 +247,8 @@ struct QuizzesView: View {
                     title: quiz.displayTitle,
                     questionsCount: quiz.questionsCount,
                     category: quiz.category,
-                    slug: quiz.slug
+                    slug: quiz.slug,
+                    index: index + indexOffset
                 ) {
                     coordinator.navigate(to: .quizDetail(quizId: quiz.id, quizTitle: quiz.displayTitle))
                 }
@@ -271,49 +257,30 @@ struct QuizzesView: View {
         }
     }
 
-    // MARK: - Featured test banner
+    // MARK: - Banners
 
     private func featuredBanner(_ quiz: Quiz) -> some View {
-        Button {
+        PromoBanner(
+            title: quiz.displayTitle,
+            detail: "Not sure where to start? Take the full \(quiz.questionsCount)-question test.",
+            button: "Start Now"
+        ) {
             coordinator.navigate(to: .quizDetail(quizId: quiz.id, quizTitle: quiz.displayTitle))
-        } label: {
-            HStack(spacing: DMVTheme.Spacing.md) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(quiz.displayTitle)
-                        .font(.system(size: 18, weight: .heavy, design: .rounded))
-                        .foregroundColor(.white)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-
-                    Text("Not sure where to start? Take the full \(quiz.questionsCount)-question test.")
-                        .font(DMVTheme.Typography.caption)
-                        .foregroundColor(.white.opacity(0.9))
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-
-                Spacer(minLength: 0)
-
-                Text("Start Now")
-                    .font(.system(size: 14, weight: .bold, design: .rounded))
-                    .foregroundColor(.white)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 9)
-                    .background(Capsule().fill(LinearGradient.dmvSunset))
-                    .fixedSize()
-            }
-            .padding(DMVTheme.Spacing.lg)
-            .frame(maxWidth: .infinity)
-            .background(
-                ZStack {
-                    HighwayPhoto(alignment: .trailing)
-                    Color.dmvNavy.opacity(0.86)
-                }
-            )
-            .cornerRadius(DMVTheme.CornerRadius.xl)
-            .dmvShadow(DMVTheme.Shadow.md)
         }
-        .buttonStyle(.press)
+    }
+
+    private var examBanner: some View {
+        PromoBanner(
+            title: "Practice exam",
+            detail: "A new mix every time. Answers stay hidden until the end.",
+            button: "Try it"
+        ) {
+            // The exam follows the language being looked at.
+            if viewModel.languageFilter != .all {
+                StudyProfile.shared.language = viewModel.languageFilter
+            }
+            coordinator.navigate(to: .examIntro)
+        }
     }
 }
 

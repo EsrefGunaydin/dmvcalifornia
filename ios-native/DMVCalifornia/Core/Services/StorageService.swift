@@ -335,6 +335,10 @@ final class StorageService: StorageServiceProtocol {
         defaults.removeObject(forKey: Constants.Storage.streak)
         defaults.removeObject(forKey: Constants.Storage.quizProgress)
         defaults.removeObject(forKey: Constants.Storage.intersectionResults)
+        defaults.removeObject(forKey: Constants.Storage.mistakes)
+        defaults.removeObject(forKey: Constants.Storage.practicedQuestions)
+        defaults.removeObject(forKey: Constants.Storage.survivalBest)
+        defaults.removeObject(forKey: Constants.Storage.signMatchBest)
     }
 }
 

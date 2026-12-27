@@ -15,7 +15,7 @@ struct ContentView: View {
                     }
             }
             .tabItem {
-                Label(Tab.home.title, systemImage: Tab.home.icon)
+                Label(Tab.home.title, image: Tab.home.icon)
             }
             .tag(Tab.home)
 
@@ -27,7 +27,7 @@ struct ContentView: View {
                     }
             }
             .tabItem {
-                Label(Tab.quizzes.title, systemImage: Tab.quizzes.icon)
+                Label(Tab.quizzes.title, image: Tab.quizzes.icon)
             }
             .tag(Tab.quizzes)
 
@@ -39,7 +39,7 @@ struct ContentView: View {
                     }
             }
             .tabItem {
-                Label(Tab.flashcards.title, systemImage: Tab.flashcards.icon)
+                Label(Tab.flashcards.title, image: Tab.flashcards.icon)
             }
             .tag(Tab.flashcards)
 
@@ -51,9 +51,21 @@ struct ContentView: View {
                     }
             }
             .tabItem {
-                Label(Tab.progress.title, systemImage: Tab.progress.icon)
+                Label(Tab.progress.title, image: Tab.progress.icon)
             }
             .tag(Tab.progress)
+
+            // Settings Tab
+            NavigationStack(path: coordinator.pathBinding(for: .settings)) {
+                SettingsView()
+                    .navigationDestination(for: AppRoute.self) { route in
+                        destinationView(for: route)
+                    }
+            }
+            .tabItem {
+                Label(Tab.settings.title, image: Tab.settings.icon)
+            }
+            .tag(Tab.settings)
         }
         .tint(.dmvOrange)
         .task {
@@ -78,10 +90,26 @@ struct ContentView: View {
         switch route {
         case .quizDetail(let quizId, let quizTitle):
             QuizDetailView(quizId: quizId, quizTitle: quizTitle)
+                // "Practice your mistakes" can replace the quiz at the same
+                // place in the stack. Without this the new screen would keep
+                // the old quiz and its questions.
+                .id(quizId)
         case .quizResults(let result, let quizId, let quizTitle):
             QuizResultsView(result: result, quizId: quizId, quizTitle: quizTitle)
         case .flashcardDeck(let flashcardSet):
             FlashcardDeckView(flashcardSet: flashcardSet)
+        case .examIntro:
+            ExamIntroView()
+        case .mistakesDone(let summary):
+            MistakesDoneView(summary: summary)
+        case .topics(let mode):
+            TopicsView(mode: mode)
+        case .studyGuide(let topic):
+            StudyGuideView(topic: topic)
+        case .signMatch:
+            SignMatchView()
+        case .practiceDone(let summary):
+            PracticeDoneView(summary: summary)
         case .bookmarks:
             BookmarksView()
         case .about:

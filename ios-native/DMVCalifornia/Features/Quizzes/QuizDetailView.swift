@@ -7,10 +7,12 @@ struct QuizDetailView: View {
     @EnvironmentObject private var coordinator: AppCoordinator
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var viewModel: QuizDetailViewModel
+    @State private var barIsAtSide = false
     @State private var isLeaderboardExpanded = false
     @State private var showTimeExpiredAlert = false
     @State private var showResumeAlert = false
     @State private var savedProgress: QuizProgress?
+    @State private var showUnansweredAlert = false
 
     init(quizId: String, quizTitle: String) {
         self.quizId = quizId
@@ -39,17 +41,24 @@ struct QuizDetailView: View {
                         NativeAdView(refreshKey: viewModel.nativeAdRefreshKey)
 
                         // Questions Grid
-                        questionsGrid
+                        if viewModel.kind != .survival {
+                            questionsGrid
+                        }
 
                         // Banner Ad
                         BannerAdView()
 
                         // Leaderboard Section
-                        leaderboardSection
+                        if viewModel.kind == .quiz {
+                            leaderboardSection
+                        }
                     }
                     .padding(.horizontal, 16)
                     .padding(.vertical)
+                    .readableWidth()
                 }
+            } else if viewModel.kind == .mistakes && viewModel.hasLoaded && !viewModel.isLoading {
+                noMistakesView
             } else if viewModel.isLoading || viewModel.questions.isEmpty && viewModel.error == nil {
                 // Show loading when: actively loading OR questions not yet loaded (no error)
                 LoadingView("Loading questions...")
@@ -66,14 +75,14 @@ struct QuizDetailView: View {
         }
         .background(Color.dmvCanvas)
         .navigationTitle(quizTitle)
-        .sunsetNavigationBar(title: quizTitle)
+        .sunsetNavigationBar(title: quizTitle, barIsAtSide: $barIsAtSide)
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button {
                     Task { await viewModel.toggleBookmark() }
                 } label: {
                     Image(systemName: viewModel.isCurrentQuestionBookmarked ? "bookmark.fill" : "bookmark")
-                        .foregroundColor(.white)
+                        .foregroundColor(barIsAtSide ? .dmvNavy : .white)
                 }
                 .accessibilityLabel(viewModel.isCurrentQuestionBookmarked ? "Remove bookmark" : "Bookmark this question")
             }
@@ -139,10 +148,17 @@ struct QuizDetailView: View {
                 Text("Would you like to continue your previous progress?")
             }
         }
+        .alert("Finish the exam?", isPresented: $showUnansweredAlert) {
+            Button("Finish") { finish() }
+            Button("Keep going", role: .cancel) {}
+        } message: {
+            Text(viewModel.unansweredCount == 1
+                 ? "1 question has no answer. It counts as wrong."
+                 : "\(viewModel.unansweredCount) questions have no answer. They count as wrong.")
+        }
         .alert("Time's Up!", isPresented: $showTimeExpiredAlert) {
             Button("View Results") {
-                let result = viewModel.finishQuiz()
-                coordinator.navigate(to: .quizResults(result: result, quizId: quizId, quizTitle: quizTitle))
+                finish()
             }
         } message: {
             Text("Your time has expired. Your quiz will be submitted automatically.")
@@ -151,6 +167,31 @@ struct QuizDetailView: View {
             if expired {
                 showTimeExpiredAlert = true
             }
+        }
+    }
+
+    // MARK: - Finish
+
+    private func finish() {
+        switch viewModel.kind {
+        case .mistakes:
+            coordinator.navigate(to: .mistakesDone(summary: viewModel.finishMistakes()))
+        case .topic, .survival, .hardest:
+            coordinator.navigate(to: .practiceDone(summary: viewModel.finishPractice()))
+        case .quiz, .exam:
+            let result = viewModel.finishQuiz()
+            coordinator.navigate(to: .quizResults(result: result, quizId: quizId, quizTitle: quizTitle))
+        }
+    }
+
+    private var noMistakesView: some View {
+        EmptyStateView(
+            icon: "checkmark.seal",
+            title: "No mistakes to practice",
+            message: "Questions you get wrong in a test are saved here, so you can practice just those.",
+            actionTitle: "Take a practice test"
+        ) {
+            coordinator.switchTab(to: .quizzes)
         }
     }
 
@@ -193,16 +234,50 @@ struct QuizDetailView: View {
 
     // MARK: - Progress Header
 
+    @ViewBuilder
     private var progressHeader: some View {
+        if viewModel.kind == .survival {
+            survivalHeader
+        } else {
+            questionHeader
+        }
+    }
+
+    private var survivalHeader: some View {
+        HStack {
+            Label("\(viewModel.correctCount) in a row", systemImage: "flame.fill")
+                .font(.system(size: 18, weight: .bold, design: .rounded))
+                .foregroundColor(.dmvSunsetEnd)
+            Spacer()
+            Text("Best: \(PracticeLog.shared.bestRun)")
+                .font(DMVTheme.Typography.subheadline)
+                .foregroundColor(.dmvTextSecondary)
+        }
+    }
+
+    private var questionTitle: String {
+        guard viewModel.kind == .hardest else {
+            return "Question \(viewModel.currentQuestionIndex + 1) of \(viewModel.totalQuestions)"
+        }
+        let rank = rank(at: viewModel.currentQuestionIndex)
+        return rank == 1 ? "#1, the hardest of all" : "#\(rank) hardest"
+    }
+
+    /// The hardest questions count down: the first one shown is number 20.
+    private func rank(at index: Int) -> Int {
+        viewModel.kind == .hardest ? viewModel.totalQuestions - index : index + 1
+    }
+
+    private var questionHeader: some View {
         VStack(spacing: DMVTheme.Spacing.sm) {
             HStack {
-                Text("Question \(viewModel.currentQuestionIndex + 1) of \(viewModel.totalQuestions)")
+                Text(questionTitle)
                     .font(.system(size: 16, weight: .bold, design: .rounded))
                     .foregroundColor(.dmvNavy)
 
                 Spacer()
 
-                Text("\(viewModel.progressPercentage)% Complete")
+                Text(viewModel.kind.isExam ? "\(viewModel.unansweredCount) left" : "\(viewModel.progressPercentage)% Complete")
                     .font(DMVTheme.Typography.subheadline)
                     .foregroundColor(.dmvTextSecondary)
             }
@@ -262,27 +337,42 @@ struct QuizDetailView: View {
             // Navigation Buttons - Side by Side
             HStack(spacing: DMVTheme.Spacing.md) {
                 // Previous Button
-                Button {
-                    viewModel.previousQuestion()
-                } label: {
-                    Text("Previous")
-                        .font(.system(size: 17, weight: .bold, design: .rounded))
-                        .foregroundColor(.dmvNavy)
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(Color.dmvCard)
-                        .cornerRadius(DMVTheme.CornerRadius.xl)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: DMVTheme.CornerRadius.xl)
-                                .stroke(Color(hex: "C9D1DC"), lineWidth: 1.5)
-                        )
+                if viewModel.kind != .survival {
+                    Button {
+                        viewModel.previousQuestion()
+                    } label: {
+                        Text("Previous")
+                            .font(.system(size: 17, weight: .bold, design: .rounded))
+                            .foregroundColor(.dmvNavy)
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(Color.dmvCard)
+                            .cornerRadius(DMVTheme.CornerRadius.xl)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: DMVTheme.CornerRadius.xl)
+                                    .stroke(Color(hex: "C9D1DC"), lineWidth: 1.5)
+                            )
+                    }
+                    .buttonStyle(.press)
+                    .opacity(viewModel.currentQuestionIndex > 0 ? 1 : 0.5)
+                    .disabled(viewModel.currentQuestionIndex == 0)
                 }
-                .buttonStyle(.press)
-                .opacity(viewModel.currentQuestionIndex > 0 ? 1 : 0.5)
-                .disabled(viewModel.currentQuestionIndex == 0)
 
                 // Check Answer / Next / Finish Button
-                if !viewModel.isAnswerLocked {
+                if viewModel.kind.isExam {
+                    Button {
+                        if !viewModel.isLastQuestion {
+                            viewModel.nextQuestion()
+                        } else if viewModel.unansweredCount > 0 {
+                            showUnansweredAlert = true
+                        } else {
+                            finish()
+                        }
+                    } label: {
+                        primaryButtonLabel(viewModel.isLastQuestion ? "Finish" : (viewModel.selectedAnswer == nil ? "Skip" : "Next"))
+                    }
+                    .buttonStyle(.press)
+                } else if !viewModel.isAnswerLocked {
                     Button {
                         viewModel.checkAnswer()
                     } label: {
@@ -291,12 +381,11 @@ struct QuizDetailView: View {
                     }
                     .buttonStyle(.press)
                     .disabled(!viewModel.canCheckAnswer)
-                } else if viewModel.isLastQuestion {
+                } else if viewModel.endsHere {
                     Button {
-                        let result = viewModel.finishQuiz()
-                        coordinator.navigate(to: .quizResults(result: result, quizId: quizId, quizTitle: quizTitle))
+                        finish()
                     } label: {
-                        primaryButtonLabel("Finish")
+                        primaryButtonLabel(viewModel.kind == .survival ? "See your run" : "Finish")
                     }
                     .buttonStyle(.press)
                 } else {
@@ -360,7 +449,7 @@ struct QuizDetailView: View {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 9), spacing: 8) {
                     ForEach(0..<viewModel.totalQuestions, id: \.self) { index in
                         QuestionGridCell(
-                            number: index + 1,
+                            number: rank(at: index),
                             status: viewModel.questionStatus(at: index)
                         ) {
                             viewModel.goToQuestion(index)
@@ -675,7 +764,7 @@ struct QuestionImageView: View {
     let imageName: String
 
     var body: some View {
-        if let uiImage = loadImage() {
+        if let uiImage = Self.image(named: imageName) {
             Image(uiImage: uiImage)
                 .resizable()
                 .aspectRatio(contentMode: .fit)
@@ -688,7 +777,8 @@ struct QuestionImageView: View {
         }
     }
 
-    private func loadImage() -> UIImage? {
+    /// Loads a picture from the bundled Images folder.
+    static func image(named imageName: String) -> UIImage? {
         // Try to load from bundle with various extensions
         let extensions = ["jpeg", "jpg", "png", "webp"]
 

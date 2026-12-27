@@ -8,6 +8,7 @@ struct QuizResultsView: View {
 
     @EnvironmentObject private var coordinator: AppCoordinator
     @StateObject private var viewModel = QuizResultsViewModel()
+    @ObservedObject private var bank = MistakeBank.shared
     @State private var showConfetti = false
     @State private var showAllMistakes = false
     @State private var showRateCard = ReviewPrompt.shouldShowRateCard
@@ -15,15 +16,20 @@ struct QuizResultsView: View {
     /// How many mistakes are listed before "Show all".
     private let mistakesPreviewCount = 3
 
+    private var kind: SessionKind { SessionKind(quizId: quizId) }
+
     var body: some View {
         ScrollView {
             VStack(spacing: DMVTheme.Spacing.xl) {
                 // Result Card
                 resultCard
 
-
                 // Leaderboard Submission
-                if !viewModel.hasSubmitted {
+                if kind != .quiz {
+                    // A mixed exam is different for everyone, so it has no
+                    // leaderboard.
+                    EmptyView()
+                } else if !viewModel.hasSubmitted {
                     leaderboardForm
                 } else if viewModel.isSavedForLater {
                     savedForLaterCard
@@ -50,6 +56,7 @@ struct QuizResultsView: View {
                 actionsSection
             }
             .padding()
+            .readableWidth()
         }
         .background(Color.dmvBackground)
         .navigationTitle("Results")
@@ -66,6 +73,16 @@ struct QuizResultsView: View {
             }
         }
         .task {
+            // Apple's tracking question comes once, after the first finished
+            // test. The rating prompt then waits for the next passed one, so
+            // two system messages never follow each other.
+            if AdConsent.shared.shouldAskToTrack {
+                try? await Task.sleep(nanoseconds: 1_500_000_000)
+                guard !Task.isCancelled else { return }
+                await AdConsent.shared.askToTrack()
+                return
+            }
+
             // Ask for an App Store rating at the best moment there is: right
             // after a passed quiz, once the confetti has played. iOS decides
             // whether the sheet really appears (at most three times a year,
@@ -421,7 +438,7 @@ struct QuizResultsView: View {
                     .font(DMVTheme.Typography.title2)
                     .foregroundColor(.dmvText)
 
-                Text(result.passed ? "You passed the quiz!" : "You need \(result.passingScore)% to pass")
+                Text(resultDetail)
                     .font(DMVTheme.Typography.subheadline)
                     .foregroundColor(.dmvTextSecondary)
 
@@ -490,6 +507,16 @@ struct QuizResultsView: View {
         .cardEntrance(index: 0)
     }
 
+    private var resultDetail: String {
+        if kind.isExam {
+            let needed = ExamRules.answersNeeded(total: result.totalQuestions, passingScore: result.passingScore)
+            return result.passed
+                ? "You passed the practice exam."
+                : "You need \(needed) of \(result.totalQuestions) right to pass"
+        }
+        return result.passed ? "You passed the quiz!" : "You need \(result.passingScore)% to pass"
+    }
+
     // MARK: - Leaderboard Form
 
     private var leaderboardForm: some View {
@@ -534,13 +561,19 @@ struct QuizResultsView: View {
 
     private var actionsSection: some View {
         VStack(spacing: DMVTheme.Spacing.md) {
-            DMVButton("Try Again", style: .secondary, icon: "arrow.counterclockwise") {
+            if bank.count > 0 {
+                DMVButton("Practice your mistakes", style: .primary, icon: "arrow.uturn.backward") {
+                    coordinator.practiceMistakes()
+                }
+            }
+
+            DMVButton(kind.isExam ? "New exam" : "Try Again", style: .secondary, icon: "arrow.counterclockwise") {
                 // Notify to reset the quiz
                 NotificationCenter.default.post(name: .quizShouldReset, object: quizId)
                 coordinator.pop()
             }
 
-            DMVButton("Back to Tests", style: .outline, icon: "list.bullet") {
+            DMVButton(kind.isExam ? "Done" : "Back to Tests", style: .outline, icon: kind.isExam ? nil : "list.bullet") {
                 coordinator.popToRoot()
             }
         }

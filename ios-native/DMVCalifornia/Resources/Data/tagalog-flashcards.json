@@ -1,0 +1,52 @@
+[
+  {
+    "id": "tagalog-flashcards-1",
+    "title": "DMV Flashcards sa Tagalog - Set 1",
+    "description": "15 essential California DMV questions and answers in Tagalog",
+    "category": "Tagalog",
+    "slug": "tagalog-flashcards-set-1",
+    "language": "Tagalog",
+    "cards": [
+      { "id": 1, "question": "Iligal para sa isang taong 21 taong gulang o mas matanda na magmaneho na may konsentrasyon ng alkohol sa dugo (BAC) na ____ o mas mataas.", "answer": "0.08% - walong ikasandaang bahagi ng isang porsiyento" },
+      { "id": 2, "question": "Dapat mong ipaalam sa DMV sa loob ng 5 araw kung ikaw ay:", "answer": "nagbenta o naglipat ng pagmamay-ari ng iyong sasakyan" },
+      { "id": 3, "question": "Naghahanda kang lumiko pakanan. Dapat kang:", "answer": "magsenyas sa huling 100 talampakan bago ka lumiko" },
+      { "id": 4, "question": "Sa alin sa mga sumusunod na ilaw-trapiko ka dapat laging huminto?", "answer": "steady na pulang ilaw, kumukurap na pulang ilaw, at mga patay na ilaw-trapiko" },
+      { "id": 5, "question": "Kailan legal na gumamit ng cell phone nang walang hands-free device habang nagmamaneho?", "answer": "kapag tumatawag para humingi ng tulong sa emergency" },
+      { "id": 6, "question": "Kapag hindi gumagana ang ilaw-trapiko sa isang interseksyon, dapat kang:", "answer": "huminto nang ganap pagkatapos ay magpatuloy kapag ligtas na" },
+      { "id": 7, "question": "Dapat mong iayos ang iyong rear view at side view mirrors:", "answer": "bago ka magsimulang magmaneho" },
+      { "id": 8, "question": "Ang paninigarilyo sa loob ng sasakyan kapag may taong wala pang 18 taong gulang ay:", "answer": "iligal sa lahat ng oras" },
+      { "id": 9, "question": "Dapat kang gumawa ng nakasulat na ulat ng aksidente sa trapiko na naganap sa California (SR 1) sa DMV kung ikaw ay:", "answer": "kasangkot sa isang banggaan at may higit sa $1,000 na pinsala" },
+      { "id": 10, "question": "Magandang ugali na patuloy na magsenyas sa huling 100 talampakan bago ka lumiko sa isang interseksyon:", "answer": "kahit na wala kang nakikitang ibang sasakyan sa paligid" },
+      { "id": 11, "question": "Kapag nagbabahagi ng kalsada sa isang light rail vehicle:", "answer": "huwag kailanman lumiko sa harap ng papalapit na light rail vehicle" },
+      { "id": 12, "question": "Nagmamaneho ka sa gabi sa madilim na kalsada gamit ang high beams. Dapat mong babaan ang iyong ilaw kapag ikaw ay nasa loob ng 500 talampakan mula sa:", "answer": "isang sasakyang pasalubong sa iyo" },
+      { "id": 13, "question": "Mag-iwan ng dagdag na espasyo sa harap ng iyong sasakyan kapag sumusunod sa:", "answer": "isang malaking tour bus" },
+      { "id": 14, "question": "Kahit alam mong kayang lumiko ng iyong sasakyan sa matalim na kurba sa legal na limitasyon ng bilis, dapat ka pa ring magpabagal dahil:", "answer": "maaaring may nasirang kotse o banggaan sa unahan na hindi mo nakikita" },
+      { "id": 15, "question": "Iniparada mo ang iyong kotse sa gilid ng isang patag na two-way na kalsada. Bago ka bumaba ng kotse, dapat kang:", "answer": "tumingin kung may paparating na mga kotse o bisikleta sa gilid ng iyong sasakyan na katabi ng trapiko" }
+    ]
+  },
+  {
+    "id": "tagalog-flashcards-2",
+    "title": "DMV Flashcards sa Tagalog - Set 2",
+    "description": "15 more California DMV questions and answers in Tagalog",
+    "category": "Tagalog",
+    "slug": "tagalog-flashcards-set-2",
+    "language": "Tagalog",
+    "cards": [
+      { "id": 16, "question": "Sino ang may right-of-way sa isang interseksyon na walang crosswalk?", "answer": "ang mga naglalakad (pedestrian) ay laging may right-of-way" },
+      { "id": 17, "question": "Kung papalapit ka sa isang kurba o tuktok ng burol at wala kang malinaw na tanaw sa daan sa unahan, dapat kang:", "answer": "magpabagal para makahinto kung kinakailangan" },
+      { "id": 18, "question": "Kaninong responsibilidad na malaman kung paano nakakaapekto ang iyong mga gamot sa iyong pagmamaneho?", "answer": "sa iyo" },
+      { "id": 19, "question": "Alin sa mga sumusunod ang totoo tungkol sa safety belt at banggaan?", "answer": "pinapataas nila ang iyong tsansa na mabuhay sa karamihan ng uri ng banggaan" },
+      { "id": 20, "question": "Kung hindi mo makita ang daan sa unahan habang nagmamaneho dahil sa makapal na hamog (fog) at hindi nakakatulong ang wiper, dapat kang:", "answer": "tuluyang umalis sa daan at huminto hanggang gumanda ang visibility" },
+      { "id": 21, "question": "Ang pula at puting karatulang DO NOT ENTER (bawal pumasok) ay nangangahulugang:", "answer": "hindi ka maaaring pumasok sa daan mula sa iyong direksyon" },
+      { "id": 22, "question": "Kailangan mong magsuot ng safety belt sa isang gumagalaw na sasakyan:", "answer": "at ang hindi pagsunod ay magreresulta sa traffic ticket" },
+      { "id": 23, "question": "Tumatawid ka sa isang interseksyon at may papalapit na emergency vehicle na may sirena at kumukurap na ilaw. Dapat kang:", "answer": "magpatuloy hanggang makalampas sa interseksyon, saka gumilid sa kanan at huminto" },
+      { "id": 24, "question": "Nasa two-way na daan ka at ang sasakyan sa unahan mo ay lumiliko pakaliwa papasok sa isang driveway. Maaari kang legal na lumampas sa kanan:", "answer": "kung may sapat na daan sa pagitan ng curb at ng sasakyan" },
+      { "id": 25, "question": "Kung may green light ka, ngunit may trapikong humaharang sa interseksyon:", "answer": "manatili sa labas ng interseksyon at maghintay hanggang lumuwag ang trapiko" },
+      { "id": 26, "question": "Ang puting karatulang hugis X sa tawiran ng riles (RAILROAD CROSSING) ay nangangahulugang:", "answer": "tumingin, makinig, at maghandang huminto sa krosing kung kinakailangan" },
+      { "id": 27, "question": "Aling pahayag ang totoo tungkol sa mga motorsiklista at motorista?", "answer": "ang mga motorsiklista ay may parehong karapatan at responsibilidad gaya ng ibang motorista" },
+      { "id": 28, "question": "Kapag lumilipat ka o sumasanib sa ibang lane, ikaw ay:", "answer": "nangangailangan ng hindi bababa sa 4-segundong puwang sa trapiko" },
+      { "id": 29, "question": "Ang iyong mga gulong ay dapat nakaturo nang diretso sa unahan, maliban kung ikaw ay:", "answer": "nakaparada sa burol o sa nakahilig na driveway" },
+      { "id": 30, "question": "Nagmamaneho ka sa pinakakanang lane ng isang four-lane na freeway at napansin mo ang makapal na putol-putol na puting linya sa kaliwa ng iyong lane. Nagmamaneho ka sa:", "answer": "isang exit lane" }
+    ]
+  }
+]

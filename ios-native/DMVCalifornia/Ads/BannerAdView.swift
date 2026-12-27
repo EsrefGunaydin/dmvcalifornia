@@ -5,17 +5,23 @@ import GoogleMobileAds
 
 struct BannerAdView: View {
     let adSize: GADAdSize
+    @ObservedObject private var consent = AdConsent.shared
+    @ObservedObject private var settings = AdSettingsStore.shared
 
     init(adSize: GADAdSize = GADAdSizeBanner) {
         self.adSize = adSize
     }
 
     var body: some View {
-        BannerAdViewRepresentable(adSize: adSize)
-            .frame(
-                width: adSize.size.width,
-                height: adSize.size.height
-            )
+        ZStack {
+            if consent.canLoadAds && settings.current.showsBanners {
+                BannerAdViewRepresentable(adSize: adSize)
+            }
+        }
+        .frame(
+            width: adSize.size.width,
+            height: settings.current.showsBanners ? adSize.size.height : 0
+        )
     }
 }
 
@@ -29,7 +35,7 @@ struct BannerAdViewRepresentable: UIViewRepresentable {
         bannerView.adUnitID = Constants.AdMob.bannerAdUnitID
         bannerView.rootViewController = getRootViewController()
         bannerView.delegate = context.coordinator
-        bannerView.load(GADRequest())
+        bannerView.load(AdConsent.shared.makeRequest())
         return bannerView
     }
 
@@ -72,18 +78,22 @@ struct BannerAdViewRepresentable: UIViewRepresentable {
 
 struct AdaptiveBannerAdView: View {
     @State private var adSize: GADAdSize = GADAdSizeBanner
+    @ObservedObject private var consent = AdConsent.shared
+    @ObservedObject private var settings = AdSettingsStore.shared
 
     var body: some View {
         GeometryReader { geometry in
             let adWidth = geometry.size.width
-            BannerAdViewRepresentable(
-                adSize: GADCurrentOrientationAnchoredAdaptiveBannerAdSizeWithWidth(adWidth)
-            )
-            .onAppear {
-                adSize = GADCurrentOrientationAnchoredAdaptiveBannerAdSizeWithWidth(adWidth)
+            if consent.canLoadAds && settings.current.showsBanners {
+                BannerAdViewRepresentable(
+                    adSize: GADCurrentOrientationAnchoredAdaptiveBannerAdSizeWithWidth(adWidth)
+                )
+                .onAppear {
+                    adSize = GADCurrentOrientationAnchoredAdaptiveBannerAdSizeWithWidth(adWidth)
+                }
             }
         }
-        .frame(height: 50)
+        .frame(height: settings.current.showsBanners ? 50 : 0)
     }
 }
 

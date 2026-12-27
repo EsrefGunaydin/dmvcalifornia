@@ -30,12 +30,23 @@ struct QuizCard: View {
     let questionsCount: Int
     let category: String?
     var slug: String = ""
+    /// Place in the list. Many tests share the car or clipboard icon, so
+    /// their color changes with it.
+    var index = 0
     let onTap: () -> Void
+
+    private var spec: QuizIconSpec {
+        var spec = QuizIcon.spec(title: title, category: category, slug: slug)
+        if ["car.fill", "list.clipboard.fill"].contains(spec.symbol) {
+            spec.tint = [Color(hex: "1F86D8"), .dmvTealDeep, Color(hex: "5B6BE0")][index % 3]
+        }
+        return spec
+    }
 
     var body: some View {
         Button(action: onTap) {
             VStack(alignment: .leading, spacing: DMVTheme.Spacing.sm) {
-                QuizIconBadge(spec: QuizIcon.spec(title: title, category: category, slug: slug), size: 46)
+                QuizIconBadge(spec: spec, size: 48)
 
                 // Title - full name with multiple lines
                 Text(title)
@@ -62,8 +73,8 @@ struct QuizCard: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(DMVTheme.Spacing.md)
-            .frame(height: 172)
-            .background(Color.dmvCard)
+            .frame(height: 176)
+            .background(TintedCardBackground(tint: spec.tint))
             .cornerRadius(DMVTheme.CornerRadius.xl)
             .dmvShadow(DMVTheme.Shadow.md)
         }
@@ -78,38 +89,51 @@ struct FlashcardSetCard: View {
     let title: String
     let cardsCount: Int
     let category: String
+    var index = 0
     let onTap: () -> Void
+
+    /// Sets about signs get the sign. The rest share a cards icon in turning
+    /// colors.
+    private var spec: QuizIconSpec {
+        let spec = QuizIcon.spec(title: title, category: category)
+        if spec.art != .symbol { return spec }
+        let tints = [Color.dmvTealDeep, Color(hex: "1F86D8"), Color(hex: "5B6BE0"), Color(hex: "F4511E")]
+        return QuizIconSpec(symbol: "rectangle.on.rectangle.fill", tint: tints[index % tints.count])
+    }
 
     var body: some View {
         Button(action: onTap) {
             VStack(alignment: .leading, spacing: DMVTheme.Spacing.sm) {
+                QuizIconBadge(spec: spec, size: 48)
+
                 // Title - full name with multiple lines
                 Text(title)
-                    .font(DMVTheme.Typography.headline)
-                    .foregroundColor(.dmvText)
+                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                    .foregroundColor(.dmvNavy)
                     .lineLimit(3)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
 
-                Spacer()
+                Spacer(minLength: 0)
 
                 // Cards count
-                HStack {
-                    Image(systemName: "rectangle.on.rectangle")
-                        .font(.system(size: 12))
+                HStack(spacing: 4) {
                     Text("\(cardsCount) Cards")
                         .font(DMVTheme.Typography.caption)
+                        .foregroundColor(.dmvTextSecondary)
+                    Spacer(minLength: 0)
+                    CircleChevron(size: 28)
                 }
-                .foregroundColor(.dmvTextSecondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(DMVTheme.Spacing.md)
-            .frame(height: 110)
-            .background(Color.dmvCard)
-            .cornerRadius(DMVTheme.CornerRadius.lg)
+            .frame(height: 176)
+            .background(TintedCardBackground(tint: spec.tint))
+            .cornerRadius(DMVTheme.CornerRadius.xl)
             .dmvShadow(DMVTheme.Shadow.md)
         }
-        .buttonStyle(PlainButtonStyle())
+        .buttonStyle(.press)
+        .accessibilityLabel("\(title), \(cardsCount) cards")
     }
 }
 

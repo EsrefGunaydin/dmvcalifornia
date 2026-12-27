@@ -8,6 +8,7 @@ final class ProgressViewModel: ObservableObject {
     @Published var weakAreas: [WeakArea] = []
     @Published var bookmarks: [BookmarkedQuestion] = []
     @Published var recentActivity: [QuizAttempt] = []
+    @Published private(set) var readiness = ReadinessReport.empty
     @Published var isLoading = false
     /// False until the first load finishes, so the screen does not flash its
     /// empty state before saved results arrive.
@@ -29,10 +30,13 @@ final class ProgressViewModel: ObservableObject {
         async let weakAreasTask = storageService.getWeakAreas()
         async let bookmarksTask = storageService.getBookmarks()
         async let activityTask = storageService.getRecentActivity(limit: 5)
+        async let readinessTask = ReadinessReport.load(storage: storageService)
 
         (streak, stats, scoreHistory, weakAreas, bookmarks, recentActivity) = await (
             streakTask, statsTask, historyTask, weakAreasTask, bookmarksTask, activityTask
         )
+
+        readiness = await readinessTask
 
         isLoading = false
         hasLoaded = true

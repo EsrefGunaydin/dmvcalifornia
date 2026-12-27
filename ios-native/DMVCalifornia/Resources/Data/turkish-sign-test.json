@@ -15,11 +15,11 @@
         "image": "/images/traffic-signs/divided-highway-begins.webp",
         "options": [
           "İleride şeritler birleşiyor",
-          "İleride yol çift yönlü bölünmüş otoyol oluyor",
+          "İleride yol iki yönlü trafiğe dönüşüyor",
           "İleride yol tıkalı"
         ],
         "correctAnswer": 1,
-        "explanation": "Bu işaret yolun ileride çift yönlü bölünmüş otoyola dönüştüğünü gösterir.",
+        "explanation": "Bu işaret ileride iki yönlü trafik olduğunu gösterir. Karşı yönden araç gelecektir, sağda kalın.",
         "category": "Trafik İşaretleri",
         "difficulty": "easy"
       },
@@ -42,12 +42,12 @@
         "question": "Bu işaret hangi anlama gelir?",
         "image": "/images/traffic-signs/one-way-right.webp",
         "options": [
-          "Tek yönlü sokak – trafik sağa doğru gider",
+          "Yoldaki adanın veya refüjün sağından gidin",
           "Tek şeritli yol",
           "İleride tüm trafik sağa dönmelidir"
         ],
         "correctAnswer": 0,
-        "explanation": "Bu işaret tek yönlü sokağı ve trafik yönünü gösterir.",
+        "explanation": "KEEP RIGHT işareti, yoldaki adanın veya refüjün sağından gitmeniz gerektiğini gösterir.",
         "category": "Trafik İşaretleri",
         "difficulty": "easy"
       },
@@ -103,7 +103,7 @@
           "Tek yönlü sokak"
         ],
         "correctAnswer": 0,
-        "explanation": "WRONG WAY işareti ters yönde gittiğinizi ve derhal dönmeniz gerektiğini gösterir.",
+        "explanation": "WRONG WAY işareti ters yönde gittiğinizi gösterir. Yol kenarına çekilip durun ve güvenli olduğunda geri dönün.",
         "category": "Trafik İşaretleri",
         "difficulty": "easy"
       },
@@ -157,13 +157,13 @@
         "question": "Bu tabela şu anlama gelir:",
         "image": "/images/traffic-signs/hospital-sign.webp",
         "options": [
-          "Sağda otoyol değişimi",
-          "Sağda hastane var",
+          "Sağda otoyol kavşağı",
+          "Yakında hastane var",
           "Sağda otel var",
           "Sağda yürüyüş parkuru"
         ],
         "correctAnswer": 1,
-        "explanation": "Mavi H işareti sağda hastane olduğunu gösterir.",
+        "explanation": "Mavi H işareti yakında hastane olduğunu gösterir.",
         "category": "Trafik İşaretleri",
         "difficulty": "easy"
       },
@@ -184,7 +184,7 @@
       },
       {
         "id": 16,
-        "question": "Bu tabela gösteriyor ki:",
+        "question": "Bu tabela şunu gösterir:",
         "image": "/images/traffic-signs/flagger-ahead.webp",
         "options": [
           "Yaya geçidi",
@@ -229,11 +229,11 @@
       },
       {
         "id": 20,
-        "question": "Bu tabela gösteriyor ki:",
+        "question": "Bu tabela şunu gösterir:",
         "image": "/images/traffic-signs/lane-ends.webp",
         "options": [
           "Bölünmüş yol",
-          "İleride başka rota/detour",
+          "İleride alternatif yol (detour)",
           "Şerit bitiyor",
           "Birleşen trafik"
         ],
@@ -249,11 +249,11 @@
         "options": [
           "Kamyonların önceliği var",
           "Sadece kamyonlar",
-          "İleride dik yokuş",
+          "İleride dik iniş",
           "Kamyonlar yola giriyor"
         ],
         "correctAnswer": 2,
-        "explanation": "Bu işaret ileride dik yokuş olduğunu gösterir. Düşük vites kullanın ve frenlerinizi kontrol edin.",
+        "explanation": "Bu işaret ileride dik iniş olduğunu gösterir. Düşük vites kullanın ve frenlerinizi kontrol edin.",
         "category": "Trafik İşaretleri",
         "difficulty": "medium"
       },
@@ -304,13 +304,13 @@
       },
       {
         "id": 26,
-        "question": "Bu tabela bir uyarı ve yaklaştığın yer şurası:",
+        "question": "Bu tabela bir uyarıdır ve şuraya yaklaştığınızı gösterir:",
         "image": "/images/traffic-signs/railroad-crossing.webp",
         "options": [
-          "A railroad crossing (Bir tren geçidi)",
-          "A crosswalk (Bir yaya geçidi)",
-          "An intersection (Bir kavşak)",
-          "A blasting zone (Patlama alanı)"
+          "Bir demiryolu geçidi",
+          "Bir yaya geçidi",
+          "Bir kavşak",
+          "Bir patlatma sahası"
         ],
         "correctAnswer": 0,
         "explanation": "Bu işaret tren geçidini gösterir. Yaklaşırken yavaşlayın, durabilmek için hazırlıklı olun ve her iki yöne bakın.",
@@ -322,13 +322,13 @@
         "question": "Bu tabela şu anlama gelir:",
         "image": "/images/traffic-signs/donot-pass.webp",
         "options": [
-          "Geçiş yasak",
+          "Sollama yasak",
           "Sağa dönüş yasak",
           "U dönüşü yasak",
-          "Dur işareti ileride"
+          "İleride dur işareti"
         ],
         "correctAnswer": 0,
-        "explanation": "Bu işaret geçişin yasak olduğunu gösterir. Önünüzdeki aracı geçemezsiniz.",
+        "explanation": "Bu işaret sollamanın yasak olduğunu gösterir. Önünüzdeki aracı geçemezsiniz.",
         "category": "Trafik İşaretleri",
         "difficulty": "easy"
       },
@@ -338,12 +338,12 @@
         "image": "/images/traffic-signs/divided-highway-ends.webp",
         "options": [
           "Bölünmüş yol başlıyor",
-          "Bölünmüş yol bitiyor",
+          "Yol ileride bitiyor, sağa veya sola dönmelisiniz",
           "İleride tek yönlü yol",
           "Şeritler birleşiyor"
         ],
         "correctAnswer": 1,
-        "explanation": "Bu işaret bölünmüş otoyolun sona erdiğini gösterir. İki yönlü trafik karşı yönden gelebilir.",
+        "explanation": "İki yönü gösteren bu ok, yolun ileride bittiğini gösterir. Yavaşlayın ve sağa veya sola dönmeye hazırlanın.",
         "category": "Trafik İşaretleri",
         "difficulty": "medium"
       },
@@ -355,7 +355,7 @@
           "Dar köprü",
           "Alçak geçit - araç yükseklik sınırı",
           "Dik iniş",
-          "Tünel ileride"
+          "İleride tünel"
         ],
         "correctAnswer": 1,
         "explanation": "Bu işaret alçak geçit veya köprü altı olduğunu gösterir. Yüksek araçlar geçemez.",

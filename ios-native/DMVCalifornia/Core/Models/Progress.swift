@@ -177,6 +177,8 @@ struct QuizProgress: Codable {
     let startTime: Date
     let remainingSeconds: Int?
     let savedAt: Date
+    /// Which questions a practice exam drew. Nil for the app's own quizzes.
+    let questionReferences: [String]?
 
     init(
         quizId: String,
@@ -187,7 +189,8 @@ struct QuizProgress: Codable {
         bookmarkedQuestions: Set<Int>,
         startTime: Date,
         remainingSeconds: Int? = nil,
-        savedAt: Date = Date()
+        savedAt: Date = Date(),
+        questionReferences: [String]? = nil
     ) {
         self.quizId = quizId
         self.quizTitle = quizTitle
@@ -198,6 +201,7 @@ struct QuizProgress: Codable {
         self.startTime = startTime
         self.remainingSeconds = remainingSeconds
         self.savedAt = savedAt
+        self.questionReferences = questionReferences
     }
 
     var answeredCount: Int {
