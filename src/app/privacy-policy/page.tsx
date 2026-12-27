@@ -9,7 +9,7 @@ export const metadata = {
 };
 
 // Change this by hand whenever the text below changes.
-const LAST_UPDATED = 'December 26, 2026';
+const LAST_UPDATED = 'December 27, 2026';
 
 const heading = 'text-2xl font-bold text-gray-900 mb-4';
 const text = 'text-gray-700 leading-relaxed mb-4';
@@ -73,14 +73,14 @@ export default function PrivacyPolicyPage() {
 
           <section className="mb-8">
             <h2 className={heading}>The iPhone and iPad app</h2>
-            <p className={text}>Your test history, bookmarks, streak, test date and reminder settings stay on your device. Deleting the app removes them. Study reminders are created on your device, and we do not receive them. If you submit a score to the leaderboard, it is sent to us as described above.</p>
+            <p className={text}>Your test history, bookmarks, streak, test date and reminder settings stay on your device. So do your answers to the setup questions: your study language, your license type and whether you are under 18. We do not receive them, and deleting the app removes them. Study reminders are created on your device, and we do not receive them. If you submit a score to the leaderboard, it is sent to us as described above.</p>
             <p className={text}>The app shows ads from Google AdMob. To show and measure them, Google may collect:</p>
             <ul className={list}>
               <li>your device&apos;s advertising identifier, only if you allow tracking when the app asks</li>
               <li>your approximate location, estimated from your IP address</li>
               <li>which ads were shown and tapped, plus basic app activity, crash and performance data</li>
             </ul>
-            <p className={textAfterList}>If you choose &quot;Ask App Not to Track&quot;, the app works the same and still shows ads, without your advertising identifier. You can change this in iOS Settings, under Privacy &amp; Security, then Tracking. The blog inside the app is our website, so the website sections of this policy apply there.</p>
+            <p className={textAfterList}>If you choose &quot;Ask App Not to Track&quot;, the app works the same and still shows ads, without your advertising identifier. You can change this in iOS Settings, under Privacy &amp; Security, then Tracking. If you tell the app that you are under 18, it does not ask to track you, and it asks Google for ads that are not personalized. The blog inside the app is our website, so the website sections of this policy apply there.</p>
           </section>
 
           <section className="mb-8">
